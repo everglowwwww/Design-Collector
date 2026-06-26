@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo 3 — 麦克风实时驱动</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;overflow:hidden;height:100vh}
+#scene{position:fixed;inset:0;z-index:0}
+.ui{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;pointer-events:none}
+.top{padding:28px 32px;text-align:center}
+.top h1{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px}
+.top p{font-size:12px;color:rgba(255,255,255,.2)}
+.center{flex:1;display:flex;align-items:center;justify-content:center}
+.mic-btn{pointer-events:auto;width:80px;height:80px;border-radius:50%;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);backdrop-filter:blur(12px);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s ease;position:relative}
+.mic-btn:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.mic-btn.active{border-color:#ef4444;background:rgba(239,68,68,.15);animation:pulse 2s ease-in-out infinite}
+.mic-btn svg{width:28px;height:28px;fill:rgba(255,255,255,.6);transition:fill .3s}
+.mic-btn.active svg{fill:#ef4444}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.3)}50%{box-shadow:0 0 0 16px rgba(239,68,68,0)}}
+.meters{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:24px;pointer-events:none}
+.meter{display:flex;flex-direction:column;align-items:center;gap:6px}
+.meter-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+.meter-bar-wrap{width:6px;height:80px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;position:relative}
+.meter-bar{position:absolute;bottom:0;width:100%;border-radius:3px;transition:height 80ms linear}
+.meter-val{font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.3)}
+.image-bar{position:fixed;top:50%;right:20px;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;pointer-events:auto;z-index:2}
+.img-dot{width:40px;height:40px;border-radius:8px;object-fit:cover;cursor:pointer;opacity:.4;transition:all .25s;border:2px solid transparent}
+.img-dot:hover{opacity:.7;transform:scale(1.1)}
+.img-dot.active{opacity:1;border-color:rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div class="ui">
+  <div class="top">
+    <h1>Microphone Reactive Particles</h1>
+    <p>对着麦克风说话、唱歌、拍手 — 粒子会实时响应你的声音</p>
+  </div>
+  <div class="center">
+    <button class="mic-btn" id="micBtn" title="点击开启麦克风">
+      <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+    </button>
+  </div>
+</div>
+<div class="meters">
+  <div class="meter"><div class="meter-bar-wrap"><div class="meter-bar" id="mBass" style="height:0%;background:#ef4444"></div></div><div class="meter-label">Bass</div><div class="meter-val" id="vBass">0</div></div>
+  <div class="meter"><div class="meter-bar-wrap"><div class="meter-bar" id="mMid" style="height:0%;background:#f59e0b"></div></div><div class="meter-label">Mid</div><div class="meter-val" id="vMid">0</div></div>
+  <div class="meter"><div class="meter-bar-wrap"><div class="meter-bar" id="mTreb" style="height:0%;background:#3b82f6"></div></div><div class="meter-label">Treble</div><div class="meter-val" id="vTreb">0</div></div>
+</div>
+<div class="image-bar" id="imageBar"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="ParticleCoverSystem.js"></script>
+<script>
+const IMAGES = [
+  { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop', tint: '#6ec6ff' },
+  { url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&h=400&fit=crop', tint: '#c084fc' },
+  { url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=400&fit=crop', tint: '#fb7185' },
+  { url: 'https://images.unsplash.com/photo-1522383225653-ed16ec4b4fe6?w=400&h=400&fit=crop', tint: '#f472b6' },
+  { url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop', tint: '#38bdf8' },
+];
+
+// ── 创建粒子系统 ──
+const ps = new ParticleCoverSystem(document.getElementById('scene'), {
+  grid: 121,
+  intensity: 1.0,    // 高响应度
+  speed: 1.2,
+  idleMotion: false,  // 无声音时完全静止
+  mouseInteraction: true,
+  orbitControl: true
+});
+
+// 侧边图片选择
+const bar = document.getElementById('imageBar');
+IMAGES.forEach((im, i) => {
+  const img = document.createElement('img');
+  img.className = 'img-dot'; img.src = im.url;
+  img.onclick = () => {
+    ps.loadCover(im.url);
+    ps.setTint(im.tint, 0.15);
+    document.querySelectorAll('.img-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+  };
+  bar.appendChild(img);
+});
+// 默认加载第一张
+setTimeout(() => { ps.loadCover(IMAGES[0].url); ps.setTint(IMAGES[0].tint, 0.15); document.querySelector('.img-dot').classList.add('active'); }, 500);
+
+// ── 麦克风音频分析 ──
+let audioCtx, analyser, dataArray, micActive = false;
+
+document.getElementById('micBtn').onclick = async () => {
+  const btn = document.getElementById('micBtn');
+  if (micActive) {
+    micActive = false; btn.classList.remove('active');
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0.6;
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+    }
+    const source = audioCtx.createMediaStreamSource(stream);
+    source.connect(analyser);
+    micActive = true; btn.classList.add('active');
+  } catch (e) {
+    alert('无法访问麦克风，请允许浏览器权限');
+  }
+};
+
+// ── 每帧分析频谱并喂给粒子系统 ──
+function audioLoop() {
+  requestAnimationFrame(audioLoop);
+  if (!micActive || !analyser) {
+    // 无麦克风时清零
+    ps.updateAudio(0, 0, 0);
+    document.getElementById('mBass').style.height = '0%';
+    document.getElementById('mMid').style.height = '0%';
+    document.getElementById('mTreb').style.height = '0%';
+    return;
+  }
+
+  analyser.getByteFrequencyData(dataArray);
+  const len = dataArray.length;
+
+  // 分频段
+  let bass = 0, mid = 0, treble = 0;
+  const bassEnd = 7, midEnd = Math.min(len, 140), trebStart = Math.min(len, 280);
+  for (let i = 0; i < bassEnd; i++) bass += dataArray[i] / 255;
+  for (let i = bassEnd; i < midEnd; i++) mid += dataArray[i] / 255;
+  for (let i = trebStart; i < len; i++) treble += dataArray[i] / 255;
+  bass /= bassEnd; mid /= (midEnd - bassEnd); treble /= Math.max(1, len - trebStart);
+
+  // ── 核心：一行代码把音频数据喂给粒子系统 ──
+  ps.updateAudio(bass, mid, treble);
+
+  // 大声音触发 burst
+  if (bass > 0.6) ps.triggerBurst(bass * 0.3);
+
+  // 更新 UI 仪表
+  const bp = Math.round(bass * 100), mp = Math.round(mid * 100), tp = Math.round(treble * 100);
+  document.getElementById('mBass').style.height = bp + '%';
+  document.getElementById('mMid').style.height = mp + '%';
+  document.getElementById('mTreb').style.height = tp + '%';
+  document.getElementById('vBass').textContent = bp;
+  document.getElementById('vMid').textContent = mp;
+  document.getElementById('vTreb').textContent = tp;
+}
+audioLoop();
+</script>
+</body>
+</html>

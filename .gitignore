@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Backups
+*.bak
+
+# Temp files
+/tmp/
+*.tmp
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc

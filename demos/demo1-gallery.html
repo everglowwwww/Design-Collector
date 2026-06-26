@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo 1 — 摄影画廊</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;overflow:hidden;height:100vh}
+#bg{position:fixed;inset:0;z-index:0}
+.ui{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh}
+.top-bar{padding:24px 32px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.photo-info{text-align:center;padding:24px;flex-shrink:0}
+.photo-title{font-size:28px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.photo-author{font-size:14px;color:rgba(255,255,255,.5)}
+.gallery-strip{position:fixed;bottom:0;left:0;right:0;padding:20px 32px;display:flex;gap:12px;justify-content:center;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;cursor:pointer;opacity:.5;transition:all .3s ease;border:2px solid transparent;flex-shrink:0}
+.thumb:hover{opacity:.8;transform:scale(1.08)}
+.thumb.active{opacity:1;border-color:rgba(255,255,255,.6);transform:scale(1.1)}
+.hint{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;color:rgba(255,255,255,.25);pointer-events:none;transition:opacity 1s ease}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="ui">
+  <div class="top-bar"><span class="logo">Particle Gallery</span><span style="font-size:12px;color:rgba(255,255,255,.3)">拖拽旋转 · 滚轮缩放 · 悬停互动</span></div>
+  <div style="flex:1"></div>
+  <div class="photo-info"><div class="photo-title" id="title">Mountain Dawn</div><div class="photo-author" id="author">click a photo below</div></div>
+  <div class="gallery-strip" id="strip"></div>
+</div>
+<div class="hint" id="hint">点击下方缩略图，照片将化为粒子</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="ParticleCoverSystem.js"></script>
+<script>
+const PHOTOS = [
+  { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop', title: 'Alpine Peaks', author: 'Samuel Ferrara', tint: '#6ec6ff' },
+  { url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop', title: 'Tropical Shore', author: 'Sean O.', tint: '#ffb347' },
+  { url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&h=400&fit=crop', title: 'Forest Path', author: 'Lukasz Szmigiel', tint: '#7ecf8b' },
+  { url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&h=400&fit=crop', title: 'Nebula', author: 'Aldebaran S', tint: '#c084fc' },
+  { url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&h=400&fit=crop', title: 'Ocean Waves', author: 'Matt Hardy', tint: '#38bdf8' },
+  { url: 'https://images.unsplash.com/photo-1522383225653-ed16ec4b4fe6?w=400&h=400&fit=crop', title: 'Cherry Blossom', author: 'AJ', tint: '#f472b6' },
+  { url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=400&fit=crop', title: 'Retro Arcade', author: 'Lorenzo Herrera', tint: '#fb7185' },
+];
+
+// ── 只需 3 行就能创建粒子系统 ──
+const ps = new ParticleCoverSystem(document.getElementById('bg'), {
+  grid: 121,
+  intensity: 0.7,
+  speed: 0.6,        // 慢一点，更有艺术感
+  idleMotion: true,   // 没有音频也会缓慢呼吸
+  orbitControl: true,
+  mouseInteraction: true
+});
+
+// 渲染缩略图
+const strip = document.getElementById('strip');
+PHOTOS.forEach((p, i) => {
+  const img = document.createElement('img');
+  img.className = 'thumb'; img.src = p.url; img.alt = p.title;
+  img.onclick = () => selectPhoto(i);
+  strip.appendChild(img);
+});
+
+let current = -1;
+function selectPhoto(i) {
+  if (i === current) return;
+  current = i;
+  const p = PHOTOS[i];
+
+  // ── 核心：一行代码加载新图片 ──
+  ps.loadCover(p.url);
+  ps.setTint(p.tint, 0.12);
+  ps.triggerBurst(0.25);
+
+  document.getElementById('title').textContent = p.title;
+  document.getElementById('author').textContent = p.author;
+  document.querySelectorAll('.thumb').forEach((t, j) => t.classList.toggle('active', j === i));
+  document.getElementById('hint').style.opacity = '0';
+}
+
+// 自动加载第一张
+setTimeout(() => selectPhoto(0), 800);
+</script>
+</body>
+</html>

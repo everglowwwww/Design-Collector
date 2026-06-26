@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Component Library — 动效素材库</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#08080d;--card:#101018;--card-hover:#16161f;--border:rgba(255,255,255,.06);--text:rgba(255,255,255,.88);--text2:rgba(255,255,255,.5);--text3:rgba(255,255,255,.28);--accent:#7c6aff;--accent2:#3ecfb2;--radius:16px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;--ease-out-expo:cubic-bezier(.16,1,.3,1);--ease-out-quart:cubic-bezier(.25,1,.5,1)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(124,106,255,.3)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:3px}
+
+/* ─── Atmosphere: noise + ambient orbs ─── */
+.atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.noise{position:absolute;inset:-50%;width:200%;height:200%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:.4}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbDrift 20s ease-in-out infinite alternate;will-change:transform}
+.orb-1{width:600px;height:600px;top:-10%;left:-5%;background:radial-gradient(circle,rgba(124,106,255,.10) 0%,transparent 70%);animation-duration:25s}
+.orb-2{width:500px;height:500px;bottom:-5%;right:-8%;background:radial-gradient(circle,rgba(62,207,178,.07) 0%,transparent 70%);animation-duration:20s;animation-delay:-8s}
+.orb-3{width:350px;height:350px;top:40%;left:50%;background:radial-gradient(circle,rgba(124,106,255,.05) 0%,transparent 70%);animation-duration:30s;animation-delay:-15s}
+@keyframes orbDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.15)}100%{transform:translate(-30px,50px) scale(.95)}}
+
+/* ─── Content wrapper ─── */
+.content-wrapper{position:relative;z-index:1}
+
+/* ─── Header ─── */
+.header{position:sticky;top:0;z-index:100;background:rgba(8,8,13,.72);backdrop-filter:blur(24px) saturate(1.6);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateY(-20px);animation:headerIn .8s var(--ease-out-expo) .1s forwards}
+@keyframes headerIn{to{opacity:1;transform:translateY(0)}}
+.header-left{display:flex;align-items:center;gap:12px}
+.logo{font-size:18px;font-weight:700;letter-spacing:-.01em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative}
+.logo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 100%;animation:shimmer 3s ease-in-out infinite;pointer-events:none}
+@keyframes shimmer{0%,100%{background-position:200% center}50%{background-position:-200% center}}
+.logo-sub{font-size:12px;color:var(--text3);letter-spacing:.06em}
+.header-right{display:flex;align-items:center;gap:12px}
+.search-box{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:8px 14px;color:var(--text);font-size:13px;width:220px;outline:none;transition:border-color .3s,box-shadow .3s}
+.search-box:focus{border-color:rgba(124,106,255,.4);box-shadow:0 0 0 3px rgba(124,106,255,.08),0 0 20px rgba(124,106,255,.06)}
+.search-box::placeholder{color:var(--text3)}
+.counter{font-size:12px;color:var(--text3);font-variant-numeric:tabular-nums;min-width:80px;text-align:right}
+
+/* ─── Tags filter ─── */
+.filter-bar{padding:12px 32px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);background:rgba(8,8,13,.5);backdrop-filter:blur(16px);opacity:0;transform:translateY(-10px);animation:filterIn .6s var(--ease-out-expo) .25s forwards}
+@keyframes filterIn{to{opacity:1;transform:translateY(0)}}
+.tag-btn{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:all .25s var(--ease-out-quart);user-select:none}
+.tag-btn:hover{background:rgba(255,255,255,.06);color:var(--text);transform:translateY(-1px)}
+.tag-btn.active{background:rgba(124,106,255,.12);border-color:rgba(124,106,255,.3);color:var(--accent)}
+
+/* ─── Bento Grid ─── */
+.grid{padding:28px 32px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:20px;max-width:1400px;margin:0 auto}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;padding:16px}}
+
+/* ─── Card ─── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .4s var(--ease-out-expo),border-color .3s,box-shadow .4s var(--ease-out-expo);position:relative;opacity:0;transform:translateY(24px) scale(.98)}
+.card.visible{opacity:1;transform:translateY(0) scale(1)}
+.card.bento-hero{grid-column:span 2;grid-row:span 2}
+.card.bento-wide{grid-column:span 2}
+@media(max-width:600px){.card.bento-hero,.card.bento-wide{grid-column:span 1;grid-row:span 1}}
+
+/* Card spotlight effect */
+.card::before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;opacity:0;transition:opacity .3s;pointer-events:none;background:radial-gradient(600px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(124,106,255,.06),transparent 40%)}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-4px) scale(1.005);border-color:rgba(255,255,255,.10);box-shadow:0 16px 50px rgba(0,0,0,.35),0 0 40px rgba(124,106,255,.04)}
+
+.card-preview{height:200px;position:relative;overflow:hidden;background:#0a0a12;cursor:pointer}
+.card.bento-hero .card-preview{height:340px}
+.card-preview canvas,.card-preview .preview-content{width:100%;height:100%}
+.card-preview .preview-label{position:absolute;top:10px;right:10px;font-size:10px;padding:3px 10px;border-radius:8px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:var(--text3);letter-spacing:.04em;pointer-events:none;border:1px solid rgba(255,255,255,.04)}
+.card-body{padding:16px 20px 20px;position:relative;z-index:2}
+.card-title{font-size:16px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card.bento-hero .card-title{font-size:20px}
+.card-source{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:500;flex-shrink:0}
+.source-mineradio{background:rgba(124,106,255,.12);color:#a78bfa}
+.source-mychill{background:rgba(62,207,178,.12);color:#6ee7b7}
+.source-both{background:rgba(251,191,36,.12);color:#fbbf24}
+.source-external{background:rgba(59,130,246,.12);color:#60a5fa}
+.card-desc{font-size:13px;color:var(--text2);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.bento-hero .card-desc{-webkit-line-clamp:3}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.card-tag{font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.04);color:var(--text3);transition:background .2s}
+.card:hover .card-tag{background:rgba(255,255,255,.06)}
+.card-actions{display:flex;gap:8px}
+.btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;transition:all .25s var(--ease-out-quart);border:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.btn-primary{background:rgba(124,106,255,.12);border-color:rgba(124,106,255,.25);color:var(--accent)}
+.btn-primary:hover{background:rgba(124,106,255,.22);transform:translateY(-1px)}
+.btn-secondary{background:rgba(255,255,255,.04);color:var(--text2)}
+.btn-secondary:hover{background:rgba(255,255,255,.08);color:var(--text);transform:translateY(-1px)}
+.btn svg{width:14px;height:14px;fill:currentColor}
+.btn-done{background:rgba(62,207,178,.12)!important;border-color:rgba(62,207,178,.25)!important;color:#6ee7b7!important}
+
+/* ─── Code modal ─── */
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0);backdrop-filter:blur(0px);display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:none;transition:background .35s,backdrop-filter .35s}
+.modal-overlay.open{background:rgba(0,0,0,.6);backdrop-filter:blur(12px);pointer-events:auto}
+.modal{background:#12121a;border:1px solid rgba(255,255,255,.08);border-radius:20px;width:min(800px,90vw);max-height:80vh;display:flex;flex-direction:column;box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 60px rgba(124,106,255,.04);transform:scale(.92) translateY(20px);opacity:0;transition:transform .4s var(--ease-out-expo),opacity .3s}
+.modal-overlay.open .modal{transform:scale(1) translateY(0);opacity:1}
+.modal-head{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:16px;font-weight:600}
+.modal-close{background:none;border:none;color:var(--text2);cursor:pointer;padding:4px;font-size:20px;line-height:1;transition:color .2s,transform .2s}
+.modal-close:hover{color:var(--text);transform:rotate(90deg)}
+.modal-body{flex:1;overflow-y:auto;padding:0}
+.modal-body pre{margin:0;padding:20px 24px;font-family:"SF Mono","Fira Code","Cascadia Code",monospace;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.78);white-space:pre-wrap;word-break:break-all;tab-size:2}
+/* Syntax hint colors for code modal */
+.modal-body pre .kw{color:#c792ea}.modal-body pre .fn{color:#82aaff}.modal-body pre .str{color:#c3e88d}.modal-body pre .cmt{color:rgba(255,255,255,.28);font-style:italic}.modal-body pre .num{color:#f78c6c}
+.modal-foot{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+
+/* ─── Toast ─── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);padding:10px 24px;border-radius:10px;background:rgba(62,207,178,.12);border:1px solid rgba(62,207,178,.2);color:#6ee7b7;font-size:13px;font-weight:500;opacity:0;transition:all .4s var(--ease-out-expo);z-index:300;pointer-events:none;backdrop-filter:blur(12px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─── Footer ─── */
+.footer{text-align:center;padding:64px 32px 48px;color:var(--text3);font-size:12px;position:relative}
+.footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:1px;background:linear-gradient(90deg,transparent,rgba(124,106,255,.2),transparent)}
+.footer a{color:var(--accent);text-decoration:none;transition:color .2s}
+.footer a:hover{color:var(--accent2)}
+
+/* ─── Reduced motion ─── */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .orb{animation:none!important;opacity:.5}
+  .card{opacity:1!important;transform:none!important}
+  .header,.filter-bar{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Atmosphere layer -->
+<div class="atmosphere">
+  <div class="noise"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="content-wrapper">
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo">Aura Components</div>
+    <div class="logo-sub">动效素材库</div>
+  </div>
+  <div class="header-right">
+    <input class="search-box" id="searchBox" type="text" placeholder="搜索组件...">
+    <div class="counter" id="counter">0 个组件</div>
+  </div>
+</div>
+
+<div class="filter-bar" id="filterBar"></div>
+<div class="grid" id="grid"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">Code</h3><button class="modal-close" id="modalClose">×</button></div>
+    <div class="modal-body"><pre id="modalCode"></pre></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="modalDismiss">关闭</button>
+      <button class="btn btn-primary" id="modalCopy"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>复制代码</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<div class="footer">
+  Aura Component Library — 从 <a href="#">Mineradio</a> 和 <a href="#">MyChill</a> 项目中提取的可复用动效组件<br>
+  持续扩展中 · 新项目复刻后可随时添加新组件
+</div>
+
+</div><!-- /content-wrapper -->
+
+<script>
+// ═══════════════════════════════════════════
+// COMPONENT REGISTRY — 在这里添加新组件
+// ═══════════════════════════════════════════
+const COMPONENTS = [
+{
+  id: 'particle-cover',
+  name: '3D 粒子封面系统',
+  desc: '将任意图片粒子化为 121×121 的 3D 网格，支持 Simplex Noise 形变、音频驱动、鼠标交互、Bloom 辉光、封面 crossfade。',
+  source: 'mineradio',
+  tags: ['three.js', 'glsl', 'audio', '3d'],
+  status: 'ready',
+  bento: 'hero',
+  file: 'ParticleCoverSystem.js',
+  preview: function(container) {
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'width:100%;height:100%';
+    container.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    let t = 0, w, h;
+    function resize() { w = cv.width = container.clientWidth * 2; h = cv.height = container.clientHeight * 2; }
+    resize();
+    const img = new Image(); img.crossOrigin = 'anonymous';
+    img.src = 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=256&h=256&fit=crop';
+    let pixels = null;
+    img.onload = () => {
+      const tc = document.createElement('canvas'); tc.width = tc.height = 64;
+      tc.getContext('2d').drawImage(img, 0, 0, 64, 64);
+      pixels = tc.getContext('2d').getImageData(0, 0, 64, 64).data;
+    };
+    (function draw() {
+      requestAnimationFrame(draw); t += 0.016;
+      ctx.fillStyle = 'rgba(8,8,13,0.15)'; ctx.fillRect(0, 0, w, h);
+      const G = 48, S = Math.min(w, h) * 0.7;
+      for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) {
+        const px = (i / G - 0.5) * S + w / 2;
+        const py = (j / G - 0.5) * S + h / 2;
+        const n = Math.sin(i * 0.15 + t * 1.2) * Math.cos(j * 0.15 + t * 0.8) * 8;
+        let r = 120, g = 90, b = 200;
+        if (pixels) { const di = (j * 64 / G | 0) * 64 * 4 + (i * 64 / G | 0) * 4; r = pixels[di]; g = pixels[di + 1]; b = pixels[di + 2]; }
+        const a = 0.5 + Math.sin(t + i * 0.1) * 0.3;
+        ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
+        ctx.beginPath(); ctx.arc(px + n, py + n * 0.6, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+    })();
+  },
+  code: `// 引入 Three.js 和 ParticleCoverSystem.js 后：
+const ps = new ParticleCoverSystem(document.getElementById('container'), {
+  grid: 121,        // 粒子密度 (121×121 = 14,641 个粒子)
+  intensity: 0.85,  // 音频响应强度
+  speed: 1,         // 动画速度
+  bloomStrength: 0.62,  // Bloom 辉光强度
+  mouseInteraction: true, // 鼠标悬停推力
+  orbitControl: true,     // 拖拽旋转
+  idleMotion: true        // 无音频时缓慢呼吸
+});
+
+ps.loadCover('图片URL');           // 加载并粒子化
+ps.updateAudio(bass, mid, treble); // 喂音频数据 (0~1)
+ps.triggerBurst(0.2);              // 爆裂效果
+ps.setTint('#ff6a8e', 0.15);      // 色调叠加
+
+// 文件：ParticleCoverSystem.js (328行)`
+},
+
+{
+  id: 'crt-screen',
+  name: 'CRT 显示器效果',
+  desc: '纯 CSS 模拟老式 CRT 扫描线 + RGB 子像素 + 中心发光，无需 Canvas 或 WebGL，即插即用。',
+  source: 'mychill',
+  tags: ['css', '复古', '滤镜'],
+  status: 'ready',
+  preview: function(container) {
+    container.innerHTML = `
+      <div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#0a1a0a;overflow:hidden;border-radius:8px">
+        <div style="color:#33ff33;font-family:monospace;font-size:22px;font-weight:bold;text-align:center;text-shadow:0 0 10px #33ff33,0 0 30px #33ff3355;z-index:1;letter-spacing:2px">
+          <div>SIGNAL OK</div>
+          <div style="font-size:12px;margin-top:8px;opacity:0.6">22:47:35</div>
+        </div>
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 2px,rgba(0,0,0,0.15) 2px,rgba(0,0,0,0.15) 4px);pointer-events:none;z-index:2"></div>
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,0,0,0.04) 0px,transparent 1px,rgba(0,255,0,0.02) 1px,transparent 2px,rgba(0,0,255,0.04) 2px,transparent 3px);pointer-events:none;z-index:3"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,0.5) 100%);pointer-events:none;z-index:4"></div>
+      </div>`;
+  },
+  code: `/* CRT 显示器效果 — 纯 CSS */
+.crt-screen {
+  position: relative;
+  background: #0a1a0a;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* 水平扫描线 */
+.crt-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent, transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* RGB 子像素 */
+.crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg,
+    rgba(255,0,0,0.06) 0px, transparent 1px,
+    rgba(0,255,0,0.02) 1px, transparent 2px,
+    rgba(0,0,255,0.06) 2px, transparent 3px
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 中心发光 (用额外元素或包裹层) */
+.crt-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+    transparent 50%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* CRT 文字样式 */
+.crt-text {
+  color: #33ff33;
+  font-family: monospace;
+  text-shadow: 0 0 10px #33ff33, 0 0 30px rgba(51,255,51,0.3);
+}`
+},
+
+{
+  id: 'dot-matrix',
+  name: '点阵字体渲染器',
+  desc: '5×3 二进制矩阵定义字符，Canvas 逐像素绘制点阵文字，熄灭点极低透明度，复古 LED 风格。',
+  source: 'mychill',
+  tags: ['canvas', '复古', '字体'],
+  status: 'ready',
+  preview: function(container) {
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'width:100%;height:100%';
+    container.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    function resize() { cv.width = container.clientWidth * 2; cv.height = container.clientHeight * 2; }
+    resize();
+    const CHARS = {
+      '0':[7,5,5,5,7],'1':[2,6,2,2,7],'2':[7,1,7,4,7],'3':[7,1,7,1,7],'4':[5,5,7,1,1],
+      '5':[7,4,7,1,7],'6':[7,4,7,5,7],'7':[7,1,1,1,1],'8':[7,5,7,5,7],'9':[7,5,7,1,7],
+      ':':[0,2,0,2,0],' ':[0,0,0,0,0],'A':[7,5,7,5,5],'U':[5,5,5,5,7],'R':[7,5,7,6,5]
+    };
+    let t = 0;
+    (function draw() {
+      requestAnimationFrame(draw); t += 0.016;
+      const w = cv.width, h = cv.height;
+      ctx.fillStyle = '#0a1a0a'; ctx.fillRect(0, 0, w, h);
+      const now = new Date();
+      const text = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0');
+      const dot = 6, gap = 2, charW = 3 * (dot + gap) + gap;
+      const totalW = text.length * charW;
+      const ox = (w - totalW) / 2, oy = (h - 5 * (dot + gap)) / 2;
+      for (let ci = 0; ci < text.length; ci++) {
+        const ch = CHARS[text[ci]] || CHARS[' '];
+        for (let row = 0; row < 5; row++) for (let col = 0; col < 3; col++) {
+          const on = (ch[row] >> (2 - col)) & 1;
+          const x = ox + ci * charW + col * (dot + gap);
+          const y = oy + row * (dot + gap);
+          ctx.fillStyle = on ? '#33ff33' : 'rgba(51,255,51,0.05)';
+          ctx.beginPath();
+          ctx.roundRect(x, y, dot, dot, 1);
+          ctx.fill();
+          if (on) { ctx.shadowColor = '#33ff33'; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0; }
+        }
+      }
+    })();
+  },
+  code: `// 点阵字体渲染器 — Canvas 实现
+const CHARS = {
+  '0':[7,5,5,5,7], '1':[2,6,2,2,7], '2':[7,1,7,4,7],
+  '3':[7,1,7,1,7], '4':[5,5,7,1,1], '5':[7,4,7,1,7],
+  '6':[7,4,7,5,7], '7':[7,1,1,1,1], '8':[7,5,7,5,7],
+  '9':[7,5,7,1,7], ':':[0,2,0,2,0], ' ':[0,0,0,0,0],
+  'A':[7,5,7,5,5], 'B':[6,5,6,5,6], 'C':[7,4,4,4,7],
+  // 每个字符 5行×3列，每行 3 bit (bit2=左, bit0=右)
+};
+
+function drawDotMatrix(ctx, text, x, y, opts = {}) {
+  const dot = opts.dotSize || 4;
+  const gap = opts.gap || 2;
+  const onColor = opts.activeColor || '#33ff33';
+  const offColor = opts.dimColor || 'rgba(51,255,51,0.03)';
+  const charW = 3 * (dot + gap) + gap * 2;
+
+  for (let ci = 0; ci < text.length; ci++) {
+    const ch = CHARS[text[ci].toUpperCase()] || CHARS[' '];
+    for (let row = 0; row < 5; row++) {
+      for (let col = 0; col < 3; col++) {
+        const on = (ch[row] >> (2 - col)) & 1;
+        const px = x + ci * charW + col * (dot + gap);
+        const py = y + row * (dot + gap);
+        ctx.fillStyle = on ? onColor : offColor;
+        ctx.beginPath();
+        ctx.roundRect(px, py, dot, dot, 1);
+        ctx.fill();
+      }
+    }
+  }
+}`
+},
+
+{
+  id: 'glass-dispersion',
+  name: 'SVG 玻璃色散滤镜',
+  desc: 'SVG feDisplacementMap 对 RGB 三通道施加不同位移，模拟棱镜折射效果，鼠标移动时产生色散偏移。',
+  source: 'mineradio',
+  tags: ['svg', 'css', '滤镜', '玻璃'],
+  status: 'ready',
+  bento: 'wide',
+  preview: function(container) {
+    container.innerHTML = `
+      <svg style="position:absolute;width:0;height:0"><defs>
+        <filter id="chromatic-demo" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="0.5" result="blur"/>
+          <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+          <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+          <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+          <feOffset in="red" dx="-3" dy="0" result="red-shift"/>
+          <feOffset in="blue" dx="3" dy="0" result="blue-shift"/>
+          <feBlend in="red-shift" in2="green" mode="screen" result="rg"/>
+          <feBlend in="rg" in2="blue-shift" mode="screen"/>
+        </filter>
+      </defs></svg>
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#12121a,#1a1a2e)">
+        <div style="padding:28px 48px;border-radius:24px;background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);filter:url(#chromatic-demo);font-size:24px;font-weight:700;letter-spacing:0.02em;color:white">
+          Chromatic Glass
+        </div>
+      </div>`;
+  },
+  code: `<!-- SVG 玻璃色散滤镜 -->
+<svg style="position:absolute;width:0;height:0">
+  <defs>
+    <filter id="chromatic-dispersion" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.5" result="blur"/>
+      <!-- 分离 RGB 三通道 -->
+      <feColorMatrix in="blur" type="matrix"
+        values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+      <!-- 不同通道不同偏移量 (模拟波长差异) -->
+      <feOffset in="red" dx="-3" dy="0" result="red-shift"/>
+      <feOffset in="blue" dx="3" dy="0" result="blue-shift"/>
+      <!-- Screen 混合 -->
+      <feBlend in="red-shift" in2="green" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="blue-shift" mode="screen"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 使用方式 -->
+<div style="filter: url(#chromatic-dispersion)">
+  任何内容都会产生色散效果
+</div>
+
+/* 动态效果：鼠标移动时改变 dx/dy */
+element.addEventListener('mousemove', (e) => {
+  const dx = (e.offsetX / el.offsetWidth - 0.5) * 6;
+  redOffset.setAttribute('dx', -Math.abs(dx));
+  blueOffset.setAttribute('dx', Math.abs(dx));
+});`
+},
+
+{
+  id: 'glassmorphism',
+  name: '玻璃拟态系统',
+  desc: '多层 inset 阴影 + backdrop-filter 构建的通透玻璃 UI，包含面板级和按钮级两种规格。',
+  source: 'mineradio',
+  tags: ['css', '玻璃', 'ui'],
+  status: 'ready',
+  preview: function(container) {
+    container.innerHTML = `
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(135deg,#1a0533,#0a1628,#0d2818);padding:20px">
+        <div style="padding:20px 28px;border-radius:20px;background:linear-gradient(112deg,rgba(255,255,255,0.08) 0%,rgba(255,255,255,0.02) 50%,rgba(255,255,255,0.06) 100%);backdrop-filter:blur(12px) saturate(1.8) brightness(1.16);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),inset 0 -1px 0 rgba(0,0,0,0.1),0 8px 32px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.08);font-size:14px;font-weight:500;color:rgba(255,255,255,0.9)">
+          Glass Panel
+        </div>
+        <div style="padding:10px 20px;border-radius:12px;background:linear-gradient(112deg,rgba(255,255,255,0.1) 0%,rgba(255,255,255,0.04) 100%);backdrop-filter:blur(8px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,0.15),0 4px 16px rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.1);font-size:12px;color:rgba(255,255,255,0.8);cursor:pointer">
+          Glass Button
+        </div>
+      </div>`;
+  },
+  code: `/* 玻璃拟态系统 — 面板级 */
+.glass-panel {
+  background: linear-gradient(112deg,
+    rgba(255,255,255,0.08) 0%,
+    rgba(255,255,255,0.02) 50%,
+    rgba(255,255,255,0.06) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.8) brightness(1.16);
+  -webkit-backdrop-filter: blur(12px) saturate(1.8) brightness(1.16);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),  /* 顶部高光 */
+    inset 0 -1px 0 rgba(0,0,0,0.1),        /* 底部暗边 */
+    0 8px 32px rgba(0,0,0,0.3);             /* 外部阴影 */
+}
+
+/* 按钮级 */
+.glass-button {
+  background: linear-gradient(112deg,
+    rgba(255,255,255,0.10) 0%,
+    rgba(255,255,255,0.04) 100%
+  );
+  backdrop-filter: blur(8px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    0 4px 16px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+.glass-button:hover {
+  background: linear-gradient(112deg,
+    rgba(255,255,255,0.14) 0%,
+    rgba(255,255,255,0.06) 100%
+  );
+  transform: translateY(-1px);
+}`
+},
+
+{
+  id: 'eq-indicator',
+  name: 'EQ 均衡器动画',
+  desc: '多柱形 scaleY 交替动画，每柱独立时长，产生音频均衡器的节奏视觉。纯 CSS，极轻量。',
+  source: 'mychill',
+  tags: ['css', '动画', '音频'],
+  status: 'ready',
+  preview: function(container) {
+    container.innerHTML = `
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:24px;background:#101018">
+        <div style="display:flex;align-items:flex-end;gap:3px;height:40px">
+          ${[.35,.55,.4,.65,.3,.45,.6,.35,.5].map((d,i) => `<div style="width:4px;border-radius:2px;background:linear-gradient(to top,#7c6aff,#3ecfb2);animation:eqBar ${d}s ease-in-out ${i*.08}s infinite alternate;transform-origin:bottom"></div>`).join('')}
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:3px;height:40px">
+          ${[.4,.3,.55,.35,.65,.4,.5,.55,.35].map((d,i) => `<div style="width:4px;border-radius:2px;background:linear-gradient(to top,#ef4444,#f59e0b);animation:eqBar ${d}s ease-in-out ${i*.08}s infinite alternate;transform-origin:bottom"></div>`).join('')}
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:3px;height:40px">
+          ${[.55,.45,.35,.6,.4,.35,.55,.45,.3].map((d,i) => `<div style="width:4px;border-radius:2px;background:linear-gradient(to top,#06b6d4,#8b5cf6);animation:eqBar ${d}s ease-in-out ${i*.08}s infinite alternate;transform-origin:bottom"></div>`).join('')}
+        </div>
+      </div>
+      <style>@keyframes eqBar{0%{height:15%;opacity:.5}100%{height:100%;opacity:1}}</style>`;
+  },
+  code: `/* EQ 均衡器动画 — 纯 CSS */
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 32px; /* 调整整体高度 */
+}
+
+.eq-bar {
+  width: 3px;         /* 柱宽 */
+  border-radius: 2px;
+  background: linear-gradient(to top, #7c6aff, #3ecfb2);
+  animation: eqPulse var(--duration, 0.5s) ease-in-out
+             var(--delay, 0s) infinite alternate;
+  transform-origin: bottom;
+}
+
+@keyframes eqPulse {
+  0%   { height: 15%; opacity: 0.5; }
+  100% { height: 100%; opacity: 1; }
+}
+
+/* 使用：每个柱形设置不同 duration 和 delay */
+<div class="eq-bars">
+  <div class="eq-bar" style="--duration:.35s;--delay:0s"></div>
+  <div class="eq-bar" style="--duration:.55s;--delay:.08s"></div>
+  <div class="eq-bar" style="--duration:.40s;--delay:.16s"></div>
+  <div class="eq-bar" style="--duration:.65s;--delay:.24s"></div>
+  <div class="eq-bar" style="--duration:.30s;--delay:.32s"></div>
+</div>`
+},
+
+{
+  id: 'breathing-float',
+  name: '3D 呼吸悬浮',
+  desc: '基于 CSS perspective 的周期性 rotateX + translateY 动画，模拟物体在空中轻微呼吸悬浮。',
+  source: 'mychill',
+  tags: ['css', '动画', '3d'],
+  status: 'ready',
+  preview: function(container) {
+    container.innerHTML = `
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#101018;perspective:800px">
+        <div style="width:120px;height:80px;border-radius:16px;background:linear-gradient(135deg,rgba(124,106,255,.2),rgba(62,207,178,.15));border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,.7);animation:breathFloat 4.5s ease-in-out infinite;transform-style:preserve-3d;box-shadow:0 12px 40px rgba(0,0,0,.3)">
+          Floating Card
+        </div>
+      </div>
+      <style>@keyframes breathFloat{0%,100%{transform:rotateX(0deg) translateY(0px)}50%{transform:rotateX(6deg) translateY(-8px)}}</style>`;
+  },
+  code: `/* 3D 呼吸悬浮动画 */
+.float-container {
+  perspective: 800px;
+}
+
+.float-element {
+  transform-style: preserve-3d;
+  animation: breathFloat 4.5s ease-in-out infinite;
+}
+
+/* 快速模式 (活泼) */
+@keyframes breathFloat {
+  0%, 100% { transform: rotateX(0deg) translateY(0px); }
+  50%      { transform: rotateX(6deg) translateY(-8px); }
+}
+
+/* 慢速模式 (Chill) */
+@keyframes breathFloatSlow {
+  0%, 100% { transform: rotateX(0deg) translateY(0px); }
+  50%      { transform: rotateX(4deg) translateY(-6px); }
+}
+.chill .float-element {
+  animation: breathFloatSlow 8s ease-in-out infinite;
+}`
+},
+
+{
+  id: 'spectrum-bars',
+  name: '音频频谱柱状图',
+  desc: 'Web Audio API 实时分析 + Canvas 绘制频谱柱状图，支持交替透明度和颜色渐变。',
+  source: 'both',
+  tags: ['canvas', 'audio', '可视化'],
+  status: 'ready',
+  preview: function(container) {
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'width:100%;height:100%';
+    container.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    let t = 0;
+    function resize() { cv.width = container.clientWidth * 2; cv.height = container.clientHeight * 2; }
+    resize();
+    (function draw() {
+      requestAnimationFrame(draw); t += 0.025;
+      const w = cv.width, h = cv.height;
+      ctx.fillStyle = '#101018'; ctx.fillRect(0, 0, w, h);
+      const bars = 48, bw = w / bars * 0.7, gap = w / bars * 0.3;
+      for (let i = 0; i < bars; i++) {
+        const v = (Math.sin(t * 2.5 + i * 0.2) * 0.5 + 0.5) * (Math.sin(t * 1.3 + i * 0.15) * 0.3 + 0.7);
+        const bh = v * h * 0.75;
+        const hue = 240 + i * 3;
+        const a = i % 2 === 0 ? 0.8 : 0.5;
+        ctx.fillStyle = `hsla(${hue},70%,60%,${a})`;
+        ctx.fillRect(i * (bw + gap) + gap / 2, h - bh, bw, bh);
+      }
+    })();
+  },
+  code: `// 音频频谱柱状图
+// 1. 初始化 Web Audio
+const audioCtx = new AudioContext();
+const analyser = audioCtx.createAnalyser();
+analyser.fftSize = 2048;
+const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+// 连接音源
+const source = audioCtx.createMediaElementSource(audioElement);
+source.connect(analyser);
+analyser.connect(audioCtx.destination);
+
+// 2. 绘制频谱
+function drawSpectrum(ctx, w, h) {
+  analyser.getByteFrequencyData(dataArray);
+  ctx.clearRect(0, 0, w, h);
+
+  const bars = 48;
+  const barW = w / bars * 0.7;
+  const gap = w / bars * 0.3;
+
+  for (let i = 0; i < bars; i++) {
+    const value = dataArray[Math.floor(i * dataArray.length / bars)] / 255;
+    const barH = value * h * 0.8;
+    const hue = 240 + i * 3;
+    const alpha = i % 2 === 0 ? 0.8 : 0.5; // 交替透明度
+
+    ctx.fillStyle = \`hsla(\${hue}, 70%, 60%, \${alpha})\`;
+    ctx.fillRect(i * (barW + gap), h - barH, barW, barH);
+  }
+  requestAnimationFrame(() => drawSpectrum(ctx, w, h));
+}`
+},
+
+{
+  id: 'page-transition',
+  name: '页面过渡动画',
+  desc: '视图切换时的退出缩小+位移+透明 → 进入滑入+缩放恢复，支持弹簧物理缓动。',
+  source: 'mychill',
+  tags: ['css', '动画', '过渡'],
+  status: 'ready',
+  preview: function(container) {
+    let state = 0;
+    container.innerHTML = `
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#101018;cursor:pointer;position:relative;overflow:hidden" id="transDemo">
+        <div id="transA" style="position:absolute;padding:16px 32px;border-radius:16px;background:rgba(124,106,255,.12);border:1px solid rgba(124,106,255,.2);font-size:14px;color:#a78bfa;transition:all .45s cubic-bezier(.25,.46,.45,.94)">Page A</div>
+        <div id="transB" style="position:absolute;padding:16px 32px;border-radius:16px;background:rgba(62,207,178,.12);border:1px solid rgba(62,207,178,.2);font-size:14px;color:#6ee7b7;transition:all .45s cubic-bezier(.25,.46,.45,.94);transform:translateX(100%) scale(.98);opacity:0">Page B</div>
+        <div style="position:absolute;bottom:8px;font-size:10px;color:rgba(255,255,255,.2)">点击切换</div>
+      </div>`;
+    container.querySelector('#transDemo').onclick = () => {
+      state = 1 - state;
+      const a = container.querySelector('#transA'), b = container.querySelector('#transB');
+      if (state) {
+        a.style.cssText += ';transform:translateX(-100%) scale(.96);opacity:0';
+        b.style.cssText += ';transform:translateX(0) scale(1);opacity:1';
+      } else {
+        a.style.cssText += ';transform:translateX(0) scale(1);opacity:1';
+        b.style.cssText += ';transform:translateX(100%) scale(.98);opacity:0';
+      }
+    };
+  },
+  code: `/* 页面过渡动画系统 */
+
+/* 退出动画 */
+.page-exit {
+  animation: pageOut 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes pageOut {
+  to {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.985);
+  }
+}
+
+/* 进入动画 */
+.page-enter {
+  animation: pageIn 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* 弹簧版本 (更有弹性) */
+.page-enter-spring {
+  animation: pageInSpring 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes pageInSpring {
+  from {
+    opacity: 0;
+    transform: translateX(80px) scale(0.96) skewX(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1) skewX(0deg);
+  }
+}`
+},
+
+{
+  id: 'bg-texture',
+  name: '背景纹理叠加',
+  desc: '极低不透明度的噪点纹理 + 环境发光球，为纯色背景增加质感深度，纯 CSS 实现。',
+  source: 'mychill',
+  tags: ['css', '背景', '质感'],
+  status: 'ready',
+  preview: function(container) {
+    container.innerHTML = `
+      <div style="width:100%;height:100%;position:relative;background:#141420">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(124,106,255,0.08) 0%,transparent 50%);filter:blur(40px)"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 60%,rgba(62,207,178,0.06) 0%,transparent 45%);filter:blur(50px)"></div>
+        <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.08) 0.5px,transparent 0.5px);background-size:16px 16px;opacity:0.3"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,.3)">噪点 + 环境光球</div>
+      </div>`;
+  },
+  code: `/* 背景纹理叠加系统 — 纯 CSS */
+
+.textured-bg {
+  position: relative;
+  background: #141420;
+}
+
+/* 噪点纹理 */
+.textured-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255,255,255,0.08) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 16px 16px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* 环境发光球 (用额外元素) */
+.ambient-glow-1 {
+  position: absolute;
+  width: 400px; height: 400px;
+  top: 20%; left: 20%;
+  background: radial-gradient(circle,
+    rgba(124,106,255,0.08) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.ambient-glow-2 {
+  position: absolute;
+  width: 350px; height: 350px;
+  bottom: 20%; right: 15%;
+  background: radial-gradient(circle,
+    rgba(62,207,178,0.06) 0%, transparent 65%);
+  filter: blur(50px);
+  pointer-events: none;
+}`
+},
+
+{
+  id: 'gradient-border',
+  name: '渐变发光边框',
+  desc: 'conic-gradient 旋转实现的动态渐变边框，@property 驱动，纯 CSS。',
+  source: 'external',
+  tags: ["css", "动画", "边框"],
+  status: 'ready',
+  preview: function(container) {
+    container.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#101018"><div style="position:relative;width:160px;height:100px;border-radius:16px;overflow:hidden"><div style="position:absolute;inset:-3px;background:conic-gradient(from var(--a,0deg),#7c6aff,#3ecfb2,#ef4444,#fbbf24,#7c6aff);animation:gbSpin 3s linear infinite;border-radius:inherit"></div><div style="position:absolute;inset:2px;background:#101018;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,.7)">Gradient Border</div></div></div><style>@keyframes gbSpin{to{transform:rotate(360deg)}}</style>`;
+  },
+  code: `/* 渐变发光边框 — 纯 CSS */
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gradient-border {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* 旋转的渐变伪元素 */
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -3px; /* 边框宽度 */
+  background: conic-gradient(
+    from var(--border-angle),
+    #7c6aff, #3ecfb2, #ef4444, #fbbf24, #7c6aff
+  );
+  border-radius: inherit;
+  animation: rotateBorder 3s linear infinite;
+}
+
+/* 内部遮罩 (保留边框可见) */
+.gradient-border::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: var(--bg, #101018);
+  border-radius: calc(16px - 2px);
+}
+
+@keyframes rotateBorder {
+  to { --border-angle: 360deg; }
+}
+
+/* 使用方式 */
+<div class="gradient-border" style="width:200px;height:120px">
+  <!-- 内容放在 z-index 更高的子元素中 -->
+  <div style="position:relative;z-index:1;padding:20px">
+    你的内容
+  </div>
+</div>`
+},
+
+{
+  id: 'pulse-dot',
+  name: '脉冲呼吸点',
+  desc: 'scale + opacity 交替的圆形呼吸灯，纯 CSS keyframes 实现。',
+  source: 'external',
+  tags: ["css", "动画"],
+  status: 'ready',
+  preview: function(container) {
+    container.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#101018"><div style="width:16px;height:16px;border-radius:50%;background:#7c6aff;animation:pulse 2s ease-in-out infinite"></div></div><style>@keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.8);opacity:1}}</style>`;
+  },
+  code: `/* 脉冲呼吸点 — 纯 CSS */
+
+/* ─── 核心结构 ─── */
+.pulse-dot {
+  width: 12px;           /* 可调参数: 8~24px */
+  height: 12px;
+  border-radius: 50%;
+  background: #7c6aff;   /* 可调参数: 任意颜色 */
+  animation: pulse 2s ease-in-out infinite; /* 可调参数: 1~4s */
+}
+
+/* ─── 动画 ─── */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.8); opacity: 1; }
+}
+
+/* ─── 使用方式 ─── */
+/* <div class="pulse-dot"></div> */`
+}
+
+
+];
+
+// ═══════════════════════════════════════════
+// RENDER ENGINE
+// ═══════════════════════════════════════════
+const allTags = [...new Set(COMPONENTS.flatMap(c => c.tags))].sort();
+let activeTag = null;
+
+// ── Staggered entrance ──
+// First batch: cards visible at load get immediate staggered entrance
+// Remaining cards: IntersectionObserver triggers them on scroll
+const entranceObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const card = entry.target;
+      const delay = parseInt(card.dataset.entranceDelay || '0', 10);
+      setTimeout(() => {
+        card.style.transition = `opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1)`;
+        card.classList.add('visible');
+      }, delay);
+      entranceObserver.unobserve(card);
+    }
+  });
+}, { threshold: 0.01, rootMargin: '100px 0px' });
+
+// Force-reveal all cards after a safety timeout (prevents invisible-card bug)
+function ensureAllCardsVisible() {
+  document.querySelectorAll('.card:not(.visible)').forEach((card, i) => {
+    setTimeout(() => {
+      card.style.transition = `opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1)`;
+      card.classList.add('visible');
+    }, i * 40);
+  });
+}
+
+// ── Mouse spotlight tracking ──
+document.addEventListener('mousemove', e => {
+  document.querySelectorAll('.card').forEach(card => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--mouse-y', (e.clientY - r.top) + 'px');
+  });
+});
+
+function renderFilterBar() {
+  const bar = document.getElementById('filterBar');
+  bar.innerHTML = `<div class="tag-btn ${!activeTag ? 'active' : ''}" data-tag="">全部</div>` +
+    allTags.map(t => `<div class="tag-btn ${activeTag === t ? 'active' : ''}" data-tag="${t}">${t}</div>`).join('');
+  bar.querySelectorAll('.tag-btn').forEach(btn => {
+    btn.onclick = () => { activeTag = btn.dataset.tag || null; renderFilterBar(); renderGrid(); };
+  });
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  const search = document.getElementById('searchBox').value.toLowerCase();
+  const filtered = COMPONENTS.filter(c => {
+    if (activeTag && !c.tags.includes(activeTag)) return false;
+    if (search && !c.name.toLowerCase().includes(search) && !c.desc.toLowerCase().includes(search) && !c.tags.some(t => t.includes(search))) return false;
+    return true;
+  });
+  document.getElementById('counter').textContent = filtered.length + ' / ' + COMPONENTS.length + ' 个组件';
+  grid.innerHTML = '';
+  filtered.forEach((comp, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    if (comp.bento === 'hero') card.classList.add('bento-hero');
+    if (comp.bento === 'wide') card.classList.add('bento-wide');
+    card.dataset.id = comp.id;
+    card.dataset.entranceDelay = String(idx * 60);
+    const sourceClass = comp.source === 'both' ? 'source-both' : comp.source === 'mineradio' ? 'source-mineradio' : comp.source === 'mychill' ? 'source-mychill' : 'source-' + comp.source.toLowerCase().replace(/[^a-z0-9]/g, '-');
+    const sourceLabel = comp.source === 'both' ? 'Both' : comp.source === 'mineradio' ? 'Mineradio' : comp.source === 'mychill' ? 'MyChill' : comp.source.charAt(0).toUpperCase() + comp.source.slice(1);
+    card.innerHTML = `
+      <div class="card-preview" data-id="${comp.id}"><span class="preview-label">实时预览</span></div>
+      <div class="card-body">
+        <div class="card-title">${comp.name}<span class="card-source ${sourceClass}">${sourceLabel}</span></div>
+        <div class="card-desc">${comp.desc}</div>
+        <div class="card-tags">${comp.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}</div>
+        <div class="card-actions">
+          <button class="btn btn-primary btn-copy" data-id="${comp.id}"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>复制代码</button>
+          <button class="btn btn-secondary btn-view" data-id="${comp.id}"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>查看完整</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+    // Init preview
+    const previewEl = card.querySelector('.card-preview');
+    if (comp.preview) { try { comp.preview(previewEl); } catch (e) { console.warn('Preview error:', comp.id, e); } }
+    // Copy button
+    card.querySelector('.btn-copy').onclick = () => {
+      navigator.clipboard.writeText(comp.code).then(() => showToast('已复制 ' + comp.name + ' 代码'));
+      const btn = card.querySelector('.btn-copy');
+      btn.classList.add('btn-done'); btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>已复制';
+      setTimeout(() => { btn.classList.remove('btn-done'); btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>复制代码'; }, 2000);
+    };
+    // View button
+    card.querySelector('.btn-view').onclick = () => openModal(comp);
+    // Register for entrance animation
+    entranceObserver.observe(card);
+  });
+  // Safety: force-reveal any cards that observer misses (e.g. already in viewport)
+  requestAnimationFrame(() => {
+    setTimeout(ensureAllCardsVisible, 600);
+  });
+}
+
+function openModal(comp) {
+  document.getElementById('modalTitle').textContent = comp.name;
+  document.getElementById('modalCode').textContent = comp.code;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+document.getElementById('modalClose').onclick = document.getElementById('modalDismiss').onclick = () => document.getElementById('modalOverlay').classList.remove('open');
+document.getElementById('modalOverlay').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); };
+document.getElementById('modalCopy').onclick = () => {
+  const code = document.getElementById('modalCode').textContent;
+  navigator.clipboard.writeText(code).then(() => showToast('已复制到剪贴板'));
+};
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+document.getElementById('searchBox').addEventListener('input', renderGrid);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modalOverlay').classList.remove('open'); });
+
+// Init
+renderFilterBar();
+renderGrid();
+</script>
+</body>
+</html>
