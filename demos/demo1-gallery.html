@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Demo 1 — 摄影画廊</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/showcase.css">
+<script src="../assets/showcase.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;overflow:hidden;height:100vh}
@@ -21,7 +24,7 @@ body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,
 .hint{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;color:rgba(255,255,255,.25);pointer-events:none;transition:opacity 1s ease}
 </style>
 </head>
-<body>
+<body data-demo="gallery">
 <div id="bg"></div>
 <div class="ui">
   <div class="top-bar"><span class="logo">Particle Gallery</span><span style="font-size:12px;color:rgba(255,255,255,.3)">拖拽旋转 · 滚轮缩放 · 悬停互动</span></div>
@@ -29,9 +32,9 @@ body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,
   <div class="photo-info"><div class="photo-title" id="title">Mountain Dawn</div><div class="photo-author" id="author">click a photo below</div></div>
   <div class="gallery-strip" id="strip"></div>
 </div>
-<div class="hint" id="hint">点击下方缩略图，照片将化为粒子</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="ParticleCoverSystem.js"></script>
+<div class="hint" id="hint"></div>
+<script src="../vendor/three.min.js"></script>
+<script src="../engine/ParticleCoverSystem.js"></script>
 <script>
 const PHOTOS = [
   { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop', title: 'Alpine Peaks', author: 'Samuel Ferrara', tint: '#6ec6ff' },
@@ -39,7 +42,6 @@ const PHOTOS = [
   { url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&h=400&fit=crop', title: 'Forest Path', author: 'Lukasz Szmigiel', tint: '#7ecf8b' },
   { url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&h=400&fit=crop', title: 'Nebula', author: 'Aldebaran S', tint: '#c084fc' },
   { url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&h=400&fit=crop', title: 'Ocean Waves', author: 'Matt Hardy', tint: '#38bdf8' },
-  { url: 'https://images.unsplash.com/photo-1522383225653-ed16ec4b4fe6?w=400&h=400&fit=crop', title: 'Cherry Blossom', author: 'AJ', tint: '#f472b6' },
   { url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=400&fit=crop', title: 'Retro Arcade', author: 'Lorenzo Herrera', tint: '#fb7185' },
 ];
 
@@ -56,10 +58,10 @@ const ps = new ParticleCoverSystem(document.getElementById('bg'), {
 // 渲染缩略图
 const strip = document.getElementById('strip');
 PHOTOS.forEach((p, i) => {
-  const img = document.createElement('img');
-  img.className = 'thumb'; img.src = p.url; img.alt = p.title;
-  img.onclick = () => selectPhoto(i);
-  strip.appendChild(img);
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'thumb'; button.setAttribute('aria-label', p.title);
+  const img = document.createElement('img'); img.src = p.url; img.alt = '';
+  button.append(img); button.onclick = () => selectPhoto(i); strip.appendChild(button);
 });
 
 let current = -1;
@@ -75,7 +77,7 @@ function selectPhoto(i) {
 
   document.getElementById('title').textContent = p.title;
   document.getElementById('author').textContent = p.author;
-  document.querySelectorAll('.thumb').forEach((t, j) => t.classList.toggle('active', j === i));
+  document.querySelectorAll('.thumb').forEach((t, j) => { t.classList.toggle('active', j === i); t.setAttribute('aria-pressed', String(j === i)); });
   document.getElementById('hint').style.opacity = '0';
 }
 

@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Demo 3 — 麦克风实时驱动</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/showcase.css">
+<script src="../assets/showcase.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;overflow:hidden;height:100vh}
@@ -31,7 +34,7 @@ body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,
 .img-dot.active{opacity:1;border-color:rgba(255,255,255,.4)}
 </style>
 </head>
-<body>
+<body data-demo="mic">
 <div id="scene"></div>
 <div class="ui">
   <div class="top">
@@ -39,7 +42,7 @@ body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,
     <p>对着麦克风说话、唱歌、拍手 — 粒子会实时响应你的声音</p>
   </div>
   <div class="center">
-    <button class="mic-btn" id="micBtn" title="点击开启麦克风">
+    <button class="mic-btn" id="micBtn" type="button" title="开启麦克风" aria-label="开启麦克风" aria-pressed="false">
       <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
     </button>
   </div>
@@ -50,15 +53,15 @@ body{background:#0a0a0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,
   <div class="meter"><div class="meter-bar-wrap"><div class="meter-bar" id="mTreb" style="height:0%;background:#3b82f6"></div></div><div class="meter-label">Treble</div><div class="meter-val" id="vTreb">0</div></div>
 </div>
 <div class="image-bar" id="imageBar"></div>
+<p class="mic-status" id="micStatus" role="status">麦克风已关闭</p>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="ParticleCoverSystem.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../engine/ParticleCoverSystem.js"></script>
 <script>
 const IMAGES = [
   { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop', tint: '#6ec6ff' },
   { url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&h=400&fit=crop', tint: '#c084fc' },
   { url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=400&fit=crop', tint: '#fb7185' },
-  { url: 'https://images.unsplash.com/photo-1522383225653-ed16ec4b4fe6?w=400&h=400&fit=crop', tint: '#f472b6' },
   { url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop', tint: '#38bdf8' },
 ];
 
@@ -75,29 +78,48 @@ const ps = new ParticleCoverSystem(document.getElementById('scene'), {
 // 侧边图片选择
 const bar = document.getElementById('imageBar');
 IMAGES.forEach((im, i) => {
-  const img = document.createElement('img');
-  img.className = 'img-dot'; img.src = im.url;
-  img.onclick = () => {
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'img-dot'; button.setAttribute('aria-label', '图片 ' + (i + 1));
+  button.setAttribute('aria-pressed', String(i === 0));
+  const img = document.createElement('img'); img.src = im.url; img.alt = ''; button.append(img);
+  button.onclick = () => {
     ps.loadCover(im.url);
     ps.setTint(im.tint, 0.15);
-    document.querySelectorAll('.img-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+    document.querySelectorAll('.img-dot').forEach((d, j) => { d.classList.toggle('active', j === i); d.setAttribute('aria-pressed', String(j === i)); });
   };
-  bar.appendChild(img);
+  bar.appendChild(button);
 });
 // 默认加载第一张
 setTimeout(() => { ps.loadCover(IMAGES[0].url); ps.setTint(IMAGES[0].tint, 0.15); document.querySelector('.img-dot').classList.add('active'); }, 500);
 
 // ── 麦克风音频分析 ──
-let audioCtx, analyser, dataArray, micActive = false;
+let audioCtx, analyser, dataArray, micStream, micSource, micActive = false;
+const micButton = document.getElementById('micBtn');
+const micStatus = document.getElementById('micStatus');
+function stopMic() {
+  micActive = false;
+  micStream?.getTracks().forEach(track => track.stop()); micStream = null;
+  micSource?.disconnect(); micSource = null;
+  if (audioCtx?.state === 'running') audioCtx.suspend().catch(() => {});
+  micButton.classList.remove('active'); micButton.setAttribute('aria-pressed', 'false');
+  micButton.setAttribute('aria-label', '开启麦克风'); micButton.title = '开启麦克风';
+  micStatus.textContent = '麦克风已关闭';
+  ['vBass', 'vMid', 'vTreb'].forEach(id => document.getElementById(id).textContent = '0');
+}
+window.addEventListener('pagehide', stopMic);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopMic(); });
 
 document.getElementById('micBtn').onclick = async () => {
   const btn = document.getElementById('micBtn');
   if (micActive) {
-    micActive = false; btn.classList.remove('active');
+    stopMic();
     return;
   }
+  btn.disabled = true; micStatus.textContent = '等待麦克风授权';
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('unsupported');
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (document.hidden) { stopMic(); return; }
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       analyser = audioCtx.createAnalyser();
@@ -105,12 +127,16 @@ document.getElementById('micBtn').onclick = async () => {
       analyser.smoothingTimeConstant = 0.6;
       dataArray = new Uint8Array(analyser.frequencyBinCount);
     }
-    const source = audioCtx.createMediaStreamSource(stream);
-    source.connect(analyser);
+    await audioCtx.resume();
+    micSource = audioCtx.createMediaStreamSource(micStream);
+    micSource.connect(analyser);
+    micStream.getAudioTracks()[0].addEventListener('ended', stopMic);
     micActive = true; btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', '关闭麦克风'); btn.title = '关闭麦克风';
+    micStatus.textContent = '麦克风已开启';
   } catch (e) {
-    alert('无法访问麦克风，请允许浏览器权限');
-  }
+    stopMic(); micStatus.textContent = e.name === 'NotAllowedError' ? '未获得麦克风权限' : '无法使用麦克风，请检查设备和浏览器权限';
+  } finally { btn.disabled = false; }
 };
 
 // ── 每帧分析频谱并喂给粒子系统 ──
