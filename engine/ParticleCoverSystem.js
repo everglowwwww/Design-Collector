@@ -191,8 +191,10 @@ void main(){
 
   P.loadCover = function (url) {
     if (!url) return; var self = this;
+    var request = this._coverRequest = (this._coverRequest || 0) + 1;
     var img = new Image(); img.crossOrigin = 'anonymous';
     img.onload = function () {
+      if (self._disposed || self._coverRequest !== request) return;
       var sz = 256, cv = document.createElement('canvas'); cv.width = cv.height = sz;
       var cx = cv.getContext('2d'), iw = img.naturalWidth, ih = img.naturalHeight, s = Math.min(iw, ih);
       cx.drawImage(img, (iw - s) / 2, (ih - s) / 2, s, s, 0, 0, sz, sz);
@@ -200,7 +202,9 @@ void main(){
       self._coverTex.image = cv; self._coverTex.needsUpdate = true; self.U.uHasCover.value = 1;
       var edgeCv = self._buildEdgeDepth(cv); self._edgeTex.image = edgeCv; self._edgeTex.needsUpdate = true; self.U.uHasDepth.value = 1;
       self._colorMix = { t: 0, target: 1, speed: 1 / 1.4 }; self.U.uBurstAmt.value = 0.15; self._camPunch = 0.12; self._alphaTarget = 1;
+      window.dispatchEvent(new Event('particlecoverload'));
     };
+    img.onerror = function () { if (!self._disposed && self._coverRequest === request) window.dispatchEvent(new Event('particlecovererror')); };
     img.src = url;
   };
 
@@ -298,17 +302,18 @@ void main(){
 
   P._bindEvents = function () {
     var self = this, el = this.renderer.domElement; this._handlers = {};
-    this._handlers.mm = function (e) { if (!self.opts.mouseInteraction) return; self._mouseActive = true; var ndc = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); var ray = new THREE.Raycaster(); ray.setFromCamera(ndc, self.camera); var plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(); if (ray.ray.intersectPlane(plane, hit)) self._mouseWorld.set(hit.x, hit.y); };
-    el.addEventListener('mousemove', this._handlers.mm);
+    this._handlers.mm = function (e) { if (!self.opts.mouseInteraction) return; self._mouseActive = true; var rect = el.getBoundingClientRect(); var ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1); var ray = new THREE.Raycaster(); ray.setFromCamera(ndc, self.camera); var plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(); if (ray.ray.intersectPlane(plane, hit)) self._mouseWorld.set(hit.x, hit.y); };
+    el.addEventListener('pointermove', this._handlers.mm);
     this._handlers.ml = function () { self._mouseActive = false; self._mouseWorld.set(-999, -999); };
-    el.addEventListener('mouseleave', this._handlers.ml);
+    el.addEventListener('pointerleave', this._handlers.ml);
     if (this.opts.orbitControl) {
-      this._handlers.md = function (e) { self._isDragging = true; self._orbit.last.x = e.clientX; self._orbit.last.y = e.clientY; self._orbit.rotating = true; };
-      el.addEventListener('mousedown', this._handlers.md);
+      this._handlers.md = function (e) { if (!e.isPrimary || e.button !== 0) return; el.setPointerCapture(e.pointerId); self._isDragging = true; self._orbit.last.x = e.clientX; self._orbit.last.y = e.clientY; self._orbit.rotating = true; };
+      el.addEventListener('pointerdown', this._handlers.md);
       this._handlers.mu = function () { self._isDragging = false; self._orbit.rotating = false; };
-      window.addEventListener('mouseup', this._handlers.mu);
+      window.addEventListener('pointerup', this._handlers.mu);
+      window.addEventListener('pointercancel', this._handlers.mu);
       this._handlers.drag = function (e) { if (!self._isDragging) return; self._orbit.userTheta += (e.clientX - self._orbit.last.x) * .005; self._orbit.userPhi -= (e.clientY - self._orbit.last.y) * .005; self._orbit.userPhi = Math.max(self._orbit.minPhi, Math.min(self._orbit.maxPhi, self._orbit.userPhi)); self._orbit.last.x = e.clientX; self._orbit.last.y = e.clientY; };
-      window.addEventListener('mousemove', this._handlers.drag);
+      window.addEventListener('pointermove', this._handlers.drag);
       this._handlers.wh = function (e) { self._orbit.userRadius += e.deltaY * .005; self._orbit.userRadius = Math.max(self._orbit.minRadius, Math.min(self._orbit.maxRadius, self._orbit.userRadius)); };
       el.addEventListener('wheel', this._handlers.wh, { passive: true });
     }
@@ -318,9 +323,9 @@ void main(){
 
   P._unbindEvents = function () {
     var el = this.renderer.domElement, h = this._handlers; if (!h) return;
-    if (h.mm) el.removeEventListener('mousemove', h.mm); if (h.ml) el.removeEventListener('mouseleave', h.ml);
-    if (h.md) el.removeEventListener('mousedown', h.md); if (h.mu) window.removeEventListener('mouseup', h.mu);
-    if (h.drag) window.removeEventListener('mousemove', h.drag); if (h.wh) el.removeEventListener('wheel', h.wh);
+    if (h.mm) el.removeEventListener('pointermove', h.mm); if (h.ml) el.removeEventListener('pointerleave', h.ml);
+    if (h.md) el.removeEventListener('pointerdown', h.md); if (h.mu) { window.removeEventListener('pointerup', h.mu); window.removeEventListener('pointercancel', h.mu); }
+    if (h.drag) window.removeEventListener('pointermove', h.drag); if (h.wh) el.removeEventListener('wheel', h.wh);
     if (h.rs) window.removeEventListener('resize', h.rs);
   };
 

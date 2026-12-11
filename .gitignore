@@ -17,3 +17,7 @@
 # Python
 __pycache__/
 *.pyc
+
+# Generated showcase and local verification
+dist/
+.showcase-qa/
