@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-14",
+  "description": "Move-time hashes; active QA script paths are adjusted after moving. Original archived documents retain historical paths.",
+  "moves": [
+    {
+      "from": "README.md",
+      "to": "docs/archive/project/README-before-cleanup.md",
+      "sha256": "610bbed38f993b5b814a3922a5d096c332d039e7c36c4841c231e2d25d832b62"
+    },
+    {
+      "from": "design-qa.md",
+      "to": "docs/archive/qa/v02-design-qa.md",
+      "sha256": "24d7815b2508395d3cba78ae5ce8dce36665adfd05ffd77ac171339875bd5527"
+    },
+    {
+      "from": "SKILL.md",
+      "to": "archive/agent-skill/SKILL.md",
+      "sha256": "9ec6e947f8262a37d3c7c15d429977fd62fff944f7a62d36a521fcaea698ee32"
+    },
+    {
+      "from": "config.json",
+      "to": "archive/agent-skill/config.json",
+      "sha256": "4bac79a1a334ae53b5973a4e993cb614c08757ab4313f358bde043ff8b4e6783"
+    },
+    {
+      "from": "scripts/inject_component.py",
+      "to": "archive/agent-skill/scripts/inject_component.py",
+      "sha256": "f88d02e0b9fdf866ecb14eba8f827cdb4289ffe794f2d2ab2ad79e0eec8bce50"
+    },
+    {
+      "from": "scripts/verify_showcase.cjs",
+      "to": "archive/qa/verify_showcase.cjs",
+      "sha256": "99eda847703c3b3a55e3d13fd57bd51f823bdb531761e33607ee355fd72306a7"
+    },
+    {
+      "from": "scripts/verify_v06.mjs",
+      "to": "scripts/qa/verify_v06.mjs",
+      "sha256": "5a200db0d43ea0068de748c22db02037e9989c22a789b2c0e15636c6b4b1ffa2"
+    },
+    {
+      "from": "scripts/verify_entry_rotation.mjs",
+      "to": "scripts/qa/verify_entry_rotation.mjs",
+      "sha256": "0c69b3d9e6778894915abf5787ecbc5c8c844ab8d8db20ce5e42a8a921939be9"
+    },
+    {
+      "from": "references/component-json-spec.md",
+      "to": "archive/agent-skill/references/component-json-spec.md",
+      "sha256": "ab9337f9fee7f46d640bec4be9e4c9e61eb319a555922969a0db1fbff677902b"
+    },
+    {
+      "from": "references/logo-b-refinements.mjs",
+      "to": "docs/archive/branding/logo-b-refinements.mjs",
+      "sha256": "3fb0cf44c4ba68c4305824d58c05148842539300b93d74f482a727706bdd0d50"
+    },
+    {
+      "from": "references/logo-b-refinements.png",
+      "to": "docs/archive/branding/logo-b-refinements.png",
+      "sha256": "dd179ada20eea6c47ae3da585fe8daacbf814cd03374d26bcbaf757c417349cb"
+    },
+    {
+      "from": "references/logo-b-refinements.svg",
+      "to": "docs/archive/branding/logo-b-refinements.svg",
+      "sha256": "14fd032ac63fdf5ae066ed71ecc5ad799b11878fba10ee415d1573dad4f1c2c5"
+    },
+    {
+      "from": "references/logo-b1-slot.svg",
+      "to": "docs/archive/branding/logo-b1-slot.svg",
+      "sha256": "61a2f5d37dd2a9a4cd049d13b824f3aaea15e31cff9b6e7c2847b1cd1d519a05"
+    },
+    {
+      "from": "references/logo-b2-fold.svg",
+      "to": "docs/archive/branding/logo-b2-fold.svg",
+      "sha256": "ad4aad86e457e35e27b1042e1c34ba01ea1c959544324e126a4713a5751a4d99"
+    },
+    {
+      "from": "references/logo-b3-turn.svg",
+      "to": "docs/archive/branding/logo-b3-turn.svg",
+      "sha256": "4b41a2273d341fc3de7fd82f9aea45d8c2e141fdf4765945b037d7b5aa72437d"
+    },
+    {
+      "from": "references/logo-directions.html",
+      "to": "docs/archive/branding/logo-directions.html",
+      "sha256": "729d9a2c4433727775203cba125399f2cb2916c4816eacb792051eeb9beedd38"
+    },
+    {
+      "from": "references/logo-directions.png",
+      "to": "docs/archive/branding/logo-directions.png",
+      "sha256": "300165de6bbc1138e6ebb8b81df2bd8cffcb516b9cb5e70d28c071245060acb1"
+    },
+    {
+      "from": "references/logo-directions.svg",
+      "to": "docs/archive/branding/logo-directions.svg",
+      "sha256": "7868a0192c8ac49a8529c42222fbd28183183c04ff561879d3737258fdb093ac"
+    },
+    {
+      "from": "references/logo-exploration-v3.md",
+      "to": "docs/archive/branding/logo-exploration-v3.md",
+      "sha256": "9d14ff87b17157d661f2da0ec320ed56a0f3de9ff870f9abdb60c6d906a51ddd"
+    },
+    {
+      "from": "references/logo-v3-01-folio.png",
+      "to": "docs/archive/branding/logo-v3-01-folio.png",
+      "sha256": "380af513123d827787ff919cb1849248bd3fbd79d7e8888a5916890160e3e671"
+    },
+    {
+      "from": "references/logo-v3-02-splice.png",
+      "to": "docs/archive/branding/logo-v3-02-splice.png",
+      "sha256": "81a43eccfb4183d14e7a4f5f75eb8c8f6d46fbe946f465e9409f39b07f89056e"
+    },
+    {
+      "from": "references/render-logo-directions.mjs",
+      "to": "docs/archive/branding/render-logo-directions.mjs",
+      "sha256": "7586f5bcc8b4c31aa570fe598bbe80ec7f3a524e2136ebc5a130514cd2814d24"
+    },
+    {
+      "from": "references/v03-react-and-project-storage.md",
+      "to": "docs/archive/qa/v03-react-and-project-storage.md",
+      "sha256": "7ef5af5efc08589ce1d6cbd7451e532f0d02291717b88197df0f031d709d3097"
+    },
+    {
+      "from": "references/v04-collected-previews.md",
+      "to": "docs/archive/qa/v04-collected-previews.md",
+      "sha256": "57f71c68e27a8df4d24f28dc3105ff8e29934e8eb7ac04cd218b472232622a4b"
+    },
+    {
+      "from": "references/v05-signature-and-brand.md",
+      "to": "docs/archive/qa/v05-signature-and-brand.md",
+      "sha256": "7085c6a101ba8ecf5fbf9240d69eaa7a4edd388548afb9fb44c6c1b79d8873d6"
+    },
+    {
+      "from": "references/v06-folio-and-eighty.md",
+      "to": "docs/archive/qa/v06-folio-and-eighty.md",
+      "sha256": "a0fd2f551b242f923e25f4f1dec405abca4b94dea89b49079f85792b56f9518e"
+    },
+    {
+      "from": "references/v07-phase-rotation.md",
+      "to": "docs/archive/qa/v07-phase-rotation.md",
+      "sha256": "affc2b2891c7cc4a0eaf6567f21334fea4dd4f1caf16417df1a96b1ea6d27dea"
+    }
+  ]
+}

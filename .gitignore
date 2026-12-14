@@ -21,3 +21,10 @@ __pycache__/
 # Generated showcase and local verification
 dist/
 .showcase-qa/
+node_modules/
+assets/library-app.js
+assets/preview-runtime.js
+data/*.tmp-*
+vendor/inter-latin-variable.woff2
+vendor/INTER-OFL.txt
+vendor/runtime-licenses/

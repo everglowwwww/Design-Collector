@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790">
+<rect width="1200" height="790" fill="#100f15"/>
+<g font-family="Inter, PingFang SC, sans-serif" letter-spacing="0">
+<text x="32" y="45" font-size="23" fill="#f0eef5" font-weight="550">Design Collector · Logo 方向</text>
+<text x="32" y="70" font-size="13" fill="#aaa6b4" font-weight="400">同一配色与字标，比较图形、单色和小尺寸；当前网页暂不替换。</text>
+<g transform="translate(32 94)">
+    <rect width="558" height="306" rx="8" fill="#17151d" stroke="#34303e"/>
+    <text x="20" y="31" font-size="13" fill="#b18af7" font-weight="550">A</text><text x="48" y="32" font-size="17" fill="#f0eef5" font-weight="550">归档匣</text>
+    <svg x="68" y="64" width="92" height="92" viewBox="0 0 32 32">
+  <path d="M11 3H21V18H11Z" fill="#b18af7" />
+  <path d="M4 14H8V23H24V14H28V28H4Z" fill="#f0eef5" />
+  <path d="M13 25H19" fill="none" stroke="#17151d" stroke-width="1.5" />
+</svg><svg x="253" y="78" width="64" height="64" viewBox="0 0 32 32">
+  <path d="M11 3H21V18H11Z" fill="#f0eef5" />
+  <path d="M4 14H8V23H24V14H28V28H4Z" fill="#f0eef5" />
+  <path d="M13 25H19" fill="none" stroke="#17151d" stroke-width="1.5" />
+</svg>
+    <rect x="420" y="70" width="76" height="76" rx="4" fill="#e9e8ed"/><svg x="432" y="82" width="52" height="52" viewBox="0 0 32 32">
+  <path d="M11 3H21V18H11Z" fill="#19171e" />
+  <path d="M4 14H8V23H24V14H28V28H4Z" fill="#19171e" />
+  <path d="M13 25H19" fill="none" stroke="#e9e8ed" stroke-width="1.5" />
+</svg>
+    <path d="M20 183H538M20 231H538" stroke="#34303e"/>
+    <svg x="21" y="195" width="23" height="23" viewBox="0 0 32 32">
+  <path d="M11 3H21V18H11Z" fill="#b18af7" />
+  <path d="M4 14H8V23H24V14H28V28H4Z" fill="#f0eef5" />
+  <path d="M13 25H19" fill="none" stroke="#17151d" stroke-width="1.5" />
+</svg><text x="53" y="212" font-size="13" fill="#f0eef5" font-weight="550">Design Collector</text>
+    <svg x="459" y="198" width="16" height="16" viewBox="0 0 32 32">
+  <path d="M11 3H21V18H11Z" fill="#b18af7" />
+  <path d="M4 14H8V23H24V14H28V28H4Z" fill="#f0eef5" />
+  <path d="M13 25H19" fill="none" stroke="#17151d" stroke-width="1.5" />
+</svg><svg x="500" y="194" width="24" height="24" viewBox="0 0 32 32">
+  <path d="M11 3H21V18H11Z" fill="#b18af7" />
+  <path d="M4 14H8V23H24V14H28V28H4Z" fill="#f0eef5" />
+  <path d="M13 25H19" fill="none" stroke="#17151d" stroke-width="1.5" />
+</svg>
+    <text x="20" y="259" font-size="13" fill="#c9c4d2" font-weight="400">一张素材卡，放进自己的收藏匣。</text><text x="20" y="283" font-size="12" fill="#aaa6b4" font-weight="400">最直观；工具感更强，品牌独特性稍弱。</text>
+  </g><g transform="translate(610 94)">
+    <rect width="558" height="306" rx="8" fill="#17151d" stroke="#34303e"/>
+    <text x="20" y="31" font-size="13" fill="#b18af7" font-weight="550">B</text><text x="48" y="32" font-size="17" fill="#f0eef5" font-weight="550">C 形藏夹</text>
+    <svg x="68" y="64" width="92" height="92" viewBox="0 0 32 32">
+  <path d="M25 7.8A12 12 0 1 0 25 24.2" fill="none" stroke="#f0eef5" stroke-width="4.5" stroke-linecap="square" />
+  <path d="M23 11H31V21H23Z" transform="rotate(-12 27 16)" fill="#b18af7" />
+</svg><svg x="253" y="78" width="64" height="64" viewBox="0 0 32 32">
+  <path d="M25 7.8A12 12 0 1 0 25 24.2" fill="none" stroke="#f0eef5" stroke-width="4.5" stroke-linecap="square" />
+  <path d="M23 11H31V21H23Z" transform="rotate(-12 27 16)" fill="#f0eef5" />
+</svg>
+    <rect x="420" y="70" width="76" height="76" rx="4" fill="#e9e8ed"/><svg x="432" y="82" width="52" height="52" viewBox="0 0 32 32">
+  <path d="M25 7.8A12 12 0 1 0 25 24.2" fill="none" stroke="#19171e" stroke-width="4.5" stroke-linecap="square" />
+  <path d="M23 11H31V21H23Z" transform="rotate(-12 27 16)" fill="#19171e" />
+</svg>
+    <path d="M20 183H538M20 231H538" stroke="#34303e"/>
+    <svg x="21" y="195" width="23" height="23" viewBox="0 0 32 32">
+  <path d="M25 7.8A12 12 0 1 0 25 24.2" fill="none" stroke="#f0eef5" stroke-width="4.5" stroke-linecap="square" />
+  <path d="M23 11H31V21H23Z" transform="rotate(-12 27 16)" fill="#b18af7" />
+</svg><text x="53" y="212" font-size="13" fill="#f0eef5" font-weight="550">Design Collector</text>
+    <svg x="459" y="198" width="16" height="16" viewBox="0 0 32 32">
+  <path d="M25 7.8A12 12 0 1 0 25 24.2" fill="none" stroke="#f0eef5" stroke-width="4.5" stroke-linecap="square" />
+  <path d="M23 11H31V21H23Z" transform="rotate(-12 27 16)" fill="#b18af7" />
+</svg><svg x="500" y="194" width="24" height="24" viewBox="0 0 32 32">
+  <path d="M25 7.8A12 12 0 1 0 25 24.2" fill="none" stroke="#f0eef5" stroke-width="4.5" stroke-linecap="square" />
+  <path d="M23 11H31V21H23Z" transform="rotate(-12 27 16)" fill="#b18af7" />
+</svg>
+    <text x="20" y="259" font-size="13" fill="#c9c4d2" font-weight="400">Collector 的 C，接住一块素材。</text><text x="20" y="283" font-size="12" fill="#aaa6b4" font-weight="400">延续当前方向；更简洁，但语义稍抽象。</text>
+  </g><g transform="translate(32 420)">
+    <rect width="558" height="306" rx="8" fill="#17151d" stroke="#34303e"/>
+    <text x="20" y="31" font-size="13" fill="#b18af7" font-weight="550">C</text><text x="48" y="32" font-size="17" fill="#f0eef5" font-weight="550">收藏叠片</text>
+    <svg x="68" y="64" width="92" height="92" viewBox="0 0 32 32">
+  <path d="M4 7L19 3L25 25L10 29Z" fill="none" stroke="#f0eef5" stroke-width="2.5" opacity=".5" />
+  <path d="M11 6H28V28H11Z" fill="#17151d" stroke="#f0eef5" stroke-width="2.5" />
+  <path d="M20 5H28V14L24 11L20 14Z" fill="#b18af7" />
+</svg><svg x="253" y="78" width="64" height="64" viewBox="0 0 32 32">
+  <path d="M4 7L19 3L25 25L10 29Z" fill="none" stroke="#f0eef5" stroke-width="2.5" opacity=".5" />
+  <path d="M11 6H28V28H11Z" fill="#17151d" stroke="#f0eef5" stroke-width="2.5" />
+  <path d="M20 5H28V14L24 11L20 14Z" fill="#f0eef5" />
+</svg>
+    <rect x="420" y="70" width="76" height="76" rx="4" fill="#e9e8ed"/><svg x="432" y="82" width="52" height="52" viewBox="0 0 32 32">
+  <path d="M4 7L19 3L25 25L10 29Z" fill="none" stroke="#19171e" stroke-width="2.5" opacity=".5" />
+  <path d="M11 6H28V28H11Z" fill="#e9e8ed" stroke="#19171e" stroke-width="2.5" />
+  <path d="M20 5H28V14L24 11L20 14Z" fill="#19171e" />
+</svg>
+    <path d="M20 183H538M20 231H538" stroke="#34303e"/>
+    <svg x="21" y="195" width="23" height="23" viewBox="0 0 32 32">
+  <path d="M4 7L19 3L25 25L10 29Z" fill="none" stroke="#f0eef5" stroke-width="2.5" opacity=".5" />
+  <path d="M11 6H28V28H11Z" fill="#17151d" stroke="#f0eef5" stroke-width="2.5" />
+  <path d="M20 5H28V14L24 11L20 14Z" fill="#b18af7" />
+</svg><text x="53" y="212" font-size="13" fill="#f0eef5" font-weight="550">Design Collector</text>
+    <svg x="459" y="198" width="16" height="16" viewBox="0 0 32 32">
+  <path d="M4 7L19 3L25 25L10 29Z" fill="none" stroke="#f0eef5" stroke-width="2.5" opacity=".5" />
+  <path d="M11 6H28V28H11Z" fill="#17151d" stroke="#f0eef5" stroke-width="2.5" />
+  <path d="M20 5H28V14L24 11L20 14Z" fill="#b18af7" />
+</svg><svg x="500" y="194" width="24" height="24" viewBox="0 0 32 32">
+  <path d="M4 7L19 3L25 25L10 29Z" fill="none" stroke="#f0eef5" stroke-width="2.5" opacity=".5" />
+  <path d="M11 6H28V28H11Z" fill="#17151d" stroke="#f0eef5" stroke-width="2.5" />
+  <path d="M20 5H28V14L24 11L20 14Z" fill="#b18af7" />
+</svg>
+    <text x="20" y="259" font-size="13" fill="#c9c4d2" font-weight="400">层叠卡片与书签，表达留下值得复用的素材。</text><text x="20" y="283" font-size="12" fill="#aaa6b4" font-weight="400">贴近素材库；小尺寸细节相对更多。</text>
+  </g><g transform="translate(610 420)">
+    <rect width="558" height="306" rx="8" fill="#17151d" stroke="#34303e"/>
+    <text x="20" y="31" font-size="13" fill="#b18af7" font-weight="550">D</text><text x="48" y="32" font-size="17" fill="#f0eef5" font-weight="550">DC 连字</text>
+    <svg x="68" y="64" width="92" height="92" viewBox="0 0 40 32">
+  <path d="M2 5H9C16 5 20 9 20 16S16 27 9 27H2V5ZM8 11V21H9C12.5 21 14.5 19.5 14.5 16S12.5 11 9 11Z" fill="#f0eef5" fill-rule="evenodd" />
+  <path d="M38 7L34 12C33 11 32 10 30 10C27 10 25 12.5 25 16S27 22 30 22C32 22 33 21 34 20L38 25C35.5 27 33 28 30 28C23 28 19 23 19 16S23 4 30 4C33 4 35.5 5 38 7Z" fill="#b18af7" />
+</svg><svg x="253" y="78" width="64" height="64" viewBox="0 0 40 32">
+  <path d="M2 5H9C16 5 20 9 20 16S16 27 9 27H2V5ZM8 11V21H9C12.5 21 14.5 19.5 14.5 16S12.5 11 9 11Z" fill="#f0eef5" fill-rule="evenodd" />
+  <path d="M38 7L34 12C33 11 32 10 30 10C27 10 25 12.5 25 16S27 22 30 22C32 22 33 21 34 20L38 25C35.5 27 33 28 30 28C23 28 19 23 19 16S23 4 30 4C33 4 35.5 5 38 7Z" fill="#f0eef5" />
+</svg>
+    <rect x="420" y="70" width="76" height="76" rx="4" fill="#e9e8ed"/><svg x="432" y="82" width="52" height="52" viewBox="0 0 40 32">
+  <path d="M2 5H9C16 5 20 9 20 16S16 27 9 27H2V5ZM8 11V21H9C12.5 21 14.5 19.5 14.5 16S12.5 11 9 11Z" fill="#19171e" fill-rule="evenodd" />
+  <path d="M38 7L34 12C33 11 32 10 30 10C27 10 25 12.5 25 16S27 22 30 22C32 22 33 21 34 20L38 25C35.5 27 33 28 30 28C23 28 19 23 19 16S23 4 30 4C33 4 35.5 5 38 7Z" fill="#19171e" />
+</svg>
+    <path d="M20 183H538M20 231H538" stroke="#34303e"/>
+    <svg x="21" y="195" width="23" height="23" viewBox="0 0 40 32">
+  <path d="M2 5H9C16 5 20 9 20 16S16 27 9 27H2V5ZM8 11V21H9C12.5 21 14.5 19.5 14.5 16S12.5 11 9 11Z" fill="#f0eef5" fill-rule="evenodd" />
+  <path d="M38 7L34 12C33 11 32 10 30 10C27 10 25 12.5 25 16S27 22 30 22C32 22 33 21 34 20L38 25C35.5 27 33 28 30 28C23 28 19 23 19 16S23 4 30 4C33 4 35.5 5 38 7Z" fill="#b18af7" />
+</svg><text x="53" y="212" font-size="13" fill="#f0eef5" font-weight="550">Design Collector</text>
+    <svg x="459" y="198" width="16" height="16" viewBox="0 0 40 32">
+  <path d="M2 5H9C16 5 20 9 20 16S16 27 9 27H2V5ZM8 11V21H9C12.5 21 14.5 19.5 14.5 16S12.5 11 9 11Z" fill="#f0eef5" fill-rule="evenodd" />
+  <path d="M38 7L34 12C33 11 32 10 30 10C27 10 25 12.5 25 16S27 22 30 22C32 22 33 21 34 20L38 25C35.5 27 33 28 30 28C23 28 19 23 19 16S23 4 30 4C33 4 35.5 5 38 7Z" fill="#b18af7" />
+</svg><svg x="500" y="194" width="24" height="24" viewBox="0 0 40 32">
+  <path d="M2 5H9C16 5 20 9 20 16S16 27 9 27H2V5ZM8 11V21H9C12.5 21 14.5 19.5 14.5 16S12.5 11 9 11Z" fill="#f0eef5" fill-rule="evenodd" />
+  <path d="M38 7L34 12C33 11 32 10 30 10C27 10 25 12.5 25 16S27 22 30 22C32 22 33 21 34 20L38 25C35.5 27 33 28 30 28C23 28 19 23 19 16S23 4 30 4C33 4 35.5 5 38 7Z" fill="#b18af7" />
+</svg>
+    <text x="20" y="259" font-size="13" fill="#c9c4d2" font-weight="400">Design / Collector 首字母组合。</text><text x="20" y="283" font-size="12" fill="#aaa6b4" font-weight="400">品牌感直接；无法仅凭图形理解收藏功能。</text>
+  </g>
+<text x="32" y="767" font-size="12" fill="#aaa6b4" font-weight="400">每组上方：彩色 / 深底单色 / 浅底单色；下方：顶栏字标 / 16px / 24px。</text>
+</g></svg>

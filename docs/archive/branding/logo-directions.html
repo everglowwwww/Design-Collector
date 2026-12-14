@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Collector - Logo Directions</title>
+<style>
+@font-face{font-family:Inter;src:url('../vendor/inter-latin-variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#100f15;color:#f0eef5;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;letter-spacing:0}main{max-width:1240px;margin:auto;padding:32px}header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}h1{font-size:22px;font-weight:550;margin:0}header p{margin:0;color:#aaa6b4;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.option{border:1px solid #34303e;border-radius:8px;overflow:hidden;background:#17151d}.label{padding:16px 20px 0;display:flex;align-items:baseline;gap:12px}.label span{color:#b18af7;font-size:12px}.label h2{font-size:16px;font-weight:550;margin:0}.label small{margin-left:auto;font-size:11px;color:#aaa6b4}.specimen{height:142px;display:flex;align-items:center;justify-content:center;gap:68px}.big{width:88px;height:88px;color:#f0eef5;--accent:#b18af7}.mono{width:62px;height:62px;color:#f0eef5;--accent:currentColor}.onlight{width:62px;height:62px;background:#e9e8ed;border-radius:4px;display:grid;place-items:center}.onlight svg{width:46px;height:46px;color:#19171e;--accent:currentColor}.context{margin:0 20px;border-top:1px solid #34303e;border-bottom:1px solid #34303e;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px}.wordmark{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:550}.wordmark svg{width:23px;height:23px;color:#f0eef5;--accent:#b18af7}.sizes{display:flex;align-items:center;gap:13px}.sizes svg{width:16px;height:16px;color:#f0eef5;--accent:#b18af7}.sizes svg:last-child{width:24px;height:24px}.caption{padding:12px 20px 17px}.caption p{font-size:12px;color:#c0bbcb;margin:0}.caption p+p{color:#938e9e;font-size:11px;margin-top:5px}footer{margin-top:19px;display:flex;gap:18px;justify-content:space-between;color:#aaa6b4;font-size:11px}svg{display:block;flex-shrink:0}.definitions{position:absolute;width:0;height:0;overflow:hidden}::selection{background:#b18af7;color:#100f15}@media(max-width:650px){main{padding:20px 16px}.grid{grid-template-columns:1fr}header{display:block}header p{margin-top:7px}.specimen{gap:44px}footer{display:block}footer span{display:block;margin:5px 0}}@media print{body{print-color-adjust:exact}}
+.onlight{--paper:#e9e8ed}
+</style>
+<svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="archive" viewBox="0 0 32 32">
+  <path d="M11 3H21V18H11Z" fill="var(--accent)"/>
+  <path d="M4 14H8V23H24V14H28V28H4Z" fill="currentColor"/>
+  <path d="M13 25H19" fill="none" stroke="#100f15" stroke-width="1.5"/>
+</symbol>
+<symbol id="c-pocket" viewBox="0 0 32 32">
+  <path d="M25 7.8A12 12 0 1 0 25 24.2" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+  <path d="M23 11H31V21H23Z" transform="rotate(-12 27 16)" fill="var(--accent)"/>
+</symbol>
+<symbol id="layers" viewBox="0 0 32 32">
+  <path d="M4 7L19 3L25 25L10 29Z" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5"/>
+  <path d="M11 6H28V28H11Z" fill="var(--paper,#100f15)" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M20 5H28V14L24 11L20 14Z" fill="var(--accent)"/>
+</symbol>
+<symbol id="monogram" viewBox="0 0 40 32">
+  <path d="M2 5H9C16 5 20 9 20 16S16 27 9 27H2V5ZM8 11V21H9C12.5 21 14.5 19.5 14.5 16S12.5 11 9 11Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M38 7L34 12C33 11 32 10 30 10C27 10 25 12.5 25 16S27 22 30 22C32 22 33 21 34 20L38 25C35.5 27 33 28 30 28C23 28 19 23 19 16S23 4 30 4C33 4 35.5 5 38 7Z" fill="var(--accent)"/>
+</symbol>
+</defs></svg>
+<main>
+<header><h1>Design Collector · Logo 方向</h1><p>同一配色 · 同一字标 · 大图与真实使用尺寸对比</p></header>
+<div class="grid">
+<section class="option">
+  <div class="label"><span>A</span><h2>归档匣</h2><small>更直观</small></div>
+  <div class="specimen"><svg class="big" role="img" aria-label="归档匣彩色标记"><use href="#archive"/></svg><svg class="mono" aria-label="单色"><use href="#archive"/></svg><span class="onlight"><svg aria-label="浅底单色"><use href="#archive"/></svg></span></div>
+  <div class="context"><div class="wordmark"><svg aria-hidden="true"><use href="#archive"/></svg>Design Collector</div><div class="sizes" aria-label="16和24像素图标"><svg><use href="#archive"/></svg><svg><use href="#archive"/></svg></div></div>
+  <div class="caption"><p>一张素材卡，放入自己的收藏匣。优先让人看懂“收集”。</p><p>优势：语义清楚、小图稳定。取舍：更像工具图标，品牌独特性稍弱。</p></div>
+</section>
+<section class="option">
+  <div class="label"><span>B</span><h2>C 形藏夹</h2><small>延续当前方向</small></div>
+  <div class="specimen"><svg class="big" role="img" aria-label="C形藏夹彩色标记"><use href="#c-pocket"/></svg><svg class="mono" aria-label="单色"><use href="#c-pocket"/></svg><span class="onlight"><svg aria-label="浅底单色"><use href="#c-pocket"/></svg></span></div>
+  <div class="context"><div class="wordmark"><svg aria-hidden="true"><use href="#c-pocket"/></svg>Design Collector</div><div class="sizes" aria-label="16和24像素图标"><svg><use href="#c-pocket"/></svg><svg><use href="#c-pocket"/></svg></div></div>
+  <div class="caption"><p>Collector 的 C，接住一块素材；去掉旧版容易误读的右上折角。</p><p>优势：简洁、延续性强，适合卡片滑入的动画。取舍：收藏语义仍偏抽象。</p></div>
+</section>
+<section class="option">
+  <div class="label"><span>C</span><h2>收藏叠片</h2><small>更贴近素材库</small></div>
+  <div class="specimen"><svg class="big" role="img" aria-label="收藏叠片彩色标记"><use href="#layers"/></svg><svg class="mono" aria-label="单色"><use href="#layers"/></svg><span class="onlight"><svg aria-label="浅底单色"><use href="#layers"/></svg></span></div>
+  <div class="context"><div class="wordmark"><svg aria-hidden="true"><use href="#layers"/></svg>Design Collector</div><div class="sizes" aria-label="16和24像素图标"><svg><use href="#layers"/></svg><svg><use href="#layers"/></svg></div></div>
+  <div class="caption"><p>保留两张素材卡与一枚书签，表达“不是浏览，是留下来”。</p><p>优势：素材与收藏两层含义明确。取舍：16px 的细节比 A、B 更多。</p></div>
+</section>
+<section class="option">
+  <div class="label"><span>D</span><h2>DC 连字</h2><small>更偏品牌</small></div>
+  <div class="specimen"><svg class="big" role="img" aria-label="DC连字彩色标记"><use href="#monogram"/></svg><svg class="mono" aria-label="单色"><use href="#monogram"/></svg><span class="onlight"><svg aria-label="浅底单色"><use href="#monogram"/></svg></span></div>
+  <div class="context"><div class="wordmark"><svg aria-hidden="true"><use href="#monogram"/></svg>Design Collector</div><div class="sizes" aria-label="16和24像素图标"><svg><use href="#monogram"/></svg><svg><use href="#monogram"/></svg></div></div>
+  <div class="caption"><p>用 Design / Collector 的首字母组合，建立独立的项目署名。</p><p>优势：品牌感直接、图形紧凑。取舍：不能单凭图标理解收藏功能。</p></div>
+</section>
+</div>
+<footer><span>大标记 → 深底单色 → 浅底单色；下方为顶栏字标与 16 / 24px 图标。</span><span>候选草案 · 尚未替换当前网页 Logo</span></footer>
+</main>
+</html>

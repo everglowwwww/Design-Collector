@@ -1,0 +1,67 @@
+# 当前验证记录
+
+日期：2026-12-14。范围：完成度复核、真实组件导入、本地启动及文件整理；随后获授权同步 GitHub 功能分支。同步阶段不修改网页美术或动效，不合并或部署。
+
+## 结论
+
+可以作为“个人交互素材库＋作品集 Demo”进入日常使用和发布准备。不是社区平台、自动爬虫或通用在线 IDE；不承诺所有 React Bits 组件原样兼容。
+
+## 本轮实测
+
+| 项目 | 结果与边界 |
+| --- | --- |
+| 自动测试 | `npm test`：51/51 通过，含新增启动器身份识别、端口占用／复用和可执行入口测试 |
+| 构建 | `npm run build` 通过；只输出网页运行目录，不包含 docs、archive 或旧个人配置 |
+| Mac 双击入口 | 使用 macOS LaunchServices 打开根目录 .command，实际启动 Terminal 中的 zsh／Node 进程，并从 `/api/status` 读回当前项目身份；新服务实际位于 8099，未终止已有8098服务 |
+| 重复启动 | `npm start -- --no-open` 实际复用8099服务并正常退出，不重复占用新端口 |
+| 真实上游代码 | SplitText、ClickSpark、Threads 三个 CSS 版代表例，经网页添加面板运行、保存至隔离项目 JSON、刷新、新浏览器会话、Code 源码回读全部通过 |
+| 实际交互／动画 | ClickSpark 点击后 React 计数0→1；Threads Canvas有可见像素且两帧变化；截图已打开复核 |
+| 不支持依赖 | 未接入 npm 包在保存前明确报错，临时资料条数不增加 |
+| 移动后回归 | `scripts/qa/verify_entry_rotation.mjs` 已在8099复跑，桌面／手机尺寸、80条目录、入场、中断及实际dist通过，无捕获的页面／console错误 |
+| 归档完整性 | 27份文件移动时逐一SHA256一致；其中25份历史文件再次核对未变，2份活动QA脚本只修正移动后的相对路径 |
+| 正式数据 | 80素材、6条项目自定义保留；正式JSON、Logo和素材库HTML摘要未变，源JSON与dist一致 |
+
+## 上游取样
+
+锁定 React Bits 提交：`c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3`，上游提交日期2026-12-06。本轮验证对象是该版本，不是对任意未来版本的兼容保证。
+
+- `src/content/TextAnimations/SplitText/SplitText.jsx`
+- `src/content/Animations/ClickSpark/ClickSpark.jsx`
+- `src/content/Backgrounds/Threads/Threads.jsx` 及同目录 CSS
+
+代码仅保存在测试内存和临时项目副本，测试结束清理副本；不混入默认 `data/collection.json` 或 `dist/`。不要把测试截图中的83条理解为正式目录扩充；那是原80条加3条临时样本。
+
+## 证据与复测
+
+本机证据在 Git 忽略的 `.showcase-qa/v08/`：`workflow-results.json`、`import-SplitText.png`、`import-ClickSpark.png`、`import-Threads.png`。启动身份复用及端口占用的回归测试在 `tests/launch.test.mjs`。
+
+浏览器QA使用独立环境中的 Playwright、pngjs 和已安装Chrome，不增加产品依赖：
+
+```sh
+env COLLECTOR_QA_MODULES=/Users/lipeilin/.codex/tmp/design-collector-qa/package.json \
+  node scripts/qa/verify_collection_workflow.mjs
+
+env COLLECTOR_QA_ORIGIN=http://127.0.0.1:8099 \
+  COLLECTOR_QA_MODULES=/Users/lipeilin/.codex/tmp/design-collector-qa/package.json \
+  node scripts/qa/verify_entry_rotation.mjs
+```
+
+第一个脚本需要网络获取锁定版本代码，在临时数据副本上运行并自动清理；第二个脚本以实际本地网址为准。全部80素材详情的历史完整扫查仍见 [v0.6报告](archive/qa/v06-folio-and-eighty.md)，本轮未重新逐条扫完。入场实现历史见 [v0.7报告](archive/qa/v07-phase-rotation.md)，路径移动以 [移动清单](archive/file-moves.json) 为准。
+
+## 保留边界
+
+- 未新测真实手机、Safari、麦克风硬件、完全断网和全新电脑缺依赖的首次安装。
+- 未验证所有React Bits组件、多文件／Tailwind／任意依赖／外部API；这些仍不是已实现能力。
+- 双击入口需要已有Node.js 22+，不会自动安装系统软件；终端中的新服务需要保持打开。
+- GitHub 同步只涉及 `codex/showcase-web` 分支的源码、项目 JSON 和资料，不合并或公开部署；已有该分支的 PR 会随推送自动更新。发布前仍需核对内容来源、仓库权限及实际公网地址。
+
+正式资料摘要：
+
+```text
+data/collection.json
+e1e1a2e66170356a9ad0e4bac5074ede2c8a276938cc407f77b18d3fbeadacb0
+assets/collector-mark.svg
+c27186449197c002f990b716a869d6218e8e99c49d83eba064b371275fce9d67
+library/component-library.html
+09989023ff9c39517c88cf6bf2792a1bb85dc9d03d2b72b3311e2dc818cd2cae
+```
