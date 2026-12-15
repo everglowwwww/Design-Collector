@@ -5,8 +5,8 @@
   "extensions": {
     "shadows": [],
     "motion": [
-      { "name": "product-crossfade", "value": "opacity .4s ease-out", "purpose": "Actual application-state transitions." },
-      { "name": "marquee-cycle", "value": "46s linear infinite", "purpose": "Opposing study tracks, paused on hover, focus, system preference and explicit pause." }
+      { "name": "product-crossfade", "value": "opacity .5s ease-out, transform .65s cubic-bezier(.16,1,.3,1)", "purpose": "Automatic 5.5-second application-state cycle with manual selection and pause." },
+      { "name": "marquee-speed", "value": "34px/s linear", "purpose": "Twenty distinct studies in opposing tracks; hover continues; explicit pause and system reduced motion remain available." }
     ],
     "breakpoints": [
       { "name": "compact-navigation", "value": "850px" },

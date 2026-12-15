@@ -2,6 +2,14 @@
 
 ## 当前状态
 
+### 2026-12-15 动效衔接调整
+
+既有[Design Collector介绍页](https://everglowwwww.github.io/Design-Collector/showcase/)已更新：完整独屏Hero、自动轮播的功能窗口、20种不同效果的持续跑马灯，以及静音inline视区视频自动播放。保留手动选择、暂停、原生视频控制与自动播放被拒时的手动入口；不自动滚动访客整页。具体实现见[动效调整](SHOWCASE_MOTION.md)。
+
+本次静态提交`ead536b3a3c1736bb548d6614ff154553967f785`已推送`gh-pages`，[部署49523675886](https://github.com/everglowwwww/Design-Collector/actions/runs/49523675886)为success；77份远端发布blob与通过本地验证的dist逐一一致。应用、80条正式数据、FOLIO／B入场保持原样，源码仍在`codex/showcase-web`及草稿PR #1，不合并main。
+
+本轮匿名公网完整通过1440×900／390×844：完整首屏、功能自动切换／键盘／暂停、同屏唯一性／悬停持续、视频静音自动播放／循环／原生及全局暂停与恢复／离屏返回、初始及实时减少动态效果／主动播放跨resize、拒绝自动播放后的手动恢复、零先前手势播放、延迟加载时用户意图保护、WebGL后备及进入80目录与真实3D。无捕获页面／同源HTTP错误，正式JSON摘要不变。证据`.showcase-qa/showcase-v3/public-results.json`；不代表真实手机或Safari实测。下面保留前版发布历史。
+
 ### 2026-12-15 介绍页 v2
 
 新版[Design Collector](https://everglowwwww.github.io/Design-Collector/showcase/)已公开上线。黑银色紧凑双语排版、实时3D首屏、滚动三态、双向可点击跑马灯与实录替换原文章式案例，根应用及80条正式数据保留。参考研究见[SHOWCASE_V2.md](SHOWCASE_V2.md)。

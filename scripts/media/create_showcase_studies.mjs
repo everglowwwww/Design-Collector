@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 import { BUILTINS } from '../../library/materials.mjs';
 import { previewDocument } from '../../library/preview.mjs';
 import { startCollectorServer } from '../dev_server.mjs';
+import { studyRows } from '../../showcase/studies.mjs';
 
 const require = createRequire(process.env.COLLECTOR_MEDIA_MODULES || import.meta.url);
 const { chromium } = require('playwright');
@@ -19,7 +20,7 @@ const origins = [];
 try {
   const page = await browser.newPage({ viewport: { width: 720, height: 450 }, deviceScaleFactor: 1 });
   await page.goto(url);
-  for (const id of ['mercury-flow', 'chrome-knot', 'prism-interference', 'silk-trail', 'velocity-tunnel', 'brushed-alloy', 'chladni-surface', 'orbital-drafting']) {
+  for (const [id] of studyRows.flat()) {
     const material = BUILTINS.find(m => m.id === id);
     const doc = previewDocument({ ...material, css: material.css + '.change-form{display:none!important}' }, { runtimeURL: url + 'assets/preview-runtime.js' });
     await page.setContent('<!doctype html><style>html,body{margin:0;width:100%;height:100%;background:#08090b}iframe{display:block;width:100%;height:100%;border:0}</style><iframe sandbox="allow-scripts" title="Original study"></iframe>');

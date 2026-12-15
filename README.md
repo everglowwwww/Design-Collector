@@ -6,7 +6,7 @@
 
 作品介绍在 [Showcase 案例页](showcase/index.html)，与素材库一样通过 HTTP 打开。封面、三张流程截图、12秒动效预览和约42秒演示视频在 [showcase/media/](showcase/media/)，制作与贡献说明见 [作品集展示包](docs/PORTFOLIO.md)。
 
-介绍页采用独立的黑银色产品展示设计：实时3D首屏、随滚动切换的真实界面、可点击的双向跑马灯和操作短片。[参考案例与实现](docs/SHOWCASE_V2.md)。
+介绍页采用独立的黑银色产品展示设计：完整视口的实时3D首屏、自动轮播的真实界面、20个不同效果的双向跑马灯和静音自动播放的操作短片。[参考案例](docs/SHOWCASE_V2.md)／[本轮动效调整](docs/SHOWCASE_MOTION.md)。
 
 **在 Finder 中查看成果：打开本项目根目录的 [展示素材](展示素材/)。** 图片、视频、完整压缩包和说明集中放在这里，均保留在 `Design-Collector` 内。
 

@@ -4,55 +4,98 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createSculpture } from './hero-scene.mjs';
 
 gsap.registerPlugin(ScrollTrigger);
+let initialAnchorInterrupted = false;
+const anchorIntentEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+const interruptInitialAnchor = () => { initialAnchorInterrupted = true; };
+anchorIntentEvents.forEach(type => window.addEventListener(type, interruptInitialAnchor, { passive: true }));
 const icons = { github: Github, pause: Pause, play: Play, 'arrow-up-right': ArrowUpRight, 'chevron-down': ChevronDown, download: Download };
 document.querySelectorAll('[data-icon]').forEach(node => {
   const svg = createElement(icons[node.dataset.icon]);
   svg.setAttribute('aria-hidden', 'true'); node.replaceWith(svg);
 });
-
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
-const desktop = matchMedia('(min-width: 851px) and (min-height: 700px)');
 const hero = document.querySelector('.hero');
 const toggle = document.querySelector('.motion-toggle');
 const story = document.querySelector('.product-scroll');
+const storyPlayback = document.querySelector('.story-playback');
 const slides = [...document.querySelectorAll('.product-slide')];
 const tabs = [...document.querySelectorAll('[data-step]')];
 const captions = ['让真正的效果，成为你的目录。', '在自己的页面里，试试它的手感。', '留下代码，也留下下一次创作的起点。'];
 const marquee = document.querySelector('.marquee-window');
-let manualPause = false, heroVisible = true, collectionVisible = false, marqueeHover = false, marqueeFocus = false;
-let sculpture, storyTrigger, sceneMotion, marqueeTweens = [], activeStep = 0;
+const video = document.querySelector('.walkthrough');
+const play = document.querySelector('.film-play');
+const player = document.querySelector('.film-player');
+const filmError = document.querySelector('.film-error');
+let manualPause = false, storyPause = false, storyFocus = false;
+let heroVisible = true, storyVisible = false, collectionVisible = false, filmVisible = false;
+let sculpture, sceneMotion, storyTween, marqueeTweens = [], activeStep = 0, resizeTimer;
+let userPausedVideo = false, managedVideoPause = false, filmManual = false, videoRequest = null;
+let autoplayBlocked = false;
+video.muted = true;
 try { sculpture = createSculpture(document.querySelector('.hero-art')); }
 catch { document.querySelector('.hero-art').classList.remove('is-live'); }
 
+function iconButton(button, paused, pausedLabel, playingLabel) {
+  button.setAttribute('aria-pressed', String(paused));
+  button.setAttribute('aria-label', paused ? playingLabel : pausedLabel);
+  const iconName = paused ? 'play' : 'pause';
+  // Keep pointer targets stable when focus changes during a click.
+  if (button.dataset.motionIcon === iconName) return;
+  button.dataset.motionIcon = iconName;
+  const svg = createElement(paused ? Play : Pause); svg.setAttribute('aria-hidden', 'true');
+  if (button === storyPlayback) {
+    button.replaceChildren(svg, Object.assign(document.createElement('span'), { textContent: paused ? 'Play demo' : 'Auto demo' }));
+  } else button.replaceChildren(svg);
+}
+function pauseVideo() {
+  if (!video.paused) { managedVideoPause = true; video.pause(); }
+}
+async function startVideo(explicit = false) {
+  if (videoRequest) return;
+  if (explicit) { filmManual = true; userPausedVideo = false; autoplayBlocked = false; }
+  videoRequest = video.play();
+  try {
+    await videoRequest;
+    if (!filmVisible || document.hidden || manualPause || (preference.matches && !filmManual)) pauseVideo();
+  } catch (error) {
+    // Scrolling away while media loads may abort play; this is not a policy denial.
+    autoplayBlocked = error.name !== 'AbortError';
+    play.hidden = false; play.disabled = false;
+  } finally { videoRequest = null; }
+}
+function updateVideo() {
+  if (!filmVisible || document.hidden || manualPause || (preference.matches && !filmManual)) { pauseVideo(); return; }
+  if (!userPausedVideo && !autoplayBlocked && video.paused) void startVideo();
+}
 function updateMotion() {
   const paused = manualPause || preference.matches || document.hidden;
   sculpture?.setPaused(paused || !heroVisible);
-  marqueeTweens.forEach(tween => tween.paused(paused || !collectionVisible || marqueeHover || marqueeFocus));
-  toggle.setAttribute('aria-pressed', String(manualPause));
-  toggle.setAttribute('aria-label', manualPause ? '继续自动动效' : '暂停自动动效');
+  // Pointer hover does not interrupt the owner's continuous moving collection.
+  marqueeTweens.forEach(tween => tween.paused(paused || !collectionVisible));
+  storyTween?.paused(paused || storyPause || storyFocus || !storyVisible);
+  iconButton(toggle, manualPause, '暂停自动动效', '继续自动动效');
   toggle.title = preference.matches ? '已遵循系统减少动态效果设置' : toggle.getAttribute('aria-label');
   toggle.disabled = preference.matches;
-  const svg = createElement(manualPause ? Play : Pause); svg.setAttribute('aria-hidden', 'true'); toggle.replaceChildren(svg);
+  iconButton(storyPlayback, storyPause, '暂停功能演示', '继续功能演示');
+  storyPlayback.disabled = preference.matches;
+  updateVideo();
 }
-
 function selectStep(index) {
-  if (index === activeStep) return;
   activeStep = index;
   slides.forEach((slide, i) => { slide.classList.toggle('is-active', i === index); slide.setAttribute('aria-hidden', String(i !== index)); });
   tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
   document.querySelector('#product-panel').setAttribute('aria-labelledby', tabs[index].id);
   document.querySelector('.story-caption').textContent = captions[index];
 }
-
-function activateStep(index) {
-  selectStep(index);
-  if (storyTrigger) {
-    const target = storyTrigger.start + (index + .45) / 3 * (storyTrigger.end - storyTrigger.start);
-    window.scrollTo({ top: target, behavior: preference.matches ? 'instant' : 'smooth' });
-  }
+function restartStory() {
+  storyTween?.kill(); gsap.set(tabs, { '--step-progress': 0 });
+  if (preference.matches) { gsap.set(tabs[activeStep], { '--step-progress': 1 }); storyTween = null; return; }
+  storyTween = gsap.to(tabs[activeStep], { '--step-progress': 1, duration: 5.5, ease: 'none', paused: true,
+    onComplete() { selectStep((activeStep + 1) % tabs.length); restartStory(); updateMotion(); }
+  });
 }
 tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => activateStep(i));
+  tab.addEventListener('click', () => { selectStep(i); restartStory(); updateMotion(); });
   tab.addEventListener('keydown', event => {
     let next;
     if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
@@ -60,97 +103,82 @@ tabs.forEach((tab, i) => {
     if (event.key === 'Home') next = 0;
     if (event.key === 'End') next = tabs.length - 1;
     if (next === undefined) return;
-    event.preventDefault(); activateStep(next); tabs[next].focus({ preventScroll: true });
+    event.preventDefault(); storyFocus = true; selectStep(next); restartStory();
+    tabs[next].focus({ preventScroll: true }); updateMotion();
   });
 });
-
-function hiddenCopy(node) {
-  const copy = node.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  if (copy.matches('a')) copy.tabIndex = -1;
-  copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
-  copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
-  return copy;
-}
+story.addEventListener('focusin', event => { storyFocus = event.target.matches(':focus-visible'); updateMotion(); });
+story.addEventListener('focusout', event => { if (!story.contains(event.relatedTarget)) { storyFocus = false; updateMotion(); } });
+story.addEventListener('pointerdown', () => { storyFocus = false; updateMotion(); });
+storyPlayback.addEventListener('click', () => { storyPause = !storyPause; updateMotion(); });
 
 function sizeMarquees() {
   document.querySelectorAll('.marquee-track').forEach(track => {
     const group = track.firstElementChild;
     [...track.children].slice(1).forEach(node => node.remove());
-    group.querySelectorAll('[data-loop-extra]').forEach(node => node.remove());
-    const originals = [...group.children];
-    // Fill one complete viewport before duplicating the seamless loop unit.
-    while (group.getBoundingClientRect().width < innerWidth) {
-      originals.forEach(node => {
-        const copy = hiddenCopy(node); copy.dataset.loopExtra = ''; group.append(copy);
-      });
-    }
-    track.append(hiddenCopy(group));
+    // Ten genuinely different studies in each row; never fill with repeated cards.
+    const copy = group.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+    copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
+    track.append(copy);
   });
 }
-
 function configureMotion() {
-  storyTrigger?.kill(); storyTrigger = undefined;
   sceneMotion?.revert(); sceneMotion = undefined;
   marqueeTweens.forEach(tween => { tween.kill(); gsap.set(tween.targets(), { clearProps: 'transform' }); });
-  marqueeTweens = [];
-  sizeMarquees();
-  story.classList.remove('is-scroll-story');
-  if (preference.matches) { sculpture?.setProgress(0); selectStep(activeStep); updateMotion(); return; }
+  marqueeTweens = []; sizeMarquees(); restartStory();
+  if (preference.matches) { sculpture?.setProgress(0); updateMotion(); return; }
   document.querySelectorAll('.marquee-track').forEach(track => {
+    const distance = track.firstElementChild.getBoundingClientRect().width;
     marqueeTweens.push(gsap.fromTo(track, { xPercent: track.dataset.direction === 'reverse' ? -50 : 0 },
-      { xPercent: track.dataset.direction === 'reverse' ? 0 : -50, duration: 46, repeat: -1, ease: 'none', paused: true }));
+      { xPercent: track.dataset.direction === 'reverse' ? 0 : -50, duration: distance / 34, repeat: -1, ease: 'none', paused: true }));
   });
   sceneMotion = gsap.context(() => {
-    gsap.to('.hero-art', { y: -42, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .6, onUpdate: self => sculpture?.setProgress(self.progress) } });
-    gsap.to('.hero-copy', { y: -18, opacity: .35, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '65% top', scrub: .5 } });
+    gsap.to('.hero-art', { y: -56, scale: .96, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .65, onUpdate: self => sculpture?.setProgress(self.progress) } });
+    gsap.to('.hero-copy', { opacity: .25, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom top', scrub: .5 } });
   }, hero);
-  if (desktop.matches) {
-    story.classList.add('is-scroll-story');
-    storyTrigger = ScrollTrigger.create({ trigger: story, start: 'top top+=74', end: 'bottom bottom', onUpdate: self => selectStep(Math.min(2, Math.floor(self.progress * 3))) });
-  }
   ScrollTrigger.refresh(); updateMotion();
 }
-
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.target === hero) heroVisible = entry.isIntersecting;
     if (entry.target === marquee) collectionVisible = entry.isIntersecting;
+    if (entry.target === document.querySelector('.product-window')) storyVisible = entry.isIntersecting && entry.intersectionRatio >= .3;
+    if (entry.target === player) filmVisible = entry.isIntersecting && entry.intersectionRatio >= .25;
   }
   updateMotion();
-}, { rootMargin: '60px' });
-observer.observe(hero); observer.observe(marquee);
+}, { threshold: [0, .25, .3, .6] });
+[hero, marquee, document.querySelector('.product-window'), player].forEach(node => observer.observe(node));
 toggle.addEventListener('click', () => { manualPause = !manualPause; updateMotion(); });
-marquee.addEventListener('mouseenter', () => { marqueeHover = true; updateMotion(); });
-marquee.addEventListener('mouseleave', () => { marqueeHover = false; updateMotion(); });
-marquee.addEventListener('focusin', () => { marqueeFocus = true; updateMotion(); });
-marquee.addEventListener('focusout', event => { marqueeFocus = marquee.contains(event.relatedTarget); updateMotion(); });
-preference.addEventListener('change', configureMotion);
-desktop.addEventListener('change', configureMotion);
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer); resizeTimer = setTimeout(configureMotion, 150);
+preference.addEventListener('change', event => {
+  if (event.matches) filmManual = false;
+  configureMotion();
 });
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(configureMotion, 150); });
 document.addEventListener('visibilitychange', updateMotion);
-configureMotion();
-
-const video = document.querySelector('.walkthrough');
-const play = document.querySelector('.film-play');
-const player = document.querySelector('.film-player');
-const filmError = document.querySelector('.film-error');
-play.addEventListener('click', async () => {
-  play.disabled = true; filmError.hidden = true;
-  try { video.controls = true; await video.play(); }
-  catch { play.disabled = false; filmError.hidden = false; }
+play.addEventListener('click', () => { play.disabled = true; filmError.hidden = true; void startVideo(true); });
+video.addEventListener('play', () => {
+  managedVideoPause = false; userPausedVideo = false;
+  if (preference.matches && !videoRequest) filmManual = true;
+  player.classList.add('has-started'); play.hidden = true;
 });
-video.addEventListener('play', () => { player.classList.add('has-started'); play.hidden = true; });
-video.addEventListener('ended', () => { play.hidden = false; play.disabled = false; });
-video.addEventListener('error', () => { filmError.hidden = false; play.disabled = false; });
-window.addEventListener('pagehide', event => {
-  if (event.persisted) {
-    sculpture?.setPaused(true); marqueeTweens.forEach(tween => tween.pause()); video.pause(); return;
+video.addEventListener('pause', () => {
+  if (managedVideoPause) { managedVideoPause = false; return; }
+  if (filmVisible && !document.hidden && !manualPause && (!preference.matches || filmManual)) userPausedVideo = true;
+});
+video.addEventListener('error', () => { filmError.hidden = false; play.hidden = false; play.disabled = false; });
+configureMotion();
+// ScrollTrigger measures the hero during boot; restore a direct section URL once
+// browser layout is settled, without animating or taking over subsequent scroll.
+window.addEventListener('load', () => {
+  anchorIntentEvents.forEach(type => window.removeEventListener(type, interruptInitialAnchor));
+  if (!initialAnchorInterrupted && ['#overview', '#collection', '#film'].includes(location.hash)) {
+    document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
-  observer.disconnect(); storyTrigger?.kill(); sceneMotion?.revert(); marqueeTweens.forEach(tween => tween.kill()); sculpture?.dispose();
-  clearTimeout(resizeTimer);
+}, { once: true });
+window.addEventListener('pagehide', event => {
+  sculpture?.setPaused(true); marqueeTweens.forEach(tween => tween.pause()); storyTween?.pause(); pauseVideo();
+  if (event.persisted) return;
+  observer.disconnect(); sceneMotion?.revert(); marqueeTweens.forEach(tween => tween.kill()); storyTween?.kill(); sculpture?.dispose(); clearTimeout(resizeTimer);
 });
 window.addEventListener('pageshow', event => { if (event.persisted) { ScrollTrigger.refresh(); updateMotion(); } });

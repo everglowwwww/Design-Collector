@@ -75,7 +75,7 @@ Display uses the frontmatter role, reducing to30px at600px. Section headings red
 
 Navigation is60px desktop and56px mobile. Its container maxes at1280px; ordinary section content maxes at1160px including32px side gutters. Mobile gutters are22px, reducing to18px below350px.
 
-The unframed hero is bounded by viewport height and reveals the next section. The product sequence uses a native sticky surface only above850px width and699px height. Mobile uses manual state tabs. The desktop sequence height is`calc(100svh + 920px)`; its image max-height is`calc(100svh - 334px)` so tabs and captions fit. These are route behavior values, not global application spacing tokens.
+The unframed hero fills the viewport beneath the navigation: `calc(100svh - 60px)` desktop and `calc(100svh - 56px)` mobile. No following section is visible at entry. The next section follows normal native scroll; there is no pinned multi-screen track. Its demonstration cycles automatically on desktop and mobile, with manual state tabs. Desktop image height is capped at `min(650px,max(260px,calc(100svh - 440px)))` so the feature controls remain near the image. Mobile returns to natural aspect ratio. These are route values, not global application spacing tokens.
 
 ## Elevation & Depth
 
@@ -93,15 +93,15 @@ Compact neutral links, white primary action and Lucide icons. Primary hover beco
 
 ### Product story
 
-Three actual application images crossfade over400ms. Desktop native scroll selects Discover, Preview and Collect; tabs also accept click, arrows, Home and End. The active tab receives the ink color and a fine underline. Image/caption state and accessible tab relationships update together.
+Three actual application images cycle at5.5seconds while visible. Each state enters with a500ms fade and650ms,18px upward settle; the progress line shows time to the next feature. Tabs accept click, arrows, Home and End. Manual selection restarts timing; keyboard focus holds the current state. Dedicated feature and global pause actions remain available. State/caption and accessible tab relationships update together without repetitive automatic live-region announcements.
 
 ### Study marquee
 
-Study widths are286px normally,330px at1800px,250px at850px,216px at600px. A complete loop unit first fills the viewport, then repeats. Opposing tracks take46seconds per loop with linear easing. Visible copies remain clickable while hidden from the accessibility tree and duplicate Tab stops. Hover or focus pauses both tracks; resize reconstructs the loop width. Reduced motion provides static horizontal overflow.
+Study widths start at286px normally,330px at1800px,250px at850px,216px at600px. On exceptionally wide layouts the desktop width grows to preserve at least one complete card between equal identities at the seam. Each row contains ten different studies; the two rows use disjoint sets. One offscreen loop copy creates continuous motion at34px/second. Visible copies remain clickable while hidden from the accessibility tree and duplicate Tab stops. Pointer hover continues motion as requested by the owner; explicit global pause remains available for reading or keyboard navigation. Reduced motion provides static horizontal overflow.
 
 ### Hero and film
 
-The live reflective scene follows pointer orientation with restrained rotation, capped rendering resolution and offscreen/background pause. An actual rendered JPG survives WebGL failure. The film starts on explicit click, then uses native controls; an error exposes a download recovery. Initial/live system reduced-motion preferences are honored. No simulated loading percentage or scroll interception.
+The live reflective scene follows pointer orientation with restrained rotation, capped rendering resolution and offscreen/background pause. An actual rendered JPG survives WebGL failure. The muted, inline film plays when at least a quarter of the player is visible and pauses offscreen or in the background. It loops, keeps native controls and respects a native manual pause. Browser autoplay rejection exposes manual play; media failure exposes download recovery. Reduced motion suppresses automatic playback but permits deliberate manual playback. No simulated loading percentage or scroll interception.
 
 ## Do's and Don'ts
 

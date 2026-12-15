@@ -12,7 +12,7 @@ Design-Collector/
   assets/                         页面交互源码、样式、当前 Logo
   showcase/                       独立作品案例页
     media/                        真实界面封面、流程图、MP4与字幕
-      studies/                    8张真实效果截图与来源清单
+      studies/                    20张不同的真实效果截图与来源清单
   展示素材/                       Finder可见的图片、视频和ZIP成果入口
   engine/                         原有粒子引擎
   demos/                          三个仍可访问的应用示例
