@@ -24,7 +24,9 @@ dist/
 node_modules/
 assets/library-app.js
 assets/preview-runtime.js
+showcase/showcase.js
 data/*.tmp-*
 vendor/inter-latin-variable.woff2
 vendor/INTER-OFL.txt
 vendor/runtime-licenses/
+.publish/

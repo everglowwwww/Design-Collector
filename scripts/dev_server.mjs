@@ -7,7 +7,7 @@ import { validateCollection } from '../library/store.mjs';
 import { collectionRevision } from '../library/project-store.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webm': 'video/webm', '.vtt': 'text/vtt; charset=utf-8' };
 
 export function collectorProjectId(root = ROOT) {
   return createHash('sha256').update(resolve(root)).digest('hex');
@@ -68,7 +68,7 @@ export function createCollectorServer({ root = ROOT } = {}) {
       if (pathname.endsWith('/')) pathname += 'index.html';
       const relative = pathname.replace(/^\/+/, '');
       const allowed = relative === 'index.html' || relative === '.nojekyll'
-        || /^(assets|library|demos|engine|vendor|data|dist)\//.test(relative);
+        || /^(assets|library|demos|engine|vendor|data|dist|showcase)\//.test(relative);
       const path = resolve(root, relative);
       if (!allowed || !path.startsWith(resolve(root) + sep) || relative.split('/').some(part => part.startsWith('.')) || /\.tmp-/.test(relative)) {
         response.writeHead(404); response.end(); return;

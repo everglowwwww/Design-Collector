@@ -4,6 +4,8 @@
 
 目前收录 80 个可运行素材。可以浏览、搜索、分类、收藏，也可以添加自己的 React 或 HTML/CSS/JS 代码，预览后保存到项目文件。
 
+作品介绍在 [Showcase 案例页](showcase/index.html)，与素材库一样通过 HTTP 打开。封面、三张流程截图、12秒动效预览和约42秒演示视频在 [showcase/media/](showcase/media/)，制作与贡献说明见 [作品集展示包](docs/PORTFOLIO.md)。
+
 ## 打开项目
 
 **Mac：双击根目录的 [启动 Design Collector.command](启动%20Design%20Collector.command)。**
@@ -36,6 +38,7 @@ React Bits 类素材需要选择 **CSS 版本**，将组件源码、Usage、CSS 
 | `data/` | 你的素材与收藏，优先备份 |
 | `library/` | 素材库入口、默认素材、预览与存储逻辑 |
 | `assets/` | 页面样式、交互源码、Logo |
+| `showcase/` | 项目案例页及可用于作品集的真实截图、视频 |
 | `engine/`、`demos/` | 原有粒子引擎和三个应用示例，仍可从素材详情访问 |
 | `scripts/`、`tests/` | 启动、构建、维护和验证工具 |
 | `docs/` | 当前使用说明；`docs/archive/` 保存历史验收和设计试稿 |
@@ -60,4 +63,4 @@ npm run dev    # 仅启动本机编辑服务，不自动打开浏览器
 - [发布和来源说明](docs/PUBLISHING.md)
 - [本轮验证记录](docs/QA.md)
 
-当前同步范围为 GitHub 的 `codex/showcase-web` 分支，不合并 `main`，也不启动公开部署。同步源码不等于已经有可在线体验的网址。第三方素材和依赖遵循各自许可，继续公开收录前应核对来源；历史工具不代表网页具备自动采集能力。
+当前源码同步至 GitHub 的 `codex/showcase-web` 分支；作品展示与在线访问按2026-12-15新增请求推进，托管权限及实际状态见 [发布说明](docs/PUBLISHING.md)。第三方素材和依赖遵循各自许可，继续公开收录前应核对来源；历史工具不代表网页具备自动采集能力。

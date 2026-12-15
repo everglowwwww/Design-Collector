@@ -12,4 +12,5 @@ for (const name of ['react','react-dom','scheduler','motion','framer-motion','mo
 }
 await build({entryPoints:[`${root}assets/library-app.mjs`], outfile:`${root}assets/library-app.js`, bundle:true, minify:true, format:'esm', target:['es2022'], legalComments:'eof'});
 await build({entryPoints:[`${root}assets/preview-runtime.mjs`], outfile:`${root}assets/preview-runtime.js`, bundle:true, minify:true, format:'iife', globalName:'CollectorRuntime', target:['es2022'], define:{'process.env.NODE_ENV':'"production"'}, legalComments:'eof'});
+await build({entryPoints:[`${root}showcase/showcase.mjs`], outfile:`${root}showcase/showcase.js`, bundle:true, minify:true, format:'iife', target:['es2022'], legalComments:'eof'});
 console.log('Library bundle and local font built.');

@@ -11,7 +11,7 @@ const collection = validateCollection(JSON.parse(readFileSync(join(root, 'data/c
 for (const material of collection.materials) if (material.kind === 'react') compileReact(material);
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
-for (const name of ['index.html', '.nojekyll', 'library', 'demos', 'engine', 'assets', 'vendor', 'data']) {
+for (const name of ['index.html', '.nojekyll', 'library', 'demos', 'engine', 'assets', 'vendor', 'data', 'showcase']) {
   cpSync(join(root, name), join(output, name), { recursive: true, filter:path=>!path.includes('.tmp-') });
 }
 console.log('Static showcase built in dist/');

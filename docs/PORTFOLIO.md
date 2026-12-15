@@ -1,0 +1,56 @@
+# 作品集展示包
+
+日期：2026-12-15。项目定位：个人交互动效素材库，兼可体验的 VibeCoding 作品 Demo。
+
+## 入口与文件
+
+- `showcase/index.html`：独立项目案例页，通过 HTTP 打开。素材库首页仍由根 `index.html` 进入。
+- `showcase/media/cover.jpg`：1600×1000 项目封面，真实界面排版。
+- `showcase/media/01-browse.jpg`：1600×900 素材库全景。
+- `showcase/media/02-preview.jpg`：1600×900 Chrome Knot 详情与真实 Three.js 预览。
+- `showcase/media/03-collect.jpg`：1600×900 代码收录表单与运行预览。
+- `showcase/media/motion-reel.mp4`：约12秒、1280×720、30fps、无声动效循环。
+- `showcase/media/walkthrough.mp4`：约42秒、1600×1000、30fps、无声操作演示，带画面内章节字幕。
+- `showcase/media/walkthrough.zh.vtt`：可选中文字幕轨。
+- `showcase/media/reel-poster.jpg`、`film-poster.jpg`：视频静态封面。
+
+素材库页脚可进入案例；案例页的“体验素材库”进入真实应用。静态发布时两个页面及视频、字体、素材 JSON 一起构建。
+
+## 叙事与贡献
+
+一句话：把交互灵感，收进自己的素材库。
+
+1. 动机：寻找动效时反复切换网站，收藏链接后仍需重新寻找代码和确认效果。
+2. 方案：把收录、预览、分类检索、收藏和再次使用接成完整流程。
+3. 实现：单组件 React 的编译与指定依赖运行、隔离预览、本地项目 JSON、静态草稿，以及按需挂载。
+4. 个人实践：产品定义、界面和交互取舍、AI 辅助开发、通过实际操作和自动检查修正问题。
+5. 结果：已验证核心流程，默认80个可运行条目。没有用户规模、节省时间或商业成效的虚构数据。
+
+80是目录条数，不表示80份全部由项目作者原创。原有12条、参考习作与新增实验分别保留来源。上游组件的兼容性验证不等于素材许可授权。
+
+## 录制方法
+
+使用真实浏览器和真实应用录制，不以 AI 生成图替代界面或伪造操作。
+
+- 收录样本是默认的本项目原创 `Focus Rail`，以 `Studio Focus` 名称在临时副本演示，不复制上游受限制组件。
+- 临时副本使用正式JSON的拷贝，录制期间保存、刷新及新会话读取均经过实际验证。
+- 演示中新增1条后可出现81条或7条“我添加的”，正式项目始终保留原80条／6条自定义。
+- 演示为本地编辑模式；在线静态版的改动是浏览器草稿，不能写回公共仓库。
+- 动效短片依次实录 Mercury Flow、Chrome Knot、Velocity Tunnel；它是循环播放的剪辑，不承诺首尾逐像素无缝。
+- 原始WebM、QA截图及结果位于Git忽略的 `.showcase-qa/portfolio/`。
+
+复做需要独立的媒体工具环境，不增加网页运行依赖：
+
+```sh
+npm install --prefix /path/to/media-tools playwright pngjs ffmpeg-static
+env COLLECTOR_MEDIA_MODULES=/path/to/media-tools/package.json \
+  node scripts/media/create_portfolio.mjs
+```
+
+需要可用的 Chrome 与 ffmpeg-static 的原生二进制；脚本使用当前项目的 esbuild。录制脚本成功或失败都会关闭临时服务并清理数据副本。
+
+## 进入个人作品集
+
+推荐“项目封面／短循环 → 独立案例 → 体验素材库／GitHub”。独立案例先随本项目交付，不自动更改主个人网站的作品选编或其他作品。
+
+外部公开访问的当前权限与设置步骤见 [发布说明](PUBLISHING.md)。Sites 的登录后预览与面向陌生访客的公开地址分别验收。
