@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100f15">
+  <meta name="description" content="Design Collector — a personal collection of interactive materials and motion experiments.">
+  <title>Design Collector · 素材库</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/collector-mark.svg">
+  <link rel="preload" href="../vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/library.css">
+  <script type="module" src="../assets/library-app.js"></script>
+  <script type="application/json" data-component-registry src="./legacy-components.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到素材</a>
+  <header class="topbar">
+    <button class="icon-button mobile-menu" id="menu-toggle" aria-label="打开分类" aria-expanded="false" title="分类"><i data-icon="menu"></i></button>
+    <a href="#" class="brand"><svg class="brand-mark" viewBox="180 160 610 640" fill="currentColor" aria-hidden="true"><g class="mark-flow"><path class="mark-leaf" d="M614 359C548 285 498 246 443 263C335 293 250 358 217 420C201 448 202 492 213 533L228 588C218 528 258 483 322 444C405 394 537 343 614 359Z"/><path class="mark-leaf" d="M585 186C653 196 711 232 745 281L764 431C728 384 667 351 614 338Z"/><path class="mark-leaf" d="M710 392C727 451 734 513 718 572C707 604 689 623 674 635C634 651 587 643 550 635C608 582 652 524 682 461C697 433 707 408 710 392Z"/><path class="mark-leaf" d="M354 447C325 507 372 551 427 586C513 642 626 679 707 643C645 723 558 775 465 768C394 766 330 734 303 682C279 640 285 583 302 540C315 501 337 465 354 447Z"/></g></svg><span class="brand-label">Design Collector</span></a>
+    <span class="header-divider" aria-hidden="true">/</span>
+    <a class="header-tab" href="#">素材库</a>
+    <span class="version">v0.6</span>
+    <div class="header-actions">
+      <button class="icon-button" id="replay-entry" aria-label="重播入场" title="重播入场"><i data-icon="rotate-ccw"></i></button>
+      <span class="project-badge" id="project-badge">读取项目…</span>
+      <button class="icon-button" id="sync-project" aria-label="将草稿写入项目" title="将草稿写入项目" hidden><i data-icon="save"></i></button>
+      <button class="icon-button" id="import-button" aria-label="导入资料" title="导入 JSON"><i data-icon="upload"></i></button>
+      <button class="icon-button" id="export-button" aria-label="导出资料" title="导出 JSON"><i data-icon="download"></i></button>
+      <a class="icon-button github-link" href="https://github.com/everglowwwww/Design-Collector" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源码" title="GitHub 源码"><i data-icon="github"></i></a>
+      <button class="primary-button" id="add-button" aria-label="添加素材" title="添加素材"><i data-icon="plus"></i><span>添加素材</span></button>
+    </div>
+  </header>
+  <div id="sidebar-scrim" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="素材导航">
+    <div class="collection-nav">
+      <button class="collection-button active" data-collection="all"><i data-icon="grid-2x2"></i><span>全部素材</span><span class="count" id="all-count"></span></button>
+      <button class="collection-button" data-collection="favorites"><i data-icon="heart"></i><span>我的收藏</span><span class="count" id="fav-count">0</span></button>
+      <button class="collection-button" data-collection="mine"><i data-icon="folder"></i><span>我添加的</span><span class="count" id="mine-count">0</span></button>
+    </div>
+    <div class="category-switch" role="group" aria-label="素材分类">
+      <button class="icon-button selected" data-category="all" aria-label="所有分类" aria-pressed="true" title="所有分类"><i data-icon="grid-2x2"></i></button>
+      <button class="icon-button" data-category="text" aria-label="文字" aria-pressed="false" title="文字"><i data-icon="type"></i></button>
+      <button class="icon-button" data-category="components" aria-label="组件" aria-pressed="false" title="组件"><i data-icon="puzzle"></i></button>
+      <button class="icon-button" data-category="animations" aria-label="动效" aria-pressed="false" title="动效"><i data-icon="sparkles"></i></button>
+      <button class="icon-button" data-category="backgrounds" aria-label="背景" aria-pressed="false" title="背景"><i data-icon="image"></i></button>
+    </div>
+    <label class="search-field"><i data-icon="search"></i><input id="search" type="search" placeholder="搜索素材…" aria-label="搜索素材" autocomplete="off"></label>
+    <nav id="material-nav" aria-label="按分类浏览"></nav>
+    <footer class="sidebar-footer"><i data-icon="hard-drive"></i><span id="storage-label">项目资料库</span><span id="storage-status">JSON</span></footer>
+  </aside>
+  <main id="content" tabindex="-1">
+    <div id="project-error" class="warning" role="alert" hidden></div>
+    <div id="draft-banner" class="draft-banner" hidden><span id="draft-message"></span><div class="draft-actions"><button id="draft-export" class="text-button">导出项目 JSON</button><button id="discard-draft" class="text-button">放弃草稿</button></div></div>
+    <div id="storage-warning" class="warning" hidden>浏览器草稿读取失败，原数据和项目 JSON 已保留。<button id="backup-button">导出原始备份</button><button id="recover-button">备份后重置草稿</button></div>
+    <section id="catalog-view">
+      <div class="catalog-heading"><div><h1 id="view-title">全部素材 <span id="result-count"></span></h1><p id="view-subtitle">个人交互与动效收藏</p></div><label class="sort-control"><span class="sr-only">排序</span><select id="sort"><option value="curated">精选顺序</option><option value="newest">最近添加</option><option value="name">名称 A–Z</option></select><i data-icon="chevron-down"></i></label></div>
+      <div id="active-filter" class="filter-line" hidden></div>
+      <div class="material-grid" id="material-grid"></div>
+      <div id="empty-state" class="empty-state" hidden><i data-icon="search-x"></i><h2>还没有素材</h2><p id="empty-copy"></p><button class="secondary-button" id="empty-action">添加素材</button></div>
+      <footer class="catalog-footer"><a href="../showcase/">项目案例</a><a href="https://github.com/everglowwwww/Design-Collector" target="_blank" rel="noopener noreferrer">Design Collector <i data-icon="arrow-up-right"></i></a></footer>
+    </section>
+    <section id="detail-view" hidden></section>
+  </main>
+  <aside class="context-rail" aria-label="资料库概况">
+    <h2>Collection</h2>
+    <dl class="collection-stats"><div><dt>可运行素材</dt><dd id="live-count">…</dd></div><div><dt>待补预览</dt><dd id="pending-count">…</dd></div><div><dt>我添加的</dt><dd id="rail-mine-count">…</dd></div></dl>
+    <div class="rail-separator"></div><h2>Sources</h2>
+    <button data-source="Collector Lab" class="source-row"><span class="source-mark lab">C</span><span>Collector Lab<small>本项目实验</small></span><i data-icon="chevron-right"></i></button>
+    <button data-source="Mineradio" class="source-row"><span class="source-mark mineradio">M</span><span>Mineradio<small>原项目收录</small></span><i data-icon="chevron-right"></i></button>
+    <button data-source="MyChill" class="source-row"><span class="source-mark chill">M</span><span>MyChill<small>原项目收录</small></span><i data-icon="chevron-right"></i></button>
+    <div class="rail-separator"></div><div class="rail-meta"><span>LEOLEE / PERSONAL ARCHIVE</span><span>2026</span></div>
+  </aside>
+  <dialog id="material-dialog" aria-labelledby="dialog-title">
+    <form id="material-form">
+      <header class="dialog-header"><h2 id="dialog-title">添加素材</h2><button type="button" class="icon-button" id="close-dialog" aria-label="关闭" title="关闭"><i data-icon="x"></i></button></header>
+      <div class="dialog-body">
+        <div class="kind-switch" role="group" aria-label="素材类型"><button type="button" data-kind="react" aria-pressed="true" class="selected"><i data-icon="component"></i>React</button><button type="button" data-kind="code" aria-pressed="false"><i data-icon="code-2"></i>HTML / JS</button><button type="button" data-kind="reference" aria-pressed="false"><i data-icon="link"></i>链接</button></div>
+        <div class="form-grid"><label>素材名称<input name="name" required maxlength="70" placeholder="例如：Elastic Menu"></label><label>分类<select name="category"><option value="components">组件</option><option value="backgrounds">背景</option><option value="text">文字</option><option value="animations">动效</option></select></label></div>
+        <label>原始链接 <span id="url-required">*</span><input name="sourceUrl" type="url" placeholder="https://…" maxlength="2000"></label>
+        <details class="attribution"><summary>备注、来源与署名</summary><label>备注<textarea name="desc" rows="2" maxlength="500" placeholder="值得留下的细节…"></textarea></label><div class="form-grid"><label>来源<input name="source" maxlength="70" placeholder="Personal collection"></label><label>标签<input name="tags" maxlength="210" placeholder="逗号分隔"></label></div><div class="form-grid"><label>作者<input name="author" maxlength="100"></label><label>许可<input name="license" maxlength="200" placeholder="未核对"></label></div></details>
+        <div id="reference-fields"><button type="button" class="secondary-button" id="load-study" hidden><i data-icon="play"></i>载入本地复现</button><label class="cover-upload"><i data-icon="image-plus"></i><span id="cover-label">添加封面 · PNG / JPG / WebP</span><input id="cover-file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="添加封面"></label><button type="button" class="text-button" id="remove-cover" hidden>移除封面</button></div>
+        <div id="react-fields" class="code-editors"><label>安装依赖<input name="dependencies" placeholder="npm install gsap @gsap/react" spellcheck="false"></label><label>Usage 使用示例<textarea name="usage" spellcheck="false" rows="5" placeholder="import Demo from './Demo';&#10;&#10;<Demo />"></textarea></label><label>组件源码 · JSX / TSX<textarea name="component" spellcheck="false" rows="7" placeholder="export default function Demo() { return <div>Hello, motion.</div>; }"></textarea></label></div>
+        <div id="code-fields" class="code-editors" hidden><label>HTML<textarea name="html" spellcheck="false" rows="4" placeholder="<div>Hello, motion.</div>"></textarea></label><label>JavaScript<textarea name="js" spellcheck="false" rows="4" placeholder="// Vanilla JavaScript"></textarea></label></div>
+        <div id="shared-code-fields"><label class="code-editors">CSS<textarea name="css" spellcheck="false" rows="4" placeholder="/* Component CSS */"></textarea></label><button type="button" class="secondary-button" id="form-preview-button"><i data-icon="play"></i>运行预览</button><div id="form-preview" hidden></div><p class="form-note" id="runtime-note">React / JSX / TSX · React、GSAP、Motion、OGL、Three.js · CSS 版本</p></div>
+        <p class="form-note"><i data-icon="hard-drive"></i><span id="form-storage-note"></span></p>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-footer"><button type="button" class="secondary-button" id="cancel-dialog">取消</button><button class="primary-button" type="submit"><i data-icon="plus"></i><span id="save-label">保存素材</span></button></footer>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title"><div class="confirm-body"><h2 id="delete-title">删除这个素材？</h2><p>删除后可在本次页面关闭前撤销。</p><div class="confirm-actions"><button class="secondary-button" id="cancel-delete">取消</button><button class="danger-button" id="confirm-delete">删除素材</button></div></div></dialog>
+  <dialog id="recovery-dialog" aria-labelledby="recovery-title"><div class="confirm-body"><h2 id="recovery-title">放弃浏览器草稿？</h2><p>请先导出备份。重置只清除本机草稿，恢复项目 JSON 中的素材；不会修改项目文件。</p><div class="confirm-actions"><button class="secondary-button" id="cancel-recovery">取消</button><button class="danger-button" id="confirm-recovery">重置浏览器草稿</button></div></div></dialog>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <div id="toast" role="status" aria-live="polite" hidden><span></span><button id="undo-button" hidden>撤销</button></div>
+  <noscript>请启用 JavaScript 以浏览素材库。</noscript>
+</body>
+</html>
