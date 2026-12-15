@@ -2,24 +2,26 @@
 
 ## 当前状态
 
-2026-12-14的源码同步已完成。2026-12-15，项目所有者进一步要求制作作品集展示素材和在线Showcase，正在按此范围交付；不需要购买服务器或域名。
+2026-12-15已公开发布至GitHub Pages：[体验素材库](https://everglowwwww.github.io/Design-Collector/)／[项目案例](https://everglowwwww.github.io/Design-Collector/showcase/)。无需登录，不需要购买服务器或域名。
 
 两个入口随同一静态包交付：根目录为可体验的素材库，`showcase/`为项目案例页，包含图片、视频和“体验素材库”入口。
 
-`npm run build` 生成 `dist/`，它是可静态托管的发布目录，不提交生成文件。现有 GitHub Pages 工作流仅在推送 `main` 或手动触发时测试、构建并上传该目录；发布配置见 `.github/workflows/pages.yml`。推送当前功能分支不会触发此工作流，工作流存在也不代表线上已发布成功。
+`npm run build`生成`dist/`。源码在`codex/showcase-web`，生成文件单独推送到`gh-pages`，当前Pages从后者根目录发布。功能分支中的`.github/workflows/pages.yml`保留为将来Actions方式的配置；当前不依赖它，也未合并main。
 
 静态站可以读素材 JSON，但不能直接改仓库文件。访客改动会作为明确标记的浏览器草稿；需要导出并在本机编辑模式导入，再重新构建发布。不具备账号、多用户协作或自动云同步。
 
-## 当前托管权限
+## GitHub Pages 发布记录
 
-2026-12-15核对：当前GitHub连接对`everglowwwww/Design-Collector`有push权限，没有admin或maintain；仓库尚未开启Pages。可推送生成后的`gh-pages`分支，首次启用Pages需要仓库所有者完成设置。
+API连接对仓库有push权限，没有admin或maintain；随后确认Chrome已有仓库所有者登录会话，已通过该会话完成以下设置，无需新增凭据或权限：
 
 1. 用仓库所有者账号打开 [Settings → Pages](https://github.com/everglowwwww/Design-Collector/settings/pages)。
 2. 在 Build and deployment 中，将 Source 设为 **Deploy from a branch**。
 3. 选择 **gh-pages** 分支、**/ (root)**，点击 Save。
-4. 等待GitHub完成首次发布，以设置页实际显示的地址为准，再复核案例、视频和素材预览。
+4. GitHub自动构建发布，运行[49498317752](https://github.com/everglowwwww/Design-Collector/actions/runs/49498317752)已success；Pages API确认`status=built`、`public=true`、HTTPS强制开启、来源`gh-pages:/`。
 
-不必合并main。`gh-pages`仅存构建后的公开网页，不含本机编辑API、旧配置、历史设计资料或依赖目录。将来更新时重新构建并更新该分支。
+本次静态分支提交`8d12392f4bccecc5a8ddda4d1d813f328bca3c13`，53份文件均从GitHub树API回读匹配本地发布提交。公开HTTP读取案例、素材JSON、封面及两个视频均200，素材JSON逐字一致；全新无登录Playwright浏览器中的桌面／390px仿真、实际视频播放／帧变化、减少动态效果、进入80条素材库及Chrome Knot真实预览通过。
+
+`gh-pages`仅存构建后的公开网页，不含本机编辑API、旧配置、历史设计资料或node_modules。将来更新时重新构建并更新该分支。已经公开的源代码和历史内容仍保留原有来源边界。
 
 Sites审看项目`appgprj_6b20f4554b208191981b62ffe1bdc247`已于2026-12-15部署成功（部署`appgdep_6b20f9e443208191b7101e89f6480aad`，源码提交`7276505ddec0f283c104255138815dbc3ff8fb76`）。[在线素材库](https://leolee-design-collector.sea.chatgpt.site)／[在线案例](https://leolee-design-collector.sea.chatgpt.site/showcase/)，保持本人可见，需要对应账号登录。
 

@@ -10,9 +10,12 @@ Design-Collector/
   data/collection.json            你的自定义素材和收藏
   library/                        页面、素材注册表、预览和存储逻辑
   assets/                         页面交互源码、样式、当前 Logo
+  showcase/                       独立作品案例页
+    media/                        真实界面封面、流程图、MP4与字幕
   engine/                         原有粒子引擎
   demos/                          三个仍可访问的应用示例
   scripts/                        本机服务、启动、构建
+    media/                        可复做的隔离副本录制工具
     qa/                           可运行的浏览器验收脚本
   tests/                          自动化单元与集成测试
   docs/                           当前使用说明与 QA
@@ -28,6 +31,7 @@ Design-Collector/
   vendor/                         第三方依赖与许可文件
   node_modules/                   本机安装依赖
   .showcase-qa/                    本机截图与测试结果，不提交
+  .publish/                       部署源副本、静态分支副本与打包文件，不提交
 ```
 
 ## 日常修改
@@ -40,6 +44,7 @@ Design-Collector/
 | 页面交互 | `assets/library-app.mjs`，修改后重新构建 |
 | 代码隔离预览 | `library/preview.mjs`、`react-compiler.mjs`、`assets/preview-runtime.mjs` |
 | 品牌入场 | `library/entry.mjs`，当前 Logo 在 `assets/collector-mark.svg` |
+| 作品案例／图片视频 | `showcase/`；用途和制作方法见 `docs/PORTFOLIO.md` |
 | 本机写入与启动 | `scripts/dev_server.mjs`、`launch.mjs` |
 | 构建发布产物 | `npm run build`，不要手改 `dist/` 或生成的 `assets/*.js` |
 

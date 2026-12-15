@@ -21,10 +21,11 @@ function inspect(page) {
 }
 
 try {
-  for (const [width, height] of [[1440, 1000], [1920, 1080], [2560, 1440], [390, 844], [320, 740]]) {
+  const viewports = process.env.COLLECTOR_PORTFOLIO_ORIGIN ? [[1440, 1000], [390, 844]] : [[1440, 1000], [1920, 1080], [2560, 1440], [390, 844], [320, 740]];
+  for (const [width, height] of viewports) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
     inspect(page);
-    await page.goto(qaOrigin + 'showcase/');
+    await page.goto(qaOrigin + 'showcase/', { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.evaluate(() => document.fonts.ready);
     await page.locator('.hero-film').evaluate(v => v.play());
     await page.waitForTimeout(900);
@@ -48,8 +49,7 @@ try {
         if (v.readyState < 1) await new Promise((resolve, reject) => { v.addEventListener('loadedmetadata', resolve, { once: true }); v.addEventListener('error', reject, { once: true }); v.load(); });
         v.muted = true; await v.play(); return { duration: v.duration, width: v.videoWidth, height: v.videoHeight };
       });
-      await page.waitForTimeout(500);
-      assert.ok(await page.locator('.walkthrough').evaluate(v => v.currentTime) > .1);
+      await page.waitForFunction(() => document.querySelector('.walkthrough').currentTime > .1, null, { timeout: 20000 });
       await page.locator('.walkthrough').evaluate(v => v.pause());
       assert.ok(duration.duration >= 40 && duration.duration < 48);
       assert.equal(duration.width, 1600);
@@ -86,7 +86,7 @@ try {
     await page.close();
   }
   const reduced = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  await reduced.goto(qaOrigin + 'showcase/');
+  await reduced.goto(qaOrigin + 'showcase/', { waitUntil: 'domcontentloaded', timeout: 45000 });
   await reduced.waitForTimeout(250);
   assert.equal(await reduced.locator('.hero-film').evaluate(v => v.paused), true);
   assert.equal(await reduced.locator('.motion-toggle').isDisabled(), true);
@@ -94,10 +94,11 @@ try {
   await reduced.close();
   const app = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   inspect(app);
-  await app.goto(qaOrigin + 'dist/showcase/');
+  const buildPrefix = process.env.COLLECTOR_PORTFOLIO_ORIGIN ? '' : 'dist/';
+  await app.goto(qaOrigin + buildPrefix + 'showcase/', { waitUntil: 'domcontentloaded', timeout: 45000 });
   await app.getByRole('link', { name: '体验素材库', exact: true }).first().click();
   await app.locator('.material-card').first().waitFor();
-  assert.match(app.url(), /\/dist\/library\/component-library.html$/);
+  assert.ok(app.url().endsWith('/' + buildPrefix + 'library/component-library.html'));
   assert.equal(await app.locator('#all-count').textContent(), '80');
   await app.evaluate(() => { location.hash = 'material/chrome-knot'; });
   await app.locator('#preview-stage .preview-shell[data-status="ready"]').waitFor();

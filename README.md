@@ -6,6 +6,8 @@
 
 作品介绍在 [Showcase 案例页](showcase/index.html)，与素材库一样通过 HTTP 打开。封面、三张流程截图、12秒动效预览和约42秒演示视频在 [showcase/media/](showcase/media/)，制作与贡献说明见 [作品集展示包](docs/PORTFOLIO.md)。
 
+**在线访问：[项目案例](https://everglowwwww.github.io/Design-Collector/showcase/) · [体验素材库](https://everglowwwww.github.io/Design-Collector/)**。GitHub Pages公开托管，无需登录。
+
 ## 打开项目
 
 **Mac：双击根目录的 [启动 Design Collector.command](启动%20Design%20Collector.command)。**
