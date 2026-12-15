@@ -21,4 +21,3 @@ toggle.addEventListener('click', () => { manuallyPaused = !manuallyPaused; updat
 preference.addEventListener('change', update);
 document.addEventListener('visibilitychange', update);
 update();
-
