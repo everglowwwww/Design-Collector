@@ -26,6 +26,8 @@ A personal VibeCoding material collection: save a useful interaction once, previ
 
 ## Visual Commitments
 
+The 2026-12-15 product-introduction redesign applies only to showcase/: call the product Design Collector, use compact Apple-like dark neutral typography, brief bilingual copy, an actual reflective study, native-scroll product states and a clickable marquee. All deliverables stay in this repository, including the visible 展示素材 directory. Preserve the separate library application, FOLIO/B entrance and collection data. See docs/SHOWCASE_V2.md for actual reference research.
+
 Dark neutral surfaces, restrained accent, smaller type, compact React Bits-like category navigation, preview-first grid and large interactive detail. No white theme, oversized Chinese headings, marketing hero, fake testimonials, paywalls or sponsor clones. The 2026-12-11 reference screenshots supersede the rejected generated concepts.
 
 ## Evidence And Constraints

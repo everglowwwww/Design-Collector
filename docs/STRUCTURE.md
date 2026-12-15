@@ -12,6 +12,8 @@ Design-Collector/
   assets/                         页面交互源码、样式、当前 Logo
   showcase/                       独立作品案例页
     media/                        真实界面封面、流程图、MP4与字幕
+      studies/                    8张真实效果截图与来源清单
+  展示素材/                       Finder可见的图片、视频和ZIP成果入口
   engine/                         原有粒子引擎
   demos/                          三个仍可访问的应用示例
   scripts/                        本机服务、启动、构建
@@ -19,6 +21,7 @@ Design-Collector/
     qa/                           可运行的浏览器验收脚本
   tests/                          自动化单元与集成测试
   docs/                           当前使用说明与 QA
+    design/showcase/              仅介绍页适用的设计系统与开发侧元数据
     archive/
       branding/                   历轮 Logo 试稿、概念板和生成脚本
       qa/                         历史验收报告

@@ -2,6 +2,16 @@
 
 ## 当前状态
 
+### 2026-12-15 介绍页 v2
+
+新版[Design Collector](https://everglowwwww.github.io/Design-Collector/showcase/)已公开上线。黑银色紧凑双语排版、实时3D首屏、滚动三态、双向可点击跑马灯与实录替换原文章式案例，根应用及80条正式数据保留。参考研究见[SHOWCASE_V2.md](SHOWCASE_V2.md)。
+
+静态提交`4215457323b050b8715f2514e123965647bf3e70`已推送`gh-pages`，[部署49516118563](https://github.com/everglowwwww/Design-Collector/actions/runs/49516118563)为success，Pages为built／public／HTTPS；64份远端发布blob与测试后的dist一致。
+
+全新无登录Chrome浏览器在1440×900及390×844完整通过新版脚本：标题与导航布局、实时3D帧变化、三态滚动／键盘、双向跑马灯及两行副本点击、约42秒视频播放、暂停、初始及实时减少动态效果、WebGL失败后备、进入80条目录及Chrome Knot预览。无捕获页面异常或同源HTTP错误。证据为`.showcase-qa/showcase-v2/public-results.json`；正式JSON仍`e1e1a2e…adacb0`。不代表真实设备或Safari验收。
+
+源码继续使用`codex/showcase-web`及草稿PR #1，main未合并。公开资源和本机图片／视频／ZIP均在Design-Collector项目内；个人主页只记录台账。以下为首版上线历史。
+
 2026-12-15已公开发布至GitHub Pages：[体验素材库](https://everglowwwww.github.io/Design-Collector/)／[项目案例](https://everglowwwww.github.io/Design-Collector/showcase/)。无需登录，不需要购买服务器或域名。
 
 两个入口随同一静态包交付：根目录为可体验的素材库，`showcase/`为项目案例页，包含图片、视频和“体验素材库”入口。

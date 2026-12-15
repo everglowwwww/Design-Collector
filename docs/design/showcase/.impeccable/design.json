@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T10:18:00Z",
+  "title": "Design System: Design Collector Product Introduction",
+  "extensions": {
+    "shadows": [],
+    "motion": [
+      { "name": "product-crossfade", "value": "opacity .4s ease-out", "purpose": "Actual application-state transitions." },
+      { "name": "marquee-cycle", "value": "46s linear infinite", "purpose": "Opposing study tracks, paused on hover, focus, system preference and explicit pause." }
+    ],
+    "breakpoints": [
+      { "name": "compact-navigation", "value": "850px" },
+      { "name": "mobile", "value": "600px" },
+      { "name": "narrow-mobile", "value": "350px" },
+      { "name": "wide-studies", "value": "1800px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action", "kind": "button", "refersTo": "button-primary",
+      "description": "Compact entry into the actual application.",
+      "html": "<a class=\"ds-launch\" href=\"#\">Open app</a>",
+      "css": ".ds-launch{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 15px;background:#eceef1;color:#15171b;border:1px solid #eceef1;border-radius:4px;font:550 12px/1.5 -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;transition:background-color .2s ease-out}.ds-launch:hover{background:#fff;border-color:#fff}.ds-launch:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}"
+    },
+    {
+      "name": "Product state tabs", "kind": "nav",
+      "description": "Manual and keyboard navigation alongside the scroll sequence.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Product state\"><button aria-current=\"step\">Discover</button><button>Preview</button><button>Collect</button></nav>",
+      "css": ".ds-tabs{display:flex;gap:38px;background:#08090b;padding:16px}.ds-tabs button{font:400 14px/1.6 -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:0 0 9px;border:0;border-bottom:1px solid transparent;background:none;color:#898e98;cursor:pointer}.ds-tabs button[aria-current]{color:#eff0f2;border-bottom-color:#aeb8c7}.ds-tabs button:hover{color:white}.ds-tabs button:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}"
+    },
+    {
+      "name": "Film play action", "kind": "button",
+      "description": "A neutral play disc before native playback controls take over.",
+      "html": "<button class=\"ds-play\" aria-label=\"Play film\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5l11 7-11 7z\" fill=\"currentColor\"/></svg></button>",
+      "css": ".ds-play{display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:#eff0f2;color:#15171b;cursor:pointer;transition:transform .2s ease-out}.ds-play:hover{transform:scale(1.07)}.ds-play:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-play{transition:none}.ds-play:hover{transform:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The collected work takes the stage",
+    "overview": "Scope: only showcase/. This is the owner's requested dark Apple-like product introduction. The main application keeps its separate root DESIGN.md contract. The actual rendered artifact, rather than a promotional claim, carries the page: one reflective specimen, real application screens and recorded operation.",
+    "keyCharacteristics": [
+      "Black and silver page surfaces; individual studies retain their own colors.",
+      "Compact English headings paired with short Chinese supporting lines.",
+      "Native scrolling and direct access to the working application."
+    ],
+    "rules": [
+      { "name": "The Work Supplies Color Rule", "body": "Keep colored effects inside the actual specimens; page controls remain neutral.", "section": "colors" },
+      { "name": "The Compact Brand Rule", "body": "Product recognition comes from Design Collector and the work, rather than oversized typography or long explanatory paragraphs.", "section": "typography" }
+    ],
+    "dos": [
+      "Do use real application captures and clearly distinguish local project storage from browser drafts.",
+      "Do retain the selected FOLIO asset and Design Collector name.",
+      "Do keep focus, selection and scrollbar colors in the page palette.",
+      "Do keep development context in docs; ship only runtime assets."
+    ],
+    "donts": [
+      "Don't use the library application's violet shell as the intro-page palette.",
+      "Don't add oversized Chinese slogans, invented metrics, testimonials or floating section cards.",
+      "Don't promote this route's composition into rules for the functional application."
+    ]
+  }
+}

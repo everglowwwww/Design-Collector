@@ -4,6 +4,8 @@
 
 ## 入口与文件
 
+Finder 中的可见成果入口是项目根目录 `展示素材/`，含中文命名的图片、视频、字幕、完整ZIP及素材说明。此目录从误放在个人主页中的副本整体移回，文件已逐一核对；网页正式资源仍由下列 `showcase/media/` 路径维护。项目成果统一保存在本项目内，不另复制到个人主页项目。
+
 - `showcase/index.html`：独立项目案例页，通过 HTTP 打开。素材库首页仍由根 `index.html` 进入。
 - `showcase/media/cover.jpg`：1600×1000 项目封面，真实界面排版。
 - `showcase/media/01-browse.jpg`：1600×900 素材库全景。
@@ -14,7 +16,9 @@
 - `showcase/media/walkthrough.zh.vtt`：可选中文字幕轨。
 - `showcase/media/reel-poster.jpg`、`film-poster.jpg`：视频静态封面。
 
-素材库页脚可进入案例；案例页的“体验素材库”进入真实应用。静态发布时两个页面及视频、字体、素材 JSON 一起构建。
+应用页脚可进入介绍页；介绍页的“立即体验”／“Open app”进入真实应用。静态发布时两个页面及视频、字体、素材 JSON 一起构建。
+
+2026-12-15介绍页v2以 **Design Collector** 为产品名，使用黑银色、44／30px标题与简短双语文案。实时3D首屏、原生滚动三态、两行可点击的效果跑马灯和实录构成主要展示。参考案例、素材来源与实现见[重设计记录](SHOWCASE_V2.md)；8张真实效果截图在`showcase/media/studies/`，3D静态后备在`showcase/media/hero-sculpture.jpg`。新增介绍页桌面／手机截图放在`展示素材/图片/`，不复制到个人主页。
 
 ## 叙事与贡献
 

@@ -1,5 +1,7 @@
 # Library Visual Contract
 
+Scope: this contract governs the library application. The separate product-introduction route `showcase/` has its own [design system](docs/design/showcase/DESIGN.md) and [surface contract](.impeccable/surfaces/showcase-index-html.md); its black/silver palette and product presentation do not replace the application rules below.
+
 Authority: owner's React Bits catalog/detail screenshots supplied 2026-12-11. Prior generated concepts are rejected.
 
 - Mode: Operate with effect-led browsing; the effect is the content, not decorative shell artwork.
