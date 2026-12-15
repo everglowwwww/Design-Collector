@@ -3,46 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101112">
-  <meta name="description" content="Design Collector：把交互灵感收进自己的可运行素材库。LEOLEE 的个人 VibeCoding 项目，包含真实演示、设计过程与可体验的素材库。">
-  <meta property="og:title" content="Design Collector · LEOLEE">
-  <meta property="og:description" content="把交互灵感，收进自己的素材库。">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Design Collector. Interaction, collected. 把值得留下的交互，收进自己的创作日常。">
+  <meta property="og:title" content="Design Collector">
+  <meta property="og:description" content="Interaction, collected. 让灵感，随时可用。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="media/cover.jpg">
-  <title>Design Collector · LEOLEE</title>
+  <meta property="og:image" content="https://everglowwwww.github.io/Design-Collector/showcase/media/cover.jpg">
+  <title>Design Collector</title>
   <link rel="icon" type="image/svg+xml" href="../assets/collector-mark.svg">
   <link rel="preload" href="../vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="showcase.css">
   <script src="showcase.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#case">跳到项目介绍</a>
+  <a class="skip" href="#overview">跳到产品介绍</a>
   <header class="masthead">
-    <a class="wordmark" href="#"><img src="../assets/collector-mark.svg" width="28" height="28" alt="">Design Collector</a>
-    <nav aria-label="项目导航"><a href="#case">项目</a><a href="#film">演示</a><a href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
-    <a class="launch" href="../library/component-library.html">体验素材库</a>
+    <div class="nav-inner">
+      <a class="wordmark" href="#top"><img src="../assets/collector-mark.svg" width="24" height="24" alt="">Design Collector</a>
+      <nav aria-label="产品导航"><a href="#overview">Overview</a><a href="#collection">Collection</a><a href="#film">In action</a></nav>
+      <div class="nav-actions">
+        <a class="icon-button nav-source" href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 源码" title="GitHub"><i data-icon="github"></i></a>
+        <button class="icon-button motion-toggle" type="button" aria-pressed="false" aria-label="暂停自动动效" title="暂停自动动效"><i data-icon="pause"></i></button>
+        <a class="launch" href="../library/component-library.html" aria-label="打开 Design Collector">Open app</a>
+      </div>
+    </div>
   </header>
   <main>
-    <section class="hero" aria-labelledby="project-name">
-      <video class="hero-film" poster="media/reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="media/motion-reel.mp4" type="video/mp4"></video>
-      <div class="hero-top"><span>LEOLEE / VIBECODING</span><span>PERSONAL TOOL · 2026</span></div>
-      <div class="hero-copy"><p class="eyebrow">A personal archive of interaction.</p><h1 id="project-name">Design Collector</h1><p>把交互灵感，收进自己的素材库。</p><a class="hero-link" href="../library/component-library.html">打开素材库</a></div>
-      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="暂停背景动效" title="暂停背景动效"><span data-motion-icon aria-hidden="true"></span></button>
+    <section class="hero" id="top" aria-labelledby="product-name">
+      <div class="hero-art" aria-hidden="true"><img class="hero-poster" src="media/hero-sculpture.jpg" width="1600" height="620" alt=""></div>
+      <div class="hero-copy"><h1 id="product-name">Design Collector</h1><p class="hero-line">Interaction, collected.</p><p class="hero-translation">让灵感，随时可用。</p><a class="launch hero-launch" href="../library/component-library.html" aria-label="立即体验 Design Collector">立即体验<i data-icon="arrow-up-right"></i></a></div>
+      <div class="hero-foot"><span>80 studies. One personal collection.</span><a href="#overview" class="scroll-link">Explore<i data-icon="chevron-down"></i></a><span class="specimen-credit">Chrome Knot / WebGL</span></div>
     </section>
-    <section class="overview section-wrap" id="case" aria-labelledby="case-title">
-      <div class="section-label">THE PROJECT</div>
-      <div class="overview-body"><h2 id="case-title">下次用到，<br>就在这里。</h2><div class="overview-copy"><p>做页面时，我常常在不同网站寻找交互效果。收藏夹留下了链接，却没有留下一个随时能运行、能继续修改的实现。</p><p>于是，我把它做成一个自己会用的工具：把有用的代码收进来，在同一处预览、分类、收藏，下次再找到它。</p><p class="credit">个人项目 / 产品定义、界面与交互、AI 辅助开发及验证</p></div></div>
-      <dl class="project-facts"><div><dt>当前素材</dt><dd>80<span>可运行条目</span></dd></div><div><dt>核心流程</dt><dd>收录 · 预览 · 复用</dd></div><div><dt>运行方式</dt><dd>Web<span>本地编辑 / 静态浏览</span></dd></div></dl>
+
+    <section class="product-scroll" id="overview" aria-labelledby="overview-title">
+      <div class="product-sticky section-wrap">
+        <div class="section-heading"><h2 id="overview-title">A place for your good bits.</h2><p>发现、预览、收录。下次用到，就在这里。</p></div>
+        <div class="product-window" id="product-panel" role="tabpanel" aria-labelledby="story-discover">
+          <figure class="product-slide is-active" data-slide="0" aria-hidden="false"><img src="media/01-browse.jpg" width="1600" height="900" alt="Design Collector 的真实界面，展示分类导航和交互效果目录" loading="lazy"></figure>
+          <figure class="product-slide" data-slide="1" aria-hidden="true"><img src="media/02-preview.jpg" width="1600" height="900" alt="Chrome Knot 的真实交互预览与代码入口" loading="lazy"></figure>
+          <figure class="product-slide" data-slide="2" aria-hidden="true"><img src="media/03-collect.jpg" width="1600" height="900" alt="粘贴 React 组件代码后，在 Design Collector 中运行预览" loading="lazy"></figure>
+        </div>
+        <div class="story-tabs" role="tablist" aria-label="产品流程">
+          <button id="story-discover" type="button" role="tab" aria-selected="true" aria-controls="product-panel" tabindex="0" data-step="0"><span>Discover</span><small>发现</small></button>
+          <button id="story-preview" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="1"><span>Preview</span><small>预览</small></button>
+          <button id="story-collect" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="2"><span>Collect</span><small>收录</small></button>
+        </div>
+        <p class="story-caption" aria-live="polite">让真正的效果，成为你的目录。</p>
+      </div>
     </section>
-    <figure class="wide-media"><img src="media/01-browse.jpg" width="1600" height="900" alt="Design Collector 真实素材库界面：左侧分类导航、中间动效预览网格与右侧资料库概况" loading="lazy"><figcaption><span>浏览与发现</span><span>让效果本身成为目录。</span></figcaption></figure>
-    <section class="decision section-wrap" aria-labelledby="preview-title"><div class="section-label">PREVIEW FIRST</div><div class="decision-body"><h2 id="preview-title">先看到它，<br>再决定留下它。</h2><div><p>素材卡片优先显示实际效果，进入详情后可以继续操作，也能查看对应代码。分类、检索与收藏负责帮助我再次找到它。</p><p>这一版收录 74 个内置条目与 6 个项目自定义条目。原有素材、参考来源和新增实验均保留来源信息。</p></div></div></section>
-    <figure class="wide-media"><img src="media/02-preview.jpg" width="1600" height="900" alt="Chrome Knot 详情的真实 Three.js 动态预览，以及预览与代码切换入口" loading="lazy"><figcaption><span>真实运行预览</span><span>React / CSS / Canvas / WebGL</span></figcaption></figure>
-    <section class="decision section-wrap" aria-labelledby="collect-title"><div class="section-label">MAKE IT YOURS</div><div class="decision-body"><h2 id="collect-title">把链接，<br>变成自己的积累。</h2><div><p>按照组件网站的复制方式，分别粘贴 Usage、组件源码、CSS 和依赖说明。运行预览，确认效果，再存入“我添加的”。也支持独立 HTML / CSS / JavaScript。</p><p>本地编辑时，素材和收藏写入项目 JSON，跟随项目文件一起保存。在线静态版保留浏览器草稿，可导出备份。</p></div></div></section>
-    <figure class="wide-media"><img src="media/03-collect.jpg" width="1600" height="900" alt="添加素材表单中的组件代码、CSS 和已经运行的交互预览" loading="lazy"><figcaption><span>收录代码与预览</span><span>演示录制使用隔离的本地项目副本。</span></figcaption></figure>
-    <section class="film-section section-wrap" id="film" aria-labelledby="film-title"><div class="film-heading"><div><div class="section-label">IN USE</div><h2 id="film-title">一次完整的收录。</h2></div><p>真实操作录制 · 本地编辑模式 · 无声字幕</p></div><video class="walkthrough" controls playsinline preload="metadata" poster="media/film-poster.jpg"><source src="media/walkthrough.mp4" type="video/mp4"><track kind="captions" src="media/walkthrough.zh.vtt" srclang="zh" label="中文">你的浏览器不支持视频播放，可下载下方 MP4。</video><a class="download-link" href="media/walkthrough.mp4" download>下载演示视频 MP4</a></section>
-    <section class="process section-wrap" aria-labelledby="process-title"><div class="section-label">BEHIND THE BUILD</div><h2 id="process-title">让“好看的 Demo”<br>也能留得住东西。</h2><div class="process-grid"><article><h3>从个人问题出发</h3><p>保留熟悉的组件目录体验，把重点放在个人收录与再次使用。页面以小字号、紧凑导航和大预览组织内容。</p></article><article><h3>补齐运行与保存</h3><p>为单组件 React 接入编译与预打包依赖，隔离运行素材；本机保存直接写项目文件，并处理版本冲突和失败反馈。</p></article><article><h3>通过真实流程验证</h3><p>代表性上游组件完成导入、预览、保存、刷新和源码回读测试。动效按需加载，避免同时运行全部素材。</p></article></div><p class="scope-note">当前兼容指定依赖的单组件 CSS 版本。链接本身不会自动变成动效；多文件项目、任意 npm 依赖和云端同步留待后续。</p></section>
-    <section class="closing section-wrap"><img src="../assets/collector-mark.svg" width="56" height="56" alt="FOLIO 标记"><h2>Keep the good bits.</h2><p>挑一个效果，亲自试试。</p><a class="launch" href="../library/component-library.html">体验素材库</a></section>
+
+    <section class="collection-section" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading section-wrap"><h2 id="collection-title">Good bits. On repeat.</h2><p>从微小交互，到值得停留的画面。</p></div>
+      <div class="marquee-window" aria-label="精选交互效果">
+        <div class="marquee-track" data-direction="forward">
+          <div class="marquee-group">
+            <a class="study" href="../library/component-library.html#material/mercury-flow"><img src="media/studies/mercury-flow.jpg" width="720" height="450" alt="Mercury Flow 银色液态褶皱" loading="lazy"><span>Mercury Flow<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/chrome-knot"><img src="media/studies/chrome-knot.jpg" width="720" height="450" alt="Chrome Knot 镀铬三维环结" loading="lazy"><span>Chrome Knot<small>Three.js</small></span></a>
+            <a class="study" href="../library/component-library.html#material/prism-interference"><img src="media/studies/prism-interference.jpg" width="720" height="450" alt="Prism Interference 光谱干涉条纹" loading="lazy"><span>Prism Interference<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/orbital-drafting"><img src="media/studies/orbital-drafting.jpg" width="720" height="450" alt="Orbital Drafting 多轴运行的椭圆轨道" loading="lazy"><span>Orbital Drafting<small>Canvas</small></span></a>
+          </div>
+        </div>
+        <div class="marquee-track" data-direction="reverse">
+          <div class="marquee-group">
+            <a class="study" href="../library/component-library.html#material/brushed-alloy"><img src="media/studies/brushed-alloy.jpg" width="720" height="450" alt="Brushed Alloy 拉丝金属反光" loading="lazy"><span>Brushed Alloy<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/silk-trail"><img src="media/studies/silk-trail.jpg" width="720" height="450" alt="Silk Trail 流动光丝" loading="lazy"><span>Silk Trail<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/chladni-surface"><img src="media/studies/chladni-surface.jpg" width="720" height="450" alt="Chladni Surface 驻波纹样" loading="lazy"><span>Chladni Surface<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/velocity-tunnel"><img src="media/studies/velocity-tunnel.jpg" width="720" height="450" alt="Velocity Tunnel 向前流动的透视隧道" loading="lazy"><span>Velocity Tunnel<small>WebGL</small></span></a>
+          </div>
+        </div>
+      </div>
+      <a class="collection-link" href="../library/component-library.html">Explore Design Collector<i data-icon="arrow-up-right"></i></a>
+    </section>
+
+    <section class="film-section section-wrap" id="film" aria-labelledby="film-title">
+      <div class="section-heading"><h2 id="film-title">See it in action.</h2><p>从收录，到再次使用。</p></div>
+      <div class="film-player">
+        <video class="walkthrough" playsinline preload="none" poster="media/film-poster.jpg" aria-label="Design Collector 完整操作演示"><source src="media/walkthrough.mp4" type="video/mp4"><track kind="captions" src="media/walkthrough.zh.vtt" srclang="zh" label="中文">你的浏览器不支持视频播放。</video>
+        <button class="film-play" type="button" aria-label="播放 Design Collector 操作演示"><span class="play-disc"><i data-icon="play"></i></span><span>Watch the film<small>00:42 · 实际操作录制</small></span></button>
+        <p class="film-error" role="alert" hidden>视频暂时无法播放。<a href="media/walkthrough.mp4" download>下载 MP4</a></p>
+      </div>
+      <div class="film-meta"><span>本地编辑实录 / 在线改动存为浏览器草稿</span><a href="media/walkthrough.mp4" download>Download film<i data-icon="download"></i></a></div>
+    </section>
+
+    <section class="closing section-wrap"><img src="../assets/collector-mark.svg" width="44" height="44" alt="FOLIO 标记"><h2>Make it yours.</h2><p>把好的交互，留在手边。</p><a class="launch" href="../library/component-library.html">Open Design Collector</a></section>
   </main>
-  <footer class="site-footer section-wrap"><span>DESIGN COLLECTOR / LEOLEE · 2026</span><div><a href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web" target="_blank" rel="noopener noreferrer">源代码与来源说明</a><a href="media/cover.jpg" download>下载项目封面</a></div></footer>
+  <footer class="site-footer section-wrap"><span>Design Collector · An independent project by LEOLEE.</span><div><a href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/docs/PORTFOLIO.md" target="_blank" rel="noopener noreferrer">Credits</a><a href="media/cover.jpg" download>Press image</a></div></footer>
+  <noscript><p class="no-script">动态展示需要 JavaScript。<a href="../library/component-library.html">打开 Design Collector</a></p></noscript>
 </body>
 </html>

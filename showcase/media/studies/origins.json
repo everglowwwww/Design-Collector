@@ -1,0 +1,74 @@
+{
+  "collectionSHA256": "e1e1a2e66170356a9ad0e4bac5074ede2c8a276938cc407f77b18d3fbeadacb0",
+  "items": [
+    {
+      "file": "mercury-flow.jpg",
+      "material": "mercury-flow",
+      "name": "Mercury Flow",
+      "source": "Actual running Design Collector study",
+      "module": "library/signature-materials.mjs",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "chrome-knot.jpg",
+      "material": "chrome-knot",
+      "name": "Chrome Knot",
+      "source": "Actual running Design Collector study",
+      "module": "library/signature-materials.mjs",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "prism-interference.jpg",
+      "material": "prism-interference",
+      "name": "Prism Interference",
+      "source": "Actual running Design Collector study",
+      "module": "library/signature-materials.mjs",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "silk-trail.jpg",
+      "material": "silk-trail",
+      "name": "Silk Trail",
+      "source": "Actual running Design Collector study",
+      "module": "library/signature-materials.mjs",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "velocity-tunnel.jpg",
+      "material": "velocity-tunnel",
+      "name": "Velocity Tunnel",
+      "source": "Actual running Design Collector study",
+      "module": "library/extended-materials.mjs",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "brushed-alloy.jpg",
+      "material": "brushed-alloy",
+      "name": "Brushed Alloy",
+      "source": "Actual running Design Collector study",
+      "module": "library/extended-materials.mjs",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "chladni-surface.jpg",
+      "material": "chladni-surface",
+      "name": "Chladni Surface",
+      "source": "Actual running Design Collector study",
+      "module": "library/extended-materials.mjs",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "orbital-drafting.jpg",
+      "material": "orbital-drafting",
+      "name": "Orbital Drafting",
+      "source": "Actual running Design Collector study",
+      "module": "library/extended-materials.mjs",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "../hero-sculpture.jpg",
+      "source": "Actual render of showcase/hero-scene.mjs, adapted from the project Chrome Knot study",
+      "license": "Original project study"
+    }
+  ]
+}
