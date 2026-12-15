@@ -47,7 +47,7 @@ export function createSculpture(host) {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, width < 600 ? 1.25 : 1.5));
     renderer.setSize(width, height);
     camera.aspect = width / height;
-    camera.position.z = width < 360 ? 6.4 : 5.9;
+    camera.position.z = Math.max(width < 360 ? 6.4 : 5.9, 4.8 / camera.aspect);
     camera.updateProjectionMatrix(); draw();
   }
   function move(event) {
