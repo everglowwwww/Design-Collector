@@ -26,6 +26,8 @@ A personal VibeCoding material collection: save a useful interaction once, previ
 
 ## Visual Commitments
 
+2026-12-15 follow-up: the owner explicitly selected Raycast's current Hero visual direction in place of the three proposed alternatives. Use a full-viewport local red/cyan refracted-light shader with grain and centered Design Collector text, retaining44/30px type. This supersedes the pending Hero selection; preserve the authorized3.5-second cycle, pointer/scroll refinements, FOLIO and all application data. See docs/SHOWCASE_LIGHTFIELD.md.
+
 The 2026-12-15 product-introduction work applies only to showcase/: call the product Design Collector, use compact Apple-like dark neutral typography, brief bilingual copy and an actual reflective study. Follow-up feedback supersedes the initial sticky story/next-section hint/hover-pause design: fill the complete first viewport, automatically cycle the three product states with manual controls, keep the marquee moving under pointer hover with20 distinct source studies, and play the muted inline film in view with manual fallback. All deliverables stay in this repository, including the visible 展示素材 directory. Preserve the separate library application, FOLIO/B entrance and collection data. See docs/SHOWCASE_V2.md and docs/SHOWCASE_MOTION.md for reference research and final motion decisions.
 
 Dark neutral surfaces, restrained accent, smaller type, compact React Bits-like category navigation, preview-first grid and large interactive detail. No white theme, oversized Chinese headings, marketing hero, fake testimonials, paywalls or sponsor clones. The 2026-12-11 reference screenshots supersede the rejected generated concepts.

@@ -1,0 +1,8 @@
+{
+  "file": "hero-lightfield.jpg",
+  "source": "Actual Chromium render of independently authored showcase/hero-scene.mjs",
+  "visualReference": "https://www.raycast.com/",
+  "date": "2026-12-15",
+  "runtime": "Three.js WebGL; no external textures, scripts or brand assets",
+  "license": "Project implementation"
+}

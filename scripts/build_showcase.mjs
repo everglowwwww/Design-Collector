@@ -12,6 +12,6 @@ for (const material of collection.materials) if (material.kind === 'react') comp
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 for (const name of ['index.html', '.nojekyll', 'library', 'demos', 'engine', 'assets', 'vendor', 'data', 'showcase']) {
-  cpSync(join(root, name), join(output, name), { recursive: true, filter:path=>!path.includes('.tmp-') });
+  cpSync(join(root, name), join(output, name), { recursive: true, filter:path=>!path.includes('.tmp-') && !path.includes(join('showcase', 'previews')) });
 }
 console.log('Static showcase built in dist/');

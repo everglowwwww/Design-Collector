@@ -26,16 +26,17 @@ button svg,a svg{width:15px;height:15px;flex:none;stroke-width:1.6}
 .launch{display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:34px;padding:7px 15px;background:#eceef1;color:#15171b;border:1px solid #eceef1;border-radius:4px;font-size:12px;font-weight:550;line-height:1.5;white-space:nowrap;transition:background-color .2s ease-out,border-color .2s ease-out}
 .launch:hover{background:#fff;border-color:#fff}
 .hero{position:relative;height:calc(100svh - 60px);min-height:560px;isolation:isolate;overflow:hidden}
-.hero-copy{position:absolute;z-index:2;top:clamp(48px,7svh,104px);left:20px;right:20px;text-align:center;pointer-events:none}
+.hero-copy{position:absolute;z-index:2;top:50%;transform:translateY(-50%);left:20px;right:20px;text-align:center;pointer-events:none;text-shadow:0 2px 20px #0009}
 .hero h1{margin:0;font-size:44px;font-weight:500;line-height:1.2;text-wrap:balance}
-.hero-line{margin:13px 0 0;font-size:17px;line-height:1.5;color:#c4c7ce}
-.hero-translation{margin:4px 0 0;font-size:14px;color:var(--secondary)}
+.hero-line{margin:13px 0 0;font-size:17px;line-height:1.5;color:#d7dbe3}
+.hero-translation{margin:4px 0 0;font-size:14px;color:#c1c7d2}
 .hero-launch{margin-top:23px;min-height:36px;pointer-events:auto;font-size:13px;padding:7px 17px}
-.hero-art{position:absolute;inset:clamp(238px,30svh,360px) 0 64px;z-index:0;touch-action:pan-y}
+.hero-art{position:absolute;inset:0;z-index:0;touch-action:pan-y}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#08090b22,transparent 25%,transparent 65%,#08090bbf)}
 .hero-art canvas,.hero-poster{position:absolute;inset:0;width:100%;height:100%}
 .hero-poster{object-fit:cover;transition:opacity .35s ease-out}
 .hero-art.is-live .hero-poster{opacity:0}
-.hero-foot{position:absolute;bottom:27px;left:48px;right:48px;display:flex;justify-content:space-between;align-items:center;color:var(--quiet);font-size:11px;gap:24px}
+.hero-foot{position:absolute;z-index:2;bottom:27px;left:48px;right:48px;display:flex;justify-content:space-between;align-items:center;color:#aeb4bf;font-size:11px;gap:24px}
 .scroll-link{display:flex;align-items:center;gap:10px;color:#c0c4cc}
 .specimen-credit{text-align:right}
 .section-wrap{width:min(100%,var(--section-width));padding-left:32px;padding-right:32px;margin-left:auto;margin-right:auto}
@@ -105,10 +106,10 @@ button svg,a svg{width:15px;height:15px;flex:none;stroke-width:1.6}
   .nav-actions{gap:6px}.nav-source{display:none}.nav-actions .launch{padding:6px 12px;min-height:31px;font-size:11px}
   .icon-button{width:30px;height:31px}
   .hero{height:calc(100svh - 56px);min-height:520px}
-  .hero-copy{top:52px;left:16px;right:16px}.hero h1{font-size:30px}
+  .hero-copy{top:48%;left:16px;right:16px}.hero h1{font-size:30px}
   .hero-line{font-size:15px;margin-top:12px}.hero-translation{font-size:13px;margin-top:4px}
   .hero-launch{margin-top:20px;font-size:12px;min-height:34px}
-  .hero-art{top:220px;bottom:68px}
+  .hero-art{inset:0}
   .hero-foot{left:20px;right:20px;bottom:25px;font-size:10px;gap:12px}
   .specimen-credit{display:none}.scroll-link{gap:6px;font-size:11px}
   .section-wrap{padding-left:22px;padding-right:22px}

@@ -31,13 +31,13 @@ try {
     await page.screenshot({ path: new URL(id + '.jpg', out).pathname, type: 'jpeg', quality: 91 });
     origins.push({ file: id + '.jpg', material: id, name: material.name, source: 'Actual running Design Collector study', module: id === 'chrome-knot' || ['mercury-flow', 'prism-interference', 'silk-trail'].includes(id) ? 'library/signature-materials.mjs' : 'library/extended-materials.mjs', license: material.license });
   }
-  await page.setViewportSize({ width: 1600, height: 620 });
+  await page.setViewportSize({ width: 1600, height: 900 });
   await page.setContent('<!doctype html><style>html,body,#hero{margin:0;width:100%;height:100%;background:#08090b}canvas{display:block}</style><div id="hero"></div>');
   const bundle = await build({ stdin: { contents: 'import{createSculpture}from"./showcase/hero-scene.mjs";window.captureSculpture=createSculpture(document.querySelector("#hero"));', resolveDir: root }, bundle: true, write: false, format: 'iife' });
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
   await page.waitForSelector('#hero.is-live canvas');
-  await page.screenshot({ path: new URL('../hero-sculpture.jpg', out).pathname, type: 'jpeg', quality: 95 });
-  origins.push({ file: '../hero-sculpture.jpg', source: 'Actual render of showcase/hero-scene.mjs, adapted from the project Chrome Knot study', license: 'Original project study' });
+  await page.screenshot({ path: new URL('../hero-lightfield.jpg', out).pathname, type: 'jpeg', quality: 95 });
+  origins.push({ file: '../hero-lightfield.jpg', source: 'Actual render of independently authored showcase/hero-scene.mjs; visual reference https://www.raycast.com/', license: 'Project implementation' });
   if (!original.equals(await readFile(new URL('../../data/collection.json', import.meta.url)))) throw Error('Collection changed');
   await writeFile(new URL('origins.json', out), JSON.stringify({ collectionSHA256: createHash('sha256').update(original).digest('hex'), items: origins }, null, 2) + '\n');
   console.log(JSON.stringify({ captures: origins.length, collectionUnchanged: true }));

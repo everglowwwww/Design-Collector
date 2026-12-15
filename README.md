@@ -12,6 +12,8 @@
 
 **在线访问：[项目案例](https://everglowwwww.github.io/Design-Collector/showcase/) · [体验素材库](https://everglowwwww.github.io/Design-Collector/)**。GitHub Pages公开托管，无需登录。
 
+最新Hero已按Raycast的红青斜向折射光带方向完成替换，搭配3.5秒功能演示与鼠标／滚动交互，见[实现与来源](docs/SHOWCASE_LIGHTFIELD.md)。三个早期候选作为历史保留在`展示素材/Hero选项/`；实际发布状态见[发布说明](docs/PUBLISHING.md)。
+
 ## 打开项目
 
 **Mac：双击根目录的 [启动 Design Collector.command](启动%20Design%20Collector.command)。**

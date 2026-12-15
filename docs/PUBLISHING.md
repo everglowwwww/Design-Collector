@@ -2,6 +2,14 @@
 
 ## 当前状态
 
+### 2026-12-15 红青折射光带Hero
+
+用户明确选定Raycast当前Hero方向，已替换旧镀铬环结并更新[在线介绍页](https://everglowwwww.github.io/Design-Collector/showcase/)。使用本地独立shader生成满幅红青斜向光带与颗粒，保留Design Collector文字、3.5秒轮播及鼠标／滚动增强；未使用原站Logo、文案或远程运行素材。详见[实现与来源](SHOWCASE_LIGHTFIELD.md)。
+
+静态提交`dd792d35cd65d8399776f4d7fd4335ffbb0ebbcc`已推送`gh-pages`，[部署49531413604](https://github.com/everglowwwww/Design-Collector/actions/runs/49531413604)为success；80份远端发布blob与测试dist逐一一致，历史候选不进入发布包。实际应用和80条数据、FOLIO／B入场保留。源码仍通过codex/showcase-web及草稿PR #1交付，不合并main。匿名公网结果见本节补记，以下保留发布历史。
+
+匿名公网1440×900／390×844完整通过自动／手动／键盘功能演示、持续跑马灯与同屏唯一性、静音影片自动起播与原生暂停恢复、离屏返回、实时减少动态效果及手动播放、自动播放拒绝恢复、用户输入后的应用锚点恢复保护、WebGL后备和80条目录／真实3D入口，无页面或同源HTTP错误，正式JSON不变。另有两档光场像素／帧变化／暂停指针／文字对比采样通过，证据`.showcase-qa/showcase-v5/public-results.json`与`public-lightfield-results.json`。独立收尾评审ship。桌面与手机介绍图、当前12文件素材ZIP已更新，仍在本项目内；历史候选另存，不混入当前ZIP。
+
 ### 2026-12-15 动效衔接调整
 
 既有[Design Collector介绍页](https://everglowwwww.github.io/Design-Collector/showcase/)已更新：完整独屏Hero、自动轮播的功能窗口、20种不同效果的持续跑马灯，以及静音inline视区视频自动播放。保留手动选择、暂停、原生视频控制与自动播放被拒时的手动入口；不自动滚动访客整页。具体实现见[动效调整](SHOWCASE_MOTION.md)。

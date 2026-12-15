@@ -6,7 +6,7 @@ import { startCollectorServer } from '../dev_server.mjs';
 
 const require = createRequire(process.env.COLLECTOR_QA_MODULES || import.meta.url);
 const { chromium } = require('playwright');
-const out = new URL('../../.showcase-qa/showcase-v3/', import.meta.url);
+const out = new URL(process.env.COLLECTOR_QA_ARTIFACTS || '../../.showcase-qa/showcase-v3/', import.meta.url);
 await mkdir(out, { recursive: true });
 const digest = async () => createHash('sha256').update(await readFile(new URL('../../data/collection.json', import.meta.url))).digest('hex');
 const before = await digest();
@@ -91,15 +91,24 @@ try {
     await p.close();
   }
   const guarded=await browser.newPage({viewport:{width:390,height:844}});watch(guarded);
+  await guarded.addInitScript(()=>{
+    window.__qaWheelObserved=false;window.__qaAnchorCalls=0;
+    window.addEventListener('wheel',()=>window.__qaWheelObserved=true,{once:true});
+    const original=Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView=function(...args){if(this.id==='film')window.__qaAnchorCalls++;return original.apply(this,args);};
+  });
   let releaseImage;const imageGate=new Promise(resolve=>releaseImage=resolve);
-  await guarded.route('**/showcase/media/hero-sculpture.jpg',async route=>{await imageGate;await route.continue();});
+  await guarded.route('**/showcase/media/hero-*.jpg',async route=>{await imageGate;await route.continue();});
   await guarded.goto(origin+'showcase/#film',{waitUntil:'domcontentloaded'});await guarded.locator('.hero-art canvas').waitFor();
-  await guarded.mouse.wheel(0,-3000);await guarded.waitForTimeout(200);
+  await guarded.mouse.move(190,400);await guarded.mouse.wheel(0,-3000);
+  await guarded.waitForFunction(()=>window.__qaWheelObserved);
   // Settle the UA's in-flight smooth fragment scroll before checking our load handler.
   await guarded.evaluate(()=>scrollTo({top:0,behavior:'instant'}));const userScroll=await guarded.evaluate(()=>scrollY);
   releaseImage();await guarded.waitForLoadState('load');await guarded.waitForTimeout(450);
-  assert.ok(Math.abs(await guarded.evaluate(()=>scrollY)-userScroll)<50,'initial hash must not override user scroll during load');
-  await guarded.close();result.checks.push('user wheel intent during delayed load prevents initial anchor jump');
+  const anchorState=await guarded.evaluate(()=>({afterLoadScroll:scrollY,appAnchorCalls:window.__qaAnchorCalls}));
+  assert.equal(anchorState.appAnchorCalls,0,'app must not restore an initial anchor after user input');
+  result.anchorIntent={userScroll,...anchorState};
+  await guarded.close();result.checks.push('observed user wheel prevents application load-time anchor restoration; UA fragment motion recorded separately');
   const fresh=await browser.newPage({viewport:{width:390,height:844}});watch(fresh);
   await fresh.goto(origin+'showcase/#film',{waitUntil:'domcontentloaded'});
   await fresh.waitForFunction(()=>document.querySelector('.walkthrough').currentTime>.2,null,{timeout:25000});

@@ -49,7 +49,7 @@ components:
 
 **Creative North Star: "The collected work takes the stage"**
 
-Scope: only `showcase/`. This is the owner's requested dark Apple-like product introduction. The main application keeps its separate root DESIGN.md contract. The actual rendered artifact, rather than a promotional claim, carries the page: one reflective specimen, real application screens and recorded operation.
+Scope: only `showcase/`. This is the owner's requested dark Apple-like product introduction, with the subsequently selected Raycast-style full-bleed refracted-light Hero. The main application keeps its separate root DESIGN.md contract. The actual rendered artifact carries the page: one procedural light field, real application screens and recorded operation.
 
 **Key Characteristics:**
 
@@ -79,7 +79,7 @@ The unframed hero fills the viewport beneath the navigation: `calc(100svh - 60px
 
 ## Elevation & Depth
 
-Page sections are flat; no card shadows. Volume comes from real Three.js geometry and procedural reflections. The sticky header uses a translucent near-black backdrop with14px blur to preserve legibility over scrolling content. White controls and fine dividers establish hierarchy.
+Page sections are flat; no card shadows. The selected Hero uses procedural red ridges, cool refracted edges and grain, with a naturally darkened reading area. The sticky header uses a translucent near-black backdrop with14px blur to preserve legibility over scrolling content. White controls and fine dividers establish hierarchy.
 
 ## Shapes
 
@@ -93,7 +93,9 @@ Compact neutral links, white primary action and Lucide icons. Primary hover beco
 
 ### Product story
 
-Three actual application images cycle at5.5seconds while visible. Each state enters with a500ms fade and650ms,18px upward settle; the progress line shows time to the next feature. Tabs accept click, arrows, Home and End. Manual selection restarts timing; keyboard focus holds the current state. Dedicated feature and global pause actions remain available. State/caption and accessible tab relationships update together without repetitive automatic live-region announcements.
+Three actual application images cycle at3.5seconds while visible. Each state enters with a500ms fade and650ms,18px upward settle; the progress line shows time to the next feature. Tabs accept click, arrows, Home and End. Manual selection restarts timing; keyboard focus holds the current state. Dedicated feature and global pause actions remain available. State/caption and accessible tab relationships update together without repetitive automatic live-region announcements.
+
+Fine-pointer input tilts the actual media by a few degrees, with a gentle return and small action-button traction. Coarse pointers, explicit pause and reduced motion disable and reset it. Native-scroll progress opens the product crop, settles the film window and scales the closing mark. Pointer and scroll effects own different transform properties or layers; cancel only the properties being reset. The earlier three Hero alternatives are historical studies under previews, excluded from dist; the owner selected the Raycast-like refracted light direction afterward.
 
 ### Study marquee
 
@@ -101,7 +103,7 @@ Study widths start at286px normally,330px at1800px,250px at850px,216px at600px. 
 
 ### Hero and film
 
-The live reflective scene follows pointer orientation with restrained rotation, capped rendering resolution and offscreen/background pause. An actual rendered JPG survives WebGL failure. The muted, inline film plays when at least a quarter of the player is visible and pauses offscreen or in the background. It loops, keeps native controls and respects a native manual pause. Browser autoplay rejection exposes manual play; media failure exposes download recovery. Reduced motion suppresses automatic playback but permits deliberate manual playback. No simulated loading percentage or scroll interception.
+The live light field fills the Hero from edge to edge, beneath the centered product title, short bilingual text and action. Preserve44px desktop／30px mobile type. Slow light motion, slight pointer displacement and native-scroll progress share the same local shader; grain is spatially stable. Capped rendering resolution and offscreen/background pause remain. A naturally dark central zone and bright supporting text preserve contrast over the moving ridges. An actual rendered JPG survives WebGL failure. The muted, inline film plays when at least a quarter of the player is visible and pauses offscreen or in the background. It loops, keeps native controls and respects a native manual pause. Browser autoplay rejection exposes manual play; media failure exposes download recovery. Reduced motion suppresses automatic playback but permits deliberate manual playback. No simulated loading percentage or scroll interception.
 
 ## Do's and Don'ts
 

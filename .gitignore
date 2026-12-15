@@ -25,6 +25,7 @@ node_modules/
 assets/library-app.js
 assets/preview-runtime.js
 showcase/showcase.js
+showcase/previews/*.js
 data/*.tmp-*
 vendor/inter-latin-variable.woff2
 vendor/INTER-OFL.txt
