@@ -1,92 +1,72 @@
-# Design-Collector
+<h1 align="center">
+  <img src="https://raw.githubusercontent.com/everglowwwww/Design-Collector/codex/showcase-web/assets/collector-mark.svg" width="56" alt=""><br>
+  Design Collector
+</h1>
 
-用于收集并复现网页的动态效果。
+<p align="center">
+  <strong>Interaction, collected.</strong><br>
+  把值得留下的交互，收进自己的创作日常。
+</p>
 
-Design-Collector（又名 Aura Collector / 组件收集器）是一个动效组件采集工具。它能从任意网站、GitHub 仓库、CodePen、截图或代码片段中识别视觉动效，将其拆解为独立可复用的代码组件，并自动注入到 Aura Component Library 素材库中。
+<p align="center">
+  <a href="https://everglowwwww.github.io/Design-Collector/showcase/"><strong>产品介绍 · Website</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://everglowwwww.github.io/Design-Collector/"><strong>在线体验 · Live demo</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web">完整源码</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90">展示素材</a>
+</p>
 
-## 项目结构
+<a href="https://everglowwwww.github.io/Design-Collector/showcase/">
+  <img src="https://raw.githubusercontent.com/everglowwwww/Design-Collector/codex/showcase-web/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87/%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D%E9%A1%B5-%E6%A1%8C%E9%9D%A2.jpg" width="100%" alt="Design Collector 产品介绍页，点击打开在线网站">
+</a>
 
-```
-Design-Collector/
-├── SKILL.md                         # CatPaw Skill 主文件（定义完整工作流）
-├── config.json                      # 配置文件（素材库路径）
-├── library/
-│   └── component-library.html       # Aura Component Library 素材库主页面
-├── engine/
-│   └── ParticleCoverSystem.js       # 3D 粒子封面引擎（Three.js）
-├── demos/
-│   ├── demo1-gallery.html           # 摄影画廊 Demo
-│   ├── demo2-profile.html           # 个人主页 Hero Demo
-│   └── demo3-mic.html               # 麦克风实时驱动 Demo
-├── scripts/
-│   └── inject_component.py          # 组件注入脚本（校验 + 写入）
-└── references/
-    └── component-json-spec.md       # 组件 JSON 格式规范
-```
+Design Collector 是一个个人 VibeCoding 交互收藏工具。浏览80个可运行效果，收录自己的 React 或 HTML/CSS/JS 代码，预览、分类、收藏，并在下次创作时再次使用。
 
-## 核心能力
+A personal collection of runnable interactions. Find a detail, try it, and keep it close to your next project.
 
-**素材库（library/component-library.html）** 是一个自包含的单页面应用，目前收录了 12 个动效组件，涵盖 CSS 动画、Canvas 2D、SVG 滤镜、WebGL 等技术栈。页面特性包括：
+## See it in motion
 
-- Bento Grid 混合布局（hero 大卡 / wide 宽卡 / 标准卡）
-- 实时预览——每张卡片内嵌可运行的动效 demo
-- 标签筛选 + 搜索
-- 一键复制代码 + 代码弹窗查看
-- Atmosphere 氛围层（noise 纹理 + 漂浮光球）
-- 鼠标 spotlight 追踪、交错入场动画
-- `prefers-reduced-motion` 无障碍兼容
+<p align="center">
+  <a href="https://everglowwwww.github.io/Design-Collector/showcase/media/motion-reel.mp4">
+    <img src="https://raw.githubusercontent.com/everglowwwww/Design-Collector/codex/showcase-web/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/%E5%8A%A8%E5%9B%BE/%E9%A1%B9%E7%9B%AE%E9%A2%84%E8%A7%88.gif" width="640" alt="Design Collector 真实效果的4秒循环预览，点击观看12秒MP4">
+  </a>
+</p>
 
-**注入脚本（scripts/inject_component.py）** 自动将新组件写入素材库，内置设计规范校验（背景色、字号白名单、文字颜色层次等），防止风格不一致。
+[观看42秒真实收录演示](https://everglowwwww.github.io/Design-Collector/showcase/media/walkthrough.mp4) · [打开在线介绍页](https://everglowwwww.github.io/Design-Collector/showcase/)
 
-**粒子引擎（engine/ParticleCoverSystem.js）** 是从 Mineradio 项目提取的可复用 3D 粒子系统，基于 Three.js，支持图片粒子化、音频驱动、鼠标交互、Bloom 辉光等。三个 demo 展示了不同的应用场景。
+## What it does
 
-## 已收录组件
+- **Browse & discover** — 搜索、分类和收藏80个交互条目。
+- **Collect & preview** — 添加支持的单组件 JSX/TSX、CSS、Usage 或 HTML/CSS/JS，在隔离环境中运行预览。
+- **Keep & reuse** — 本地编辑写入项目 JSON，保留源码、来源和收藏，支持导出与导入。
 
-| 组件 | 技术 | 来源 |
-|------|------|------|
-| 3D 粒子封面系统 | Three.js / GLSL | Mineradio |
-| CRT 显示器效果 | CSS | MyChill |
-| 点阵字体渲染器 | Canvas 2D | MyChill |
-| SVG 玻璃色散滤镜 | SVG Filter | Mineradio |
-| 玻璃拟态系统 | CSS | Mineradio |
-| EQ 均衡器动画 | CSS | MyChill |
-| 3D 呼吸悬浮 | CSS | MyChill |
-| 音频频谱柱状图 | Canvas / Web Audio | Both |
-| 页面过渡动画 | CSS | MyChill |
-| 背景纹理叠加 | CSS | MyChill |
-| 渐变发光边框 | CSS | External |
-| 脉冲呼吸点 | CSS | External |
+<table>
+  <tr>
+    <td width="50%"><img src="https://everglowwwww.github.io/Design-Collector/showcase/media/02-preview.jpg" alt="真实交互预览与代码入口" width="100%"></td>
+    <td width="50%"><img src="https://everglowwwww.github.io/Design-Collector/showcase/media/03-collect.jpg" alt="代码收录与运行预览" width="100%"></td>
+  </tr>
+</table>
 
-## 添加新组件
+在线版可直接体验，无需安装。改动存为当前浏览器草稿；本地版保存到项目文件。换设备需要导出／导入或同步项目，当前没有账号云同步。
 
-准备一个组件 JSON 文件（格式见 `references/component-json-spec.md`），然后运行：
+## Run locally
 
-```bash
-python3 scripts/inject_component.py \
-  --library library/component-library.html \
-  --component /path/to/your-component.json
+当前完整网页源码在 [codex/showcase-web](https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web)。使用 Node.js 22+：
+
+```sh
+git clone --branch codex/showcase-web https://github.com/everglowwwww/Design-Collector.git
+cd Design-Collector
+npm start
 ```
 
-批量注入整个目录：
+Mac 也可以在该分支项目内双击 `启动 Design Collector.command`。首次准备依赖需要网络；通过启动器给出的 HTTP 地址打开。
 
-```bash
-python3 scripts/inject_component.py \
-  --library library/component-library.html \
-  --component-dir /path/to/components/
-```
+## Resources
 
-查看已有组件列表：
+[运行说明](https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/docs/LOCAL_RUN.md) · [收录与兼容](https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/docs/IMPORTING.md) · [展示包与分享文案](https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/docs/PORTFOLIO.md) · [验证与边界](https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/docs/QA.md)
 
-```bash
-python3 scripts/inject_component.py \
-  --library library/component-library.html \
-  --list
-```
+支持指定依赖的单组件导入；不提供任意 npm、多文件项目或 Tailwind 编译，也不会仅凭链接自动抓取动效。目录包含原有收录、参考习作和独立实验，80条不等于全部原创；使用代码和素材时遵循各自的来源与许可。
 
-## 作为 CatPaw Skill 使用
-
-本项目同时是一个 CatPaw Desk AI Skill。安装后，对 AI 说"帮我提取这个网站的动效"、"把这个效果加到素材库"、"组件收集器"等即可触发自动采集流程。
-
-## License
-
-MIT
+Created by **LEOLEE** · Personal VibeCoding project
