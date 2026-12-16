@@ -1,5 +1,4 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/everglowwwww/Design-Collector/codex/showcase-web/assets/collector-mark.svg" width="56" alt=""><br>
   Design Collector
 </h1>
 
