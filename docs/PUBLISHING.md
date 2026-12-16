@@ -2,6 +2,16 @@
 
 ## 当前状态
 
+### 2026-12-16 完整产品介绍页
+
+保留已确认的Hero，将暗底／红光／冷青延续到分类、交互示例、保存说明、影片、FAQ与资源页脚。完整结构见[实现说明](SHOWCASE_V6.md)。主应用与80条正式数据不变。
+
+静态提交`8eabece4ac58ffc99c0f8e526c51f27a77739ff4`已推送`gh-pages`，[部署49707729318](https://github.com/everglowwwww/Design-Collector/actions/runs/49707729318)为success；94份远端发布blob与通过本地检查的dist逐一一致。独立收尾评审`ship`，四档页面与分类／工作流细节无material finding。37张网页栅格来源元数据齐全。
+
+介绍页仍在[原地址](https://everglowwwww.github.io/Design-Collector/showcase/)，实际应用继续由根目录进入。源码使用`codex/showcase-web`及草稿PR #1，main不合并；当前8张图片、3份视频／字幕与说明共12文件ZIP在本项目`展示素材/`。Sites本人可见旧审看版不更新。
+
+匿名公网五档新增交互与1440／390完整动效流程均通过，覆盖分类图像／键盘、完整代码复制与隔离运行、保存方式、FAQ、手机导航，以及功能演示／持续跑马灯、零手势静音影片／原生暂停恢复／被拒后手动恢复、减少动态效果、WebGL后备及80目录／3D入口。无捕获页面或同源HTTP错误。证据`.showcase-qa/showcase-v6/public-sections/public-results.json`和`integration/public-results.json`。保护摘要及JSON不变；这仍是Chrome尺寸仿真，不扩为真机或Safari保证。Scoped DESIGN及sidecar已由独立文档交接更新，应用根设计约定保留。
+
 ### 2026-12-15 红青折射光带Hero
 
 用户明确选定Raycast当前Hero方向，已替换旧镀铬环结并更新[在线介绍页](https://everglowwwww.github.io/Design-Collector/showcase/)。使用本地独立shader生成满幅红青斜向光带与颗粒，保留Design Collector文字、3.5秒轮播及鼠标／滚动增强；未使用原站Logo、文案或远程运行素材。详见[实现与来源](SHOWCASE_LIGHTFIELD.md)。

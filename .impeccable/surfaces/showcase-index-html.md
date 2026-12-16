@@ -2,7 +2,7 @@
 version: 1
 slug: "showcase-index-html"
 primary_target: "showcase/index.html"
-related_targets: ["showcase/showcase.css","showcase/showcase.mjs"]
+related_targets: ["showcase/showcase.css","showcase/showcase.mjs","showcase/sections.css","showcase/product-sections.mjs","showcase/rail-demo.mjs"]
 ---
 
 # Design Collector Product Introduction
@@ -10,6 +10,8 @@ related_targets: ["showcase/showcase.css","showcase/showcase.mjs"]
 Scope: showcase/index.html, showcase/showcase.css, showcase/showcase.mjs. Mode: Persuade, with actual interaction studies leading the experience. The existing application and its 80-item collection remain the product truth.
 
 ## Direction contract
+
+2026-12-16 current extension supersedes the initial neutral-only page chrome: the owner explicitly asks to preserve the approved red/cyan Hero and extend its color and feel throughout. Keep its HTML/shader unchanged; use dark burgundy framing, restrained warm-red selected states and cool-cyan feedback below it. Expand the existing composition with real categorized studies, a working copyable sample, truthful storage guidance, FAQ, mobile navigation and a complete footer. Existing full-screen Hero, native scroll, video/motion controls, data and FOLIO remain binding. No new visual-world selection or approved comp applies to this code-led extension. Quality bar: a complete product page with actual proof, compact type, readable responsive controls and no invented claims. See docs/SHOWCASE_V6.md.
 
 THESIS: A compact product introduction that lets the collected work speak. Replace the essay-like case study with a restrained sequence of a reflective specimen, the actual application, a moving collection and one real workflow film.
 
@@ -50,3 +52,7 @@ Full local confirmation passed five viewports, exact first-viewport boundaries, 
 The owner subsequently directed implementation of Raycast's current Hero effect. Live reference inspected: full-bleed red diagonal refracted ridges, pale/cool-cyan tips, deep channels, fine grain and slow light motion. Build a local procedural shader for this visual direction, centered existing44/30px Design Collector text and action; do not introduce reference branding or remote runtime assets. Preserve the complete first viewport,3.5-second product cycle, pointer/scroll controls, data and FOLIO. Earlier three alternatives are historical, excluded from dist, no longer awaiting selection.
 
 Implementation and scoped DESIGN updated; actual poster and source metadata present. One batched refinement widened the natural quiet reading zone after an initial contrast failure. Latest two-view pixel/contrast/pause checks pass; existing five-view integration pass retained. Separate finish review disposition ship with no material findings remaining. Current static releasedd792d3, deployment49531413604success;80remote blobs matchdist. Full public verification and source sync are recorded in docs/QA.md and PUBLISHING.md; all artifacts stay in this repo.
+
+## Complete product extension — 2026-12-16
+
+Current implementation follows the top-of-file authorized extension. The approved Hero HTML/shader, FOLIO and collection JSON are hash-identical. Added three category filters with nine actual study captures, a working copyable Signal Rail, local/browser storage modes, five FAQs, mobile navigation and resource footer. Preserved3.5-second product cycling,20-study continuous marquee, native-scroll/pointer motion and muted in-view film. Full local motion QA at five sizes and new section interaction QA at1440/1148/768/390/320 passed;51/51 tests and build pass. One batched correction fixed category heading alignment, mobile linebreak whitespace and film/meta scroll ownership. One detector,37rasters with provenance. Fresh delegated finish reviewer disposition ship, no material findings across1440/1148/390/320 and changed source. Static release8eabece, deployment49707729318success,94remote blobs match dist. Current screenshots/12-file ZIP remain in this repository. Public replays and scoped design documentation recorded in docs/QA.md/PUBLISHING.md.

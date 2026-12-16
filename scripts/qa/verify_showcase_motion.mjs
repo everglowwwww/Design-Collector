@@ -41,9 +41,11 @@ try {
     await shot(p,'hero-'+width); result.layouts.push({width,height,...layout});
     const ids = await p.locator('.marquee-group:not([aria-hidden]) > a').evaluateAll(nodes=>nodes.map(a=>a.hash));
     assert.equal(ids.length,20); assert.equal(new Set(ids).size,20);
-    await p.locator('#collection').scrollIntoViewIfNeeded();
+    await p.locator('.marquee-window').scrollIntoViewIfNeeded();
+    await p.waitForTimeout(300);
     // Freeze, sample both sides of the seam and prove no identical study is visible twice.
     await p.locator('.motion-toggle').click();
+    const originalTransforms=await p.locator('.marquee-track').evaluateAll(tracks=>tracks.map(t=>t.style.transform));
     for (const phase of [0,.33,.73,.98]) {
       const visible = await p.locator('.marquee-track').evaluateAll((tracks,phase)=>tracks.flatMap(track=>{
         track.style.transform='translateX(-'+track.firstElementChild.getBoundingClientRect().width*phase+'px)';
@@ -51,9 +53,10 @@ try {
       }),phase);
       assert.equal(new Set(visible).size,visible.length,`visible repeat at ${width}/${phase}`);
     }
+    await p.locator('.marquee-track').evaluateAll((tracks,values)=>tracks.forEach((t,i)=>t.style.transform=values[i]),originalTransforms);
     await p.locator('.motion-toggle').click();
     if (width===1440) {
-      await p.locator('.marquee-window').hover(); const x=await positions(p); await p.waitForTimeout(400); const y=await positions(p);
+      await p.locator('.marquee-window').hover();await p.waitForTimeout(250); const x=await positions(p); await p.waitForTimeout(400); const y=await positions(p);
       assert.ok(y[0]<x[0]&&y[1]>x[1],'hover must not pause either row'); await shot(p,'collection');
       await p.locator('#overview').scrollIntoViewIfNeeded();
       const initial=await active(p); await p.waitForFunction(initial=>document.querySelector('[aria-selected=true][data-step]').dataset.step!==initial,initial,{timeout:8000});

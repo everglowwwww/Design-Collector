@@ -1,0 +1,59 @@
+{
+  "collectionSHA256": "e1e1a2e66170356a9ad0e4bac5074ede2c8a276938cc407f77b18d3fbeadacb0",
+  "items": [
+    {
+      "file": "contour-field.jpg",
+      "id": "contour-field",
+      "source": "Actual running Design Collector material registry",
+      "license": "项目内新增实现；非 React Bits 源码"
+    },
+    {
+      "file": "signal-ribbons.jpg",
+      "id": "signal-ribbons",
+      "source": "Actual running Design Collector material registry",
+      "license": "项目内新增实现；非 React Bits 源码"
+    },
+    {
+      "file": "wave-lattice.jpg",
+      "id": "wave-lattice",
+      "source": "Actual running Design Collector material registry",
+      "license": "项目内新增实现；非 React Bits 源码"
+    },
+    {
+      "file": "type-echo.jpg",
+      "id": "type-echo",
+      "source": "Actual running Design Collector material registry",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "circular-typeset.jpg",
+      "id": "circular-typeset",
+      "source": "Actual running Design Collector material registry",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "redaction-reveal.jpg",
+      "id": "redaction-reveal",
+      "source": "Actual running Design Collector material registry",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "elastic-tabs.jpg",
+      "id": "elastic-tabs",
+      "source": "Actual running Design Collector material registry",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "aperture-control.jpg",
+      "id": "aperture-control",
+      "source": "Actual running Design Collector material registry",
+      "license": "MIT - original implementation"
+    },
+    {
+      "file": "swatch-composer.jpg",
+      "id": "swatch-composer",
+      "source": "Actual running Design Collector material registry",
+      "license": "MIT - original implementation"
+    }
+  ]
+}

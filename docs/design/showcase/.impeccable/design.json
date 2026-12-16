@@ -1,61 +1,174 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T10:18:00Z",
+  "generatedAt": "2026-12-16T03:11:08Z",
   "title": "Design System: Design Collector Product Introduction",
   "extensions": {
-    "shadows": [],
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Warm red",
+        "canonical": "#eb768e"
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Pale warm red",
+        "canonical": "#f3b1be"
+      },
+      "cold": {
+        "role": "secondary",
+        "displayName": "Cool cyan palette anchor",
+        "canonical": "#9bd0df"
+      },
+      "stage-start": {
+        "role": "neutral",
+        "displayName": "Dark burgundy frame",
+        "canonical": "#1e141b"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Preserved Hero",
+        "purpose": "44px desktop / 30px at 600px; the approved Hero remains unchanged."
+      },
+      "headline": {
+        "displayName": "Compact section heading",
+        "purpose": "32px/1.25; overview and collection become 26px at 600px. Other product sections become 28px at 850px, then 27px at 600px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "product-stage",
+        "value": "0 24px 70px #0006",
+        "purpose": "Burgundy-framed application proof."
+      },
+      {
+        "name": "demo-desk",
+        "value": "0 18px 55px #0005",
+        "purpose": "Working Signal Rail example."
+      },
+      {
+        "name": "file-preview",
+        "value": "0 18px 40px #0005",
+        "purpose": "Project JSON illustration."
+      },
+      {
+        "name": "film-player",
+        "value": "0 20px 60px #0006",
+        "purpose": "Split workflow film."
+      },
+      {
+        "name": "mobile-menu",
+        "value": "0 14px 35px #0008",
+        "purpose": "Expanded product navigation."
+      }
+    ],
     "motion": [
-      { "name": "product-crossfade", "value": "opacity .5s ease-out, transform .65s cubic-bezier(.16,1,.3,1)", "purpose": "Automatic3.5-second application-state cycle with manual selection and pause; selected refracted-light Hero documented separately." },
-      { "name": "marquee-speed", "value": "34px/s linear", "purpose": "Twenty distinct studies in opposing tracks; hover continues; explicit pause and system reduced motion remain available." }
+      {
+        "name": "product-crossfade",
+        "value": "opacity .5s ease-out, transform .65s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Automatic3.5-second application-state cycle with manual selection and pause; selected refracted-light Hero documented separately."
+      },
+      {
+        "name": "marquee-speed",
+        "value": "34px/s linear",
+        "purpose": "Twenty distinct studies in opposing tracks; hover continues; explicit pause and system reduced motion remain available."
+      },
+      {
+        "name": "signal-rail",
+        "value": "flex .45s cubic-bezier(.16,1,.3,1),background-color .3s,color .3s",
+        "purpose": "User-selected pressed state; transitions disabled under reduced motion."
+      },
+      {
+        "name": "copy-feedback-reset",
+        "value": "2400ms",
+        "purpose": "Reset copy button label and copied class after a copy attempt; status remains available."
+      }
     ],
     "breakpoints": [
-      { "name": "compact-navigation", "value": "850px" },
-      { "name": "mobile", "value": "600px" },
-      { "name": "narrow-mobile", "value": "350px" },
-      { "name": "wide-studies", "value": "1800px" }
+      {
+        "name": "compact-splits",
+        "value": "1050px"
+      },
+      {
+        "name": "compact-navigation",
+        "value": "850px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "compact-rail",
+        "value": "420px"
+      },
+      {
+        "name": "narrow-mobile",
+        "value": "350px"
+      },
+      {
+        "name": "wide-studies",
+        "value": "1800px"
+      }
     ]
   },
   "components": [
     {
-      "name": "Primary action", "kind": "button", "refersTo": "button-primary",
-      "description": "Compact entry into the actual application.",
-      "html": "<a class=\"ds-launch\" href=\"#\">Open app</a>",
-      "css": ".ds-launch{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 15px;background:#eceef1;color:#15171b;border:1px solid #eceef1;border-radius:4px;font:550 12px/1.5 -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;transition:background-color .2s ease-out}.ds-launch:hover{background:#fff;border-color:#fff}.ds-launch:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}"
+      "name": "Primary Hero action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Existing pale Hero action; header and closing use their own warm overrides.",
+      "html": "<a class=\"ds-launch\" href=\"/Design-Collector/library/component-library.html\">Open app</a>",
+      "css": ".ds-launch{display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:34px;padding:7px 15px;background:#eceef1;color:#15171b;border:1px solid #eceef1;border-radius:4px;font-size:12px;font-weight:550;line-height:1.5;white-space:nowrap;transition:background-color .2s ease-out,border-color .2s ease-out;font-family:-apple-system,BlinkMacSystemFont,Inter,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;}.ds-launch:hover{background:#fff;border-color:#fff}.ds-launch:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}"
     },
     {
-      "name": "Product state tabs", "kind": "nav",
-      "description": "Manual and keyboard navigation alongside the scroll sequence.",
-      "html": "<nav class=\"ds-tabs\" aria-label=\"Product state\"><button aria-current=\"step\">Discover</button><button>Preview</button><button>Collect</button></nav>",
-      "css": ".ds-tabs{display:flex;gap:38px;background:#08090b;padding:16px}.ds-tabs button{font:400 14px/1.6 -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:0 0 9px;border:0;border-bottom:1px solid transparent;background:none;color:#898e98;cursor:pointer}.ds-tabs button[aria-current]{color:#eff0f2;border-bottom-color:#aeb8c7}.ds-tabs button:hover{color:white}.ds-tabs button:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}"
+      "name": "Categorized study filters",
+      "kind": "nav",
+      "refersTo": "study-filter-selected",
+      "description": "Current aria-selected tab pattern. Runtime product-sections.mjs supplies selection, roving focus, arrows/Home/End, panel labeling and polite status; this specimen is static.",
+      "html": "<div class=\"ds-filters\" role=\"tablist\" aria-label=\"精选效果分类\"><button type=\"button\" role=\"tab\" id=\"ds-filter-motion\" aria-controls=\"ds-featured-grid\" aria-selected=\"true\">Motion<span>动态</span></button><button type=\"button\" role=\"tab\" id=\"ds-filter-type\" aria-controls=\"ds-featured-grid\" aria-selected=\"false\" tabindex=\"-1\">Typography<span>字体</span></button><button type=\"button\" role=\"tab\" id=\"ds-filter-interface\" aria-controls=\"ds-featured-grid\" aria-selected=\"false\" tabindex=\"-1\">Interfaces<span>交互</span></button></div><div id=\"ds-featured-grid\" role=\"tabpanel\" aria-labelledby=\"ds-filter-motion\"></div>",
+      "css": ".ds-filters{display:flex;gap:5px;padding:4px;border:1px solid #30232d;border-radius:7px;background:#130f15}.ds-filters button{display:flex;align-items:center;gap:7px;min-height:35px;padding:7px 14px;border:1px solid transparent;border-radius:4px;background:none;color:#b4a9b6;font-size:12px;white-space:nowrap}.ds-filters button span{font-size:11px;color:#a89daa}.ds-filters button:hover{color:#fff2f6;background:#21161e}.ds-filters button[aria-selected=true]{background:#39202b;border-color:#73404e;color:#ffeaf0}.ds-filters button[aria-selected=true] span{color:#e4abbc}.ds-filters button{font-family:-apple-system,BlinkMacSystemFont,Inter,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;line-height:1.65;cursor:pointer}.ds-filters button:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}@media(max-width:600px){.ds-filters{width:100%;gap:3px}.ds-filters button{flex:1;justify-content:center;padding:7px 9px;font-size:11px}.ds-filters button span{display:none}}"
     },
     {
-      "name": "Film play action", "kind": "button",
-      "description": "A neutral play disc before native playback controls take over.",
-      "html": "<button class=\"ds-play\" aria-label=\"Play film\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5l11 7-11 7z\" fill=\"currentColor\"/></svg></button>",
-      "css": ".ds-play{display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:#eff0f2;color:#15171b;cursor:pointer;transition:transform .2s ease-out}.ds-play:hover{transform:scale(1.07)}.ds-play:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-play{transition:none}.ds-play:hover{transform:none}}"
+      "name": "Signal Rail",
+      "kind": "custom",
+      "description": "Actual pressed-state markup and styles from rail-demo.mjs. Runtime adds click and left/right selection; this static specimen displays Observe selected. Copied railSource includes the complete interaction script.",
+      "html": "<div class=\"ds-rail\" aria-label=\"Signal Rail 交互示例\">\n  <button type=\"button\" aria-pressed=\"true\"><span>Observe</span><small>留意让你停留的细节</small></button>\n  <button type=\"button\" aria-pressed=\"false\"><span>Collect</span><small>收下值得再看的交互</small></button>\n  <button type=\"button\" aria-pressed=\"false\"><span>Make</span><small>把灵感变成自己的作品</small></button>\n</div>",
+      "css": ".ds-rail{display:flex;gap:6px;font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;width:100%}.ds-rail button{flex:1;min-width:0;min-height:172px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;padding:20px 14px;background:#151116;color:#b6aeb7;border:1px solid #33272e;border-radius:5px;text-align:left;cursor:pointer;overflow:hidden;transition:flex .45s cubic-bezier(.16,1,.3,1),background-color .3s,color .3s}.ds-rail button[aria-pressed=true]{flex:2.2;background:#9d304b;color:#fff4f5;border-color:#ce627b}.ds-rail span{font-size:clamp(12px,1.6vw,22px);font-weight:500;white-space:nowrap}.ds-rail small{font-size:11px;line-height:1.6;opacity:0;max-width:15ch;transition:opacity .2s}.ds-rail [aria-pressed=true] small{opacity:1}.ds-rail button:focus-visible{outline:2px solid #a5dfef;outline-offset:3px}@media(max-width:420px){.ds-rail button[aria-pressed=true]{flex:1.6}.ds-rail button{min-height:145px;padding:14px 9px}.ds-rail span{font-size:12px}}@media(prefers-reduced-motion:reduce){.ds-rail button,.ds-rail small{transition:none}}"
+    },
+    {
+      "name": "Copy complete example",
+      "kind": "button",
+      "description": "Current warm control and cyan copied feedback; runtime copies full HTML/CSS/JS, disables while pending and reports success/failure through role=status. Static specimen shows success.",
+      "html": "<button type=\"button\" class=\"ds-copy is-copied\"><span>已复制</span></button><p role=\"status\">完整 HTML、样式和交互已复制，可以带去收录。</p>",
+      "css": ".ds-copy{display:flex;align-items:center;gap:7px;min-height:30px;padding:5px 8px;border:1px solid #523341;border-radius:4px;background:#24151f;color:#e8b0c2;font-size:11px}.ds-copy:hover{border-color:#c77791;color:#ffdee9}.ds-copy:disabled{opacity:.6}.ds-copy.is-copied{border-color:#477680;color:#b0e3e9}.ds-copy{font-family:-apple-system,BlinkMacSystemFont,Inter,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;line-height:1.65;cursor:pointer}.ds-copy:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px}"
     }
   ],
   "narrative": {
     "northStar": "The collected work takes the stage",
-    "overview": "Scope: only showcase/. This is the owner's requested dark Apple-like product introduction. The main application keeps its separate root DESIGN.md contract. The actual rendered artifact, rather than a promotional claim, carries the page: one reflective specimen, real application screens and recorded operation.",
+    "overview": "Scope: only `showcase/`. The approved Raycast-style full-bleed refracted-light Hero now supplies the dark/red/cool-cyan mood of the complete product introduction. Real application screens, categorized studies, an operable example and recorded operation carry the story. The main application keeps its separate root DESIGN.md contract.\n\nHistory: the initial 2026-12-15 direction used black/silver page chrome and neutral controls; three local Hero alternatives were later superseded by the selected red/cyan light field. On 2026-12-16 the owner explicitly approved preserving that Hero and extending its mood throughout the page. That authorization supersedes the former neutral-only controls and flat, small-corner-only framing descriptions. Earlier preview alternatives remain historical and excluded from dist.",
     "keyCharacteristics": [
-      "Black and silver page surfaces; individual studies retain their own colors.",
+      "Near-black ground, burgundy product frames, warm-red selection and cool-cyan feedback; studies retain their own colors.",
       "Compact English headings paired with short Chinese supporting lines.",
-      "Native scrolling and direct access to the working application."
+      "Native scrolling, accessible compact controls and direct access to the working application."
     ],
     "rules": [
-      { "name": "The Work Supplies Color Rule", "body": "Keep colored effects inside the actual specimens; page controls remain neutral.", "section": "colors" },
-      { "name": "The Compact Brand Rule", "body": "Product recognition comes from Design Collector and the work, rather than oversized typography or long explanatory paragraphs.", "section": "typography" }
+      {
+        "name": "The Compact Brand Rule",
+        "body": "Product recognition comes from Design Collector and the work, rather than oversized typography or long explanatory paragraphs.",
+        "section": "typography"
+      }
     ],
     "dos": [
       "Do use real application captures and clearly distinguish local project storage from browser drafts.",
       "Do retain the selected FOLIO asset and Design Collector name.",
-      "Do keep focus, selection and scrollbar colors in the page palette.",
+      "Do extend the approved Hero mood with the actual warm selection, burgundy framing and cool feedback values in CSS.",
+      "Do retain tab selection, menu expansion, copy status and visible keyboard focus semantics.",
       "Do keep development context in docs; ship only runtime assets."
     ],
     "donts": [
       "Don't use the library application's violet shell as the intro-page palette.",
-      "Don't add oversized Chinese slogans, invented metrics, testimonials or floating section cards.",
+      "Don't add oversized Chinese slogans, invented metrics or testimonials.",
+      "Don't describe browser drafts as account cloud sync, links as automatically runnable source, or copying as saving a material.",
       "Don't promote this route's composition into rules for the functional application."
     ]
   }
