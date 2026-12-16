@@ -1,19 +1,21 @@
-import { createElement, Github, Pause, Play, ArrowUpRight, ChevronDown, Download } from 'lucide';
+import { createElement, Github, Pause, Play, ArrowUpRight, ChevronDown, Download, Search, Bookmark, Layers, Copy, Code, Folder, FileJson, ArrowRight, HardDrive, Globe, Check, Plus, Menu, ArrowUp } from 'lucide';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createSculpture } from './hero-scene.mjs';
 import { createPointerMotion } from './pointer-motion.mjs';
+import { setupProductSections } from './product-sections.mjs';
 
 gsap.registerPlugin(ScrollTrigger);
 let initialAnchorInterrupted = false;
 const anchorIntentEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 const interruptInitialAnchor = () => { initialAnchorInterrupted = true; };
 anchorIntentEvents.forEach(type => window.addEventListener(type, interruptInitialAnchor, { passive: true }));
-const icons = { github: Github, pause: Pause, play: Play, 'arrow-up-right': ArrowUpRight, 'chevron-down': ChevronDown, download: Download };
+const icons = { github: Github, pause: Pause, play: Play, 'arrow-up-right': ArrowUpRight, 'chevron-down': ChevronDown, download: Download, search:Search, bookmark:Bookmark, layers:Layers, copy:Copy, code:Code, folder:Folder, 'file-json':FileJson, 'arrow-right':ArrowRight, 'hard-drive':HardDrive, globe:Globe, check:Check, plus:Plus, menu:Menu, 'arrow-up':ArrowUp };
 document.querySelectorAll('[data-icon]').forEach(node => {
   const svg = createElement(icons[node.dataset.icon]);
   svg.setAttribute('aria-hidden', 'true'); node.replaceWith(svg);
 });
+const productSections = setupProductSections();
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.hero');
 const toggle = document.querySelector('.motion-toggle');
@@ -142,7 +144,7 @@ function configureMotion() {
     gsap.to('.hero-copy', { opacity: .25, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom top', scrub: .5 } });
     gsap.fromTo('.product-sticky', { y: 42 }, { y: 0, ease: 'none', scrollTrigger: { trigger: story, start: 'top bottom', end: 'top 18%', scrub: .65 } });
     gsap.fromTo('.product-window', { clipPath: 'inset(5% 3% 0% 3% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', ease: 'none', scrollTrigger: { trigger: story, start: 'top 90%', end: 'top 12%', scrub: .65 } });
-    gsap.fromTo('.film-player', { y: 36, scale: .96 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.film-section', start: 'top bottom', end: 'top 12%', scrub: .65 } });
+    gsap.fromTo('.film-content', { y: 36, scale: .96 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.film-section', start: 'top bottom', end: 'top 12%', scrub: .65 } });
     gsap.fromTo('.closing>img', { scale: .8 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'center 70%', scrub: .6 } });
   }, document.body);
   ScrollTrigger.refresh(); updateMotion();
@@ -180,13 +182,13 @@ configureMotion();
 // browser layout is settled, without animating or taking over subsequent scroll.
 window.addEventListener('load', () => {
   anchorIntentEvents.forEach(type => window.removeEventListener(type, interruptInitialAnchor));
-  if (!initialAnchorInterrupted && ['#overview', '#collection', '#film'].includes(location.hash)) {
+  if (!initialAnchorInterrupted && ['#overview', '#collection', '#workflow', '#storage', '#film', '#faq'].includes(location.hash)) {
     document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 }, { once: true });
 window.addEventListener('pagehide', event => {
   sculpture?.setPaused(true); marqueeTweens.forEach(tween => tween.pause()); storyTween?.pause(); pauseVideo();
   if (event.persisted) return;
-  observer.disconnect(); sceneMotion?.revert(); pointerMotion?.dispose(); marqueeTweens.forEach(tween => tween.kill()); storyTween?.kill(); sculpture?.dispose(); clearTimeout(resizeTimer);
+  observer.disconnect(); sceneMotion?.revert(); pointerMotion?.dispose(); productSections.dispose(); marqueeTweens.forEach(tween => tween.kill()); storyTween?.kill(); sculpture?.dispose(); clearTimeout(resizeTimer);
 });
 window.addEventListener('pageshow', event => { if (event.persisted) { ScrollTrigger.refresh(); updateMotion(); } });
