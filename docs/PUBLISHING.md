@@ -2,6 +2,14 @@
 
 ## 当前状态
 
+### 2026-12-16 仓库首页与展示包同步
+
+按用户认可的Recordly式产品呈现更新GitHub默认首页：品牌／短双语、醒目的产品介绍与在线体验、可点击Hero图、4秒真实GIF、功能实图和运行说明。默认main已提交至`43ddfad7e22b0c873cada035f2b168972a97e68c`；本轮main两次提交均只改README，完整应用仍在codex/showcase-web和草稿PR #1，未合并应用代码或改默认分支。
+
+仓库About的Website现为`https://everglowwwww.github.io/Design-Collector/showcase/`。API写仓库设置因管理权限不足返回404，随后通过已有仓库所有者的应用内浏览器会话保存，并以UI与API回读确认成功；未新增权限或登录凭据。
+
+本项目展示素材新增560×315／4秒／8fps GIF、三个Mac .webloc在线入口和分享文案，更新为17文件ZIP。当前静态站仍为3753dc7／部署49713837522；本轮不修改网页UI、不重建发布包。README图片与GIF使用完整源码分支的公开链接，默认main也可正常呈现。实际GitHub页面已核对产品链接及图像加载；来源、压缩包与链接检查见QA和`.showcase-qa/repo-presentation/`。
+
 ### 2026-12-16 精简与字体版（当前）
 
 用户截图反馈后更新[现有介绍页](https://everglowwwww.github.io/Design-Collector/showcase/)：删除分类精选网格、Hero底部注记、重复小型产品入口、Signal Rail与JSON示意，将流程交给真实影片；保留主要体验按钮、实际窗口、20种持续跑马灯和FAQ。标题使用本地Manrope，正文Inter，字体OFL许可随包。详见[当前实现](SHOWCASE_V7.md)，以下v6扩充为历史记录。

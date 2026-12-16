@@ -11,7 +11,7 @@
 | [GitHub仓库](https://github.com/everglowwwww/Design-Collector) | 查看产品介绍、实图、动图与源码入口 |
 | [完整源码](https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web) | 当前可本地启动的完整实现 |
 
-仓库默认分支README与当前源码分支README使用相同的展示内容：Logo／产品名、介绍页与体验链接、可点击Hero封面、4秒真实GIF、操作影片、功能与运行说明。图片／GIF使用当前完整源码分支的公开地址，因此默认分支展示不依赖旧main中的素材目录。完整应用仍在codex/showcase-web，草稿PR保留；本轮同步默认README不等于合并应用代码。
+仓库默认分支README与当前源码分支README使用相同的展示内容：产品名／短双语、介绍页与体验链接、可点击Hero封面、4秒真实GIF、操作影片、功能与运行说明。图片／GIF使用当前完整源码分支的公开地址，因此默认分支展示不依赖旧main中的素材目录。完整应用仍在codex/showcase-web，草稿PR保留；本轮同步默认README不等于合并应用代码。
 
 参考[Recordly](https://github.com/webadderallorg/recordly)的“品牌＋官网入口＋真实预览＋功能说明”组织方式，不使用其品牌、素材或产品声称。
 

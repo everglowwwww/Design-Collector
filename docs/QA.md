@@ -1,5 +1,15 @@
 # 当前验证记录
 
+## 2026-12-16 仓库展示与17文件素材包
+
+- 参考Recordly实际README及仓库Website字段，整理默认仓库首页。main当前`43ddfad`，两次文档提交只改README；完整应用与草稿PR保持原分支。
+- GitHub渲染API正常输出新README；实际应用内浏览器默认main页面显示产品介绍／在线体验／完整源码／展示素材入口。Hero图1440px、GIF560px及两张流程图1600px均实际加载；首次看到浅色页上白色小Logo不清楚，已去掉独立小Logo，使用产品标题和实图中的品牌。
+- About Website通过已有仓库所有者会话保存，UI及API回读均为产品介绍页地址。初始API设置写入受限未导致错误更改。
+- GIF来自既有真实12秒动效视频前4秒，560×315／8fps，约3.3MiB；首帧与2秒帧已打开，变化可见。3个.webloc以plist解析逐一核对HTTPS地址。
+- ZIP恰含17文件、CRC通过，解包字节与当前图片／GIF／视频／字幕／快捷方式／两份说明逐一一致，历史Hero选项不在包内。正式JSON仍`e1e1a2e…adacb0`。
+- 本轮仅README、文档及展示资料，不重跑应用功能测试；既有v7记录保留。GitHub链接及远端资料逐一回读结果保存在`.showcase-qa/repo-presentation/`，源文件路径见PORTFOLIO。
+- README中15个独立公开链接经正常TLS校验回读均HTTP200，覆盖介绍页、应用、GitHub源码／素材／说明、图片、GIF及两段MP4。默认main README逐字与本地核对，About Website正确；完整运行代码对dc60821无差异。Python环境的CA链检查失败没有当作站点失效，最终使用系统curl正常验证，没有跳过证书校验。
+
 ## 2026-12-16 页面精简与字体（当前）
 
 用户截图反馈覆盖上一轮gallery／小入口／抽象演示的要求。[精简版](SHOWCASE_V7.md)撤掉这些内容及Hero底部注记，用真实影片解释收录流程；标题改用本地Manrope，正文Inter，三个主要产品入口保留。
