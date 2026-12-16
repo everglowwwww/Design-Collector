@@ -1,0 +1,31 @@
+{
+  "name": "design-collector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/launch.mjs",
+    "dev": "npm run build:assets && node scripts/dev_server.mjs",
+    "build": "node scripts/build_showcase.mjs",
+    "build:assets": "node scripts/build_assets.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@gsap/react": "2.1.2",
+    "acorn": "^8.15.0",
+    "esbuild": "^0.28.1",
+    "gsap": "3.15.1",
+    "linkedom": "^0.18.12",
+    "lucide": "^0.468.0",
+    "motion": "15.0.2",
+    "ogl": "1.0.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sucrase": "3.35.1",
+    "three": "0.187.0"
+  }
+}

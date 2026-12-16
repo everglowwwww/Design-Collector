@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T03:51:58Z",
+  "title": "Design System: Design Collector Product Introduction",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "product-stage",
+        "value": "0 24px 70px #0006",
+        "purpose": "Actual application captures."
+      },
+      {
+        "name": "film-player",
+        "value": "0 20px 60px #0006",
+        "purpose": "Existing workflow recording."
+      },
+      {
+        "name": "mobile-menu",
+        "value": "0 14px 35px #0008",
+        "purpose": "Expanded product navigation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "product-cycle",
+        "value": "3.5s",
+        "purpose": "Visible application states; manual selection and pause remain available."
+      },
+      {
+        "name": "product-enter",
+        "value": "opacity .5s ease-out, transform .65s cubic-bezier(.16,1,.3,1)",
+        "purpose": "18px upward settle; disabled under reduced motion."
+      },
+      {
+        "name": "marquee-speed",
+        "value": "34px/s linear",
+        "purpose": "Two opposing ten-study rows; hover continues."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-splits",
+        "value": "1050px"
+      },
+      {
+        "name": "compact-navigation",
+        "value": "850px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "narrow-mobile",
+        "value": "350px"
+      },
+      {
+        "name": "wide-studies",
+        "value": "1800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hero action",
+      "kind": "button",
+      "refersTo": "button-hero",
+      "description": "Current Hero action; published-route font URL. Header and closing have separate warm overrides.",
+      "html": "<a class=\"ds-launch\" href=\"/Design-Collector/library/component-library.html\" aria-label=\"立即体验 Design Collector\">立即体验<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a>",
+      "css": "@font-face{font-family:Inter;src:url(\"/Design-Collector/vendor/inter-latin-variable.woff2\") format(\"woff2\");font-weight:100 900;font-display:swap;}.ds-launch{display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:36px;padding:7px 17px;background:#eceef1;color:#15171b;border:1px solid #eceef1;border-radius:4px;font-size:13px;font-weight:550;line-height:1.5;white-space:nowrap;transition:background-color .2s ease-out,border-color .2s ease-out;font-family:Inter,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;} .ds-launch svg{width:15px;height:15px;flex:none;stroke-width:1.6;} .ds-launch:hover{background:#fff;border-color:#fff;} .ds-launch:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px;} @media(max-width:600px){.ds-launch{font-size:12px;min-height:34px;}} @media(prefers-reduced-motion:reduce){.ds-launch{transition:none;}}"
+    },
+    {
+      "name": "Product story tabs and icon pause",
+      "kind": "nav",
+      "refersTo": "story-tab-selected",
+      "description": "Static current markup, Discover selected; no panel content fabricated. showcase.mjs supplies click/arrows/Home/End, roving focus, panel labeling, timed progress and icon-only Pause/Play with updated aria-pressed/label.",
+      "html": "<div class=\"ds-controls\"><div class=\"ds-tabs\" role=\"tablist\" aria-label=\"产品流程\"><button id=\"ds-story-discover\" type=\"button\" role=\"tab\" aria-selected=\"true\" aria-controls=\"ds-product-panel\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"m21 21-4.3-4.3\"></path></svg><span>Discover</span></button><button id=\"ds-story-preview\" type=\"button\" role=\"tab\" aria-selected=\"false\" aria-controls=\"ds-product-panel\" tabindex=\"-1\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"></polygon></svg><span>Preview</span></button><button id=\"ds-story-collect\" type=\"button\" role=\"tab\" aria-selected=\"false\" aria-controls=\"ds-product-panel\" tabindex=\"-1\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"></path></svg><span>Collect</span></button></div><button class=\"ds-playback\" type=\"button\" aria-label=\"暂停功能演示\" aria-pressed=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect></svg></button></div><div id=\"ds-product-panel\" role=\"tabpanel\" aria-labelledby=\"ds-story-discover\"></div>",
+      "css": "@font-face{font-family:Inter;src:url(\"/Design-Collector/vendor/inter-latin-variable.woff2\") format(\"woff2\");font-weight:100 900;font-display:swap;}.ds-controls{display:flex;justify-content:center;align-items:center;gap:14px;width:100%;} .ds-tabs{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px;background:#110e13;border:1px solid #332530;border-radius:7px;} .ds-tabs button{position:relative;display:flex;align-items:center;gap:8px;min-width:114px;min-height:38px;padding:8px 16px;background:none;border:1px solid transparent;border-radius:4px;text-align:center;font-size:12px;font-weight:450;line-height:1.6;white-space:nowrap;color:#b9afb9;cursor:pointer;--step-progress:0;transition:background-color .2s,border-color .2s,color .2s;font-family:Inter,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;} .ds-tabs button::after{content:\"\";position:absolute;height:1px;left:10px;right:10px;bottom:0;background:var(--accent,#eb768e);transform:scaleX(var(--step-progress));transform-origin:left;} .ds-tabs button>svg{width:13px;height:13px;color:#b8a7b3;flex:none;stroke-width:1.6;} .ds-tabs button:hover{color:#fff;} .ds-tabs button[aria-selected=true]{background:#301b25;border-color:#70414e;color:#ffeaf0;} .ds-tabs button[aria-selected=true]>svg{color:var(--accent-ink,#f3b1be);} .ds-playback{display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;background:none;color:#c6b5c0;border:1px solid #3b2a36;border-radius:50%;cursor:pointer;font-family:Inter,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;} .ds-playback svg{width:12px;height:12px;stroke-width:1.6;} .ds-playback:hover{background:#2b1b25;} .ds-controls button:focus-visible{outline:2px solid #b9c7dc;outline-offset:5px;} .ds-controls button:disabled{opacity:.45;cursor:default;} @media(max-width:600px){.ds-controls{gap:8px;} .ds-tabs{gap:0;flex:1;justify-content:space-between;min-width:0;padding:3px;} .ds-tabs button{min-width:0;justify-content:center;gap:5px;padding:7px 9px;font-size:11px;min-height:36px;} .ds-tabs button>svg{width:12px;height:12px;} .ds-playback{width:30px;height:30px;flex:none;}} @media(prefers-reduced-motion:reduce){.ds-tabs button{transition:none;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The collected work takes the stage",
+    "overview": "Scope: only `showcase/`. The approved refracted red/cyan Hero leads a concise product introduction; actual application captures, twenty study previews and the existing workflow film supply the proof. The separate library application, FOLIO geometry, entrance and 80-material collection retain their own contract.",
+    "keyCharacteristics": [
+      "Near-black ground, burgundy media frames and warm selected states; studies retain their own colors.",
+      "Manrope headings, Inter body and short Chinese support with deliberate two-tone line hierarchy.",
+      "Native scrolling, accessible motion controls and three prominent product actions."
+    ],
+    "dos": [
+      "Do use the existing real screens, twenty-study marquee and workflow film as product proof.",
+      "Do preserve Manrope/Inter, short Chinese support, FOLIO and the three prominent product actions.",
+      "Do retain selected-tab semantics, icon-only pause labels and visible keyboard focus."
+    ],
+    "donts": [
+      "Don't restore the categorized nine-study grid, Signal Rail/copy demo, JSON illustration, Hero bottom row or repeated small product CTAs; these are superseded.",
+      "Don't add explanatory small-text rows, fabricated product claims or account cloud-sync promises.",
+      "Don't apply this route's composition or palette to the main library application."
+    ]
+  }
+}

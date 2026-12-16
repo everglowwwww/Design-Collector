@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Design Collector. Interaction, collected. 把值得留下的交互，收进自己的创作日常。">
+  <meta property="og:title" content="Design Collector">
+  <meta property="og:description" content="Interaction, collected. 让灵感，随时可用。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://everglowwwww.github.io/Design-Collector/showcase/media/cover.jpg">
+  <title>Design Collector</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/collector-mark.svg">
+  <link rel="preload" href="../vendor/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="sections.css?v=20261216-7">
+  <script src="showcase.js?v=20261216-7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#overview">跳到产品介绍</a>
+  <header class="masthead">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top"><img src="../assets/collector-mark.svg" width="24" height="24" alt="">Design Collector</a>
+      <nav id="product-nav" aria-label="产品导航"><a href="#overview">Overview</a><a href="#collection">Explore</a><a href="#film">In action</a><a href="#faq">FAQ</a></nav>
+      <div class="nav-actions">
+        <button class="icon-button menu-toggle" type="button" aria-controls="product-nav" aria-expanded="false" aria-label="展开产品导航"><i data-icon="menu"></i></button>
+        <a class="icon-button nav-source" href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 源码" title="GitHub"><i data-icon="github"></i></a>
+        <button class="icon-button motion-toggle" type="button" aria-pressed="false" aria-label="暂停自动动效" title="暂停自动动效"><i data-icon="pause"></i></button>
+        <a class="launch" href="../library/component-library.html" aria-label="打开 Design Collector">Open app</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="top" aria-labelledby="product-name">
+      <div class="hero-art" aria-hidden="true"><img class="hero-poster" src="media/hero-lightfield.jpg" width="1600" height="900" alt=""></div>
+      <div class="hero-copy"><h1 id="product-name">Design Collector</h1><p class="hero-line">Interaction, collected.</p><p class="hero-translation">让灵感，随时可用。</p><a class="launch hero-launch" href="../library/component-library.html" aria-label="立即体验 Design Collector">立即体验<i data-icon="arrow-up-right"></i></a></div>
+    </section>
+
+    <section class="product-scroll" id="overview" aria-labelledby="overview-title">
+      <div class="product-sticky section-wrap">
+        <div class="section-heading tour-heading"><h2 id="overview-title">A home for<br><em>good interaction.</em></h2><p>发现，预览，收录。<br>让灵感进入下一次创作。</p></div>
+        <div class="product-stage">
+        <div class="product-window" id="product-panel" role="tabpanel" aria-labelledby="story-discover">
+          <figure class="product-slide is-active" data-slide="0" aria-hidden="false"><img src="media/01-browse.jpg" width="1600" height="900" alt="Design Collector 的真实界面，展示分类导航和交互效果目录" loading="lazy"></figure>
+          <figure class="product-slide" data-slide="1" aria-hidden="true"><img src="media/02-preview.jpg" width="1600" height="900" alt="Chrome Knot 的真实交互预览与代码入口" loading="lazy"></figure>
+          <figure class="product-slide" data-slide="2" aria-hidden="true"><img src="media/03-collect.jpg" width="1600" height="900" alt="粘贴 React 组件代码后，在 Design Collector 中运行预览" loading="lazy"></figure>
+        </div>
+        </div>
+        <div class="tour-controls"><div class="story-tabs" role="tablist" aria-label="产品流程">
+          <button id="story-discover" type="button" role="tab" aria-selected="true" aria-controls="product-panel" tabindex="0" data-step="0"><i data-icon="search"></i><span>Discover</span></button>
+          <button id="story-preview" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="1"><i data-icon="play"></i><span>Preview</span></button>
+          <button id="story-collect" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="2"><i data-icon="bookmark"></i><span>Collect</span></button>
+        </div>
+        <button class="story-playback" type="button" aria-label="暂停功能演示" aria-pressed="false"><i data-icon="pause"></i></button></div>
+        <p class="story-caption sr-only">让真正的效果，成为你的目录。</p>
+      </div>
+    </section>
+
+    <section class="collection-section" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading section-wrap split-heading"><h2 id="collection-title">Worth a second look.</h2></div>
+      <div class="marquee-window" aria-label="精选交互效果">
+        <div class="marquee-track" data-direction="forward">
+          <div class="marquee-group">
+            <a class="study" href="../library/component-library.html#material/mercury-flow"><img src="media/studies/mercury-flow.jpg" width="720" height="450" alt="Mercury Flow 真实运行效果" loading="lazy"><span>Mercury Flow<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/chrome-knot"><img src="media/studies/chrome-knot.jpg" width="720" height="450" alt="Chrome Knot 真实运行效果" loading="lazy"><span>Chrome Knot<small>Three.js</small></span></a>
+            <a class="study" href="../library/component-library.html#material/prism-interference"><img src="media/studies/prism-interference.jpg" width="720" height="450" alt="Prism Interference 真实运行效果" loading="lazy"><span>Prism Interference<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/oil-film"><img src="media/studies/oil-film.jpg" width="720" height="450" alt="Oil Film 真实运行效果" loading="lazy"><span>Oil Film<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/fractal-window"><img src="media/studies/fractal-window.jpg" width="720" height="450" alt="Fractal Window 真实运行效果" loading="lazy"><span>Fractal Window<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/caustic-net"><img src="media/studies/caustic-net.jpg" width="720" height="450" alt="Caustic Net 真实运行效果" loading="lazy"><span>Caustic Net<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/folded-strata"><img src="media/studies/folded-strata.jpg" width="720" height="450" alt="Folded Strata 真实运行效果" loading="lazy"><span>Folded Strata<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/aurora-curtain"><img src="media/studies/aurora-curtain.jpg" width="720" height="450" alt="Aurora Curtain 真实运行效果" loading="lazy"><span>Aurora Curtain<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/chladni-surface"><img src="media/studies/chladni-surface.jpg" width="720" height="450" alt="Chladni Surface 真实运行效果" loading="lazy"><span>Chladni Surface<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/brushed-alloy"><img src="media/studies/brushed-alloy.jpg" width="720" height="450" alt="Brushed Alloy 真实运行效果" loading="lazy"><span>Brushed Alloy<small>WebGL</small></span></a>
+          </div>
+        </div>
+        <div class="marquee-track" data-direction="reverse">
+          <div class="marquee-group">
+            <a class="study" href="../library/component-library.html#material/silk-trail"><img src="media/studies/silk-trail.jpg" width="720" height="450" alt="Silk Trail 真实运行效果" loading="lazy"><span>Silk Trail<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/velocity-tunnel"><img src="media/studies/velocity-tunnel.jpg" width="720" height="450" alt="Velocity Tunnel 真实运行效果" loading="lazy"><span>Velocity Tunnel<small>WebGL</small></span></a>
+            <a class="study" href="../library/component-library.html#material/moire-lens"><img src="media/studies/moire-lens.jpg" width="720" height="450" alt="Moire Lens 真实运行效果" loading="lazy"><span>Moire Lens<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/woven-current"><img src="media/studies/woven-current.jpg" width="720" height="450" alt="Woven Current 真实运行效果" loading="lazy"><span>Woven Current<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/wire-terrain"><img src="media/studies/wire-terrain.jpg" width="720" height="450" alt="Wire Terrain 真实运行效果" loading="lazy"><span>Wire Terrain<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/rosette-plotter"><img src="media/studies/rosette-plotter.jpg" width="720" height="450" alt="Rosette Plotter 真实运行效果" loading="lazy"><span>Rosette Plotter<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/ribbon-vortex"><img src="media/studies/ribbon-vortex.jpg" width="720" height="450" alt="Ribbon Vortex 真实运行效果" loading="lazy"><span>Ribbon Vortex<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/tessellated-wave"><img src="media/studies/tessellated-wave.jpg" width="720" height="450" alt="Tessellated Wave 真实运行效果" loading="lazy"><span>Tessellated Wave<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/elastic-crossfield"><img src="media/studies/elastic-crossfield.jpg" width="720" height="450" alt="Elastic Crossfield 真实运行效果" loading="lazy"><span>Elastic Crossfield<small>Canvas</small></span></a>
+            <a class="study" href="../library/component-library.html#material/orbital-drafting"><img src="media/studies/orbital-drafting.jpg" width="720" height="450" alt="Orbital Drafting 真实运行效果" loading="lazy"><span>Orbital Drafting<small>Canvas</small></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="film-section section-wrap" id="film" aria-labelledby="film-title">
+      <div class="section-heading"><h2 id="film-title">Collect the code.<br><em>Keep the feeling.</em></h2><p>从代码收录，到效果预览与保存。</p></div>
+      <div class="film-content"><div class="film-player">
+        <video class="walkthrough" muted loop playsinline controls preload="metadata" poster="media/film-poster.jpg" aria-label="Design Collector 完整操作演示"><source src="media/walkthrough.mp4" type="video/mp4"><track kind="captions" src="media/walkthrough.zh.vtt" srclang="zh" label="中文">你的浏览器不支持视频播放。</video>
+        <button class="film-play" type="button" aria-label="播放 Design Collector 操作演示"><span class="play-disc"><i data-icon="play"></i></span><span>Watch the film<small>00:42 · 实际操作录制</small></span></button>
+        <p class="film-error" role="alert" hidden>视频暂时无法播放。<a href="media/walkthrough.mp4" download>下载 MP4</a></p>
+      </div>
+      </div>
+    </section>
+
+
+    <section class="faq-section section-wrap" id="faq" aria-labelledby="faq-title"><div class="faq-heading"><h2 id="faq-title">Good to know.</h2></div><div class="faq-list">
+      <details name="collector-faq"><summary>可以收录 React Bits 的代码吗？<i data-icon="plus"></i></summary><div><p>支持手动复制 CSS 版本的单组件 JSX／TSX、Usage 与样式，并在保存前运行预览。多文件项目、Tailwind 编译和任意 npm 依赖暂不支持。</p></div></details>
+      <details name="collector-faq"><summary>只粘贴链接，也能显示动效吗？<i data-icon="plus"></i></summary><div><p>链接会作为待补预览保存。补齐组件源码和样式、运行成功后，才能在工作区中呈现真实效果。</p></div></details>
+      <details name="collector-faq"><summary>在线保存后，换电脑还能看到吗？<i data-icon="plus"></i></summary><div><p>在线版改动保存在当前浏览器草稿中。可以导出 JSON，在本地编辑模式导入，再把保存后的项目一起迁移。当前没有账号云同步。</p></div></details>
+      <details name="collector-faq"><summary>本地运行需要购买服务器吗？<i data-icon="plus"></i></summary><div><p>无需购买服务器。安装 Node.js 22 或更新版本，双击项目里的 Mac 启动器，即可通过本机 HTTP 服务打开；首次准备依赖需要网络。在线展示版可以直接访问。</p></div></details>
+      <details name="collector-faq"><summary>示例和代码可以怎样再次使用？<i data-icon="plus"></i></summary><div><p>在条目的代码视图复制源码，或导出自己的 JSON 数据。条目中保留来源与署名，具体使用范围以对应组件和素材的许可为准。</p></div></details>
+    </div></section>
+
+    <section class="closing section-wrap"><img src="../assets/collector-mark.svg" width="44" height="44" alt="FOLIO 标记"><h2>Make it yours.</h2><a class="launch" href="../library/component-library.html">Open Design Collector</a></section>
+  </main>
+  <footer class="site-footer section-wrap"><span class="footer-signature">Design Collector <span>by LEOLEE</span></span><nav aria-label="项目资源"><a href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/docs/IMPORTING.md" target="_blank" rel="noopener noreferrer">Guide</a><a href="https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/docs/PORTFOLIO.md" target="_blank" rel="noopener noreferrer">Credits</a></nav></footer>
+  <noscript><p class="no-script">动态展示需要 JavaScript。<a href="../library/component-library.html">打开 Design Collector</a></p></noscript>
+</body>
+</html>

@@ -37,6 +37,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from html.parser import HTMLParser
 
 
 # ─── 已有 source 值及对应的 CSS 类名 ───
@@ -72,9 +73,9 @@ def write_library(path: str, content: str):
 def list_components(html: str):
     """列出已有组件"""
     # 匹配 id: 'xxx' 和 name: 'xxx'
-    ids = re.findall(r"id:\s*'([^']+)'", html)
-    names = re.findall(r"name:\s*'([^']+)'", html)
-    sources = re.findall(r"source:\s*'([^']+)'", html)
+    ids = [x[1] for x in re.findall(r"\bid:\s*(['\"])(.*?)\1", html)]
+    names = [x[1] for x in re.findall(r"\bname:\s*(['\"])(.*?)\1", html)]
+    sources = [x[1] for x in re.findall(r"\bsource:\s*(['\"])(.*?)\1", html)]
     print(f"\n已有 {len(ids)} 个组件:\n")
     for i, (cid, name, src) in enumerate(zip(ids, names, sources)):
         print(f"  {i+1:2d}. [{src:10s}] {cid:24s} {name}")
@@ -375,21 +376,45 @@ def format_component_js(comp: dict) -> str:
 
     js = f"""
 {{
-  id: '{comp["id"]}',
-  name: '{comp["name"]}',
-  desc: '{comp["desc"]}',
-  source: '{comp["source"]}',
+  id: {json.dumps(comp["id"], ensure_ascii=False)},
+  name: {json.dumps(comp["name"], ensure_ascii=False)},
+  desc: {json.dumps(comp["desc"], ensure_ascii=False)},
+  source: {json.dumps(comp["source"], ensure_ascii=False)},
   tags: {tags_str},
   status: 'ready',
   preview: {preview},
-  code: `{comp["code"]}`
+  code: `{code}`
 }}"""
     return js
 
 
 def check_duplicate(html: str, comp_id: str) -> bool:
     """检查组件 ID 是否已存在"""
-    return f"id: '{comp_id}'" in html
+    return bool(re.search(r"\bid:\s*(['\"])" + re.escape(comp_id) + r"\1", html))
+
+
+def registry_path(path: str) -> str:
+    """Resolve the external registry without changing legacy HTML callers."""
+    if Path(path).suffix.lower() not in ('.html', '.htm'):
+        return path
+
+    class RegistryParser(HTMLParser):
+        source = None
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag == 'script' and 'data-component-registry' in attrs:
+                self.source = attrs.get('src')
+
+    parser = RegistryParser()
+    parser.feed(read_library(path))
+    if not parser.source:
+        return path
+    root = Path(path).resolve().parent
+    candidate = (root / parser.source).resolve()
+    if candidate.parent != root or candidate.suffix != '.js':
+        raise ValueError('组件注册表必须是素材库目录中的 JS 文件')
+    return str(candidate)
 
 
 def inject_source_css(html: str, source: str) -> str:
@@ -510,6 +535,8 @@ def main():
         print(f"错误: 素材库文件不存在: {library_path}")
         print("请确认路径正确。不要自行新建素材库，以免丢失已有组件。")
         sys.exit(1)
+
+    library_path = registry_path(library_path)
 
     html = read_library(library_path)
 
