@@ -2,6 +2,14 @@
 
 ## 当前状态
 
+### 2026-12-16 精简与字体版（当前）
+
+用户截图反馈后更新[现有介绍页](https://everglowwwww.github.io/Design-Collector/showcase/)：删除分类精选网格、Hero底部注记、重复小型产品入口、Signal Rail与JSON示意，将流程交给真实影片；保留主要体验按钮、实际窗口、20种持续跑马灯和FAQ。标题使用本地Manrope，正文Inter，字体OFL许可随包。详见[当前实现](SHOWCASE_V7.md)，以下v6扩充为历史记录。
+
+当前静态提交`3753dc708d839be8e83282ff3da9b36933ba0120`已推送`gh-pages`，[部署49713837522](https://github.com/everglowwwww/Design-Collector/actions/runs/49713837522)success；84份远端blob与dist逐一一致。页面初版9184845已完整验收；随后e86edc9仅给CSS／JS加版本参数，当前3753dc7再补vendor字体来源说明，未改视觉或运行内容。阻止旧无参数资源URL后，新公网仍加载shader／字体并可手动切换演示，缓存兼容检查通过。
+
+匿名公网六档新结构／字体检查及1440／390完整动效流程通过，无页面或同源HTTP错误，结果在`.showcase-qa/showcase-v7/public-sections/public-results.json`、`integration/public-results.json`及`cache-version.json`。新鲜独立收尾评审ship，无material findings，scoped设计文档交接完成。主应用80条、Logo和JSON不变，Hero shader不变，底部HTML删减为用户明确授权。28张当前网页图来源完整，展示截图与12文件ZIP仍在本项目。源码保持codex/showcase-web／草稿PR #1，main未合并；Sites旧版仍本人可见，不作本轮更新。检查仍为Chrome尺寸仿真，不扩为真机／Safari保证。
+
 ### 2026-12-16 完整产品介绍页
 
 保留已确认的Hero，将暗底／红光／冷青延续到分类、交互示例、保存说明、影片、FAQ与资源页脚。完整结构见[实现说明](SHOWCASE_V6.md)。主应用与80条正式数据不变。

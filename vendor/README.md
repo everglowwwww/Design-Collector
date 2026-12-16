@@ -10,3 +10,5 @@ depend on a JavaScript CDN at runtime.
   upstream r128 license is included in `THREE-LICENSE.txt`.
 
 Demo photographs remain loaded from their original Unsplash URLs.
+
+The build also packages the Latin variable fonts Inter and Manrope from their locked Fontsource packages. Manrope is used for the product introduction's headings; Inter supplies its body. Their generated files and full SIL Open Font License texts ship as `inter-latin-variable.woff2` / `INTER-OFL.txt` and `manrope-latin-variable.woff2` / `MANROPE-OFL.txt`. No remote font service is needed at runtime.

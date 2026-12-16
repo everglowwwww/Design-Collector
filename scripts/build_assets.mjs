@@ -5,6 +5,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 mkdirSync(`${root}vendor`, { recursive:true });
 cpSync(`${root}node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2`, `${root}vendor/inter-latin-variable.woff2`);
 cpSync(`${root}node_modules/@fontsource-variable/inter/LICENSE`, `${root}vendor/INTER-OFL.txt`);
+cpSync(`${root}node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2`, `${root}vendor/manrope-latin-variable.woff2`);
+cpSync(`${root}node_modules/@fontsource-variable/manrope/LICENSE`, `${root}vendor/MANROPE-OFL.txt`);
 mkdirSync(`${root}vendor/runtime-licenses`, { recursive:true });
 for (const name of ['react','react-dom','scheduler','motion','framer-motion','motion-dom','motion-utils','three','sucrase']) {
   const path = ['LICENSE','LICENSE.md','LICENSE.txt'].map(file=>`${root}node_modules/${name}/${file}`).find(existsSync);

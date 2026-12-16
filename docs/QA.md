@@ -1,5 +1,16 @@
 # 当前验证记录
 
+## 2026-12-16 页面精简与字体（当前）
+
+用户截图反馈覆盖上一轮gallery／小入口／抽象演示的要求。[精简版](SHOWCASE_V7.md)撤掉这些内容及Hero底部注记，用真实影片解释收录流程；标题改用本地Manrope，正文Inter，三个主要产品入口保留。
+
+- `npm test`51/51、生产构建、diff检查通过。`verify_showcase_sections.mjs`更新为当前内容契约：1440／1301／1935／768／390／320六档均确认新字体实际加载、删减目标不存在、三个主要入口、FAQ／手机菜单和无溢出，另验200%缩放。
+- `verify_showcase_motion.mjs`五档完整通过功能演示、键盘／暂停、20种循环可见唯一性／悬停继续、零手势影片起播、原生／全局暂停及恢复、离屏、自动起播受限恢复、减少动态效果、锚点意图保护、WebGL后备和80目录／3D入口，无页面或同源HTTP错误。
+- Hero shader、FOLIO和JSON摘要不变；Hero HTML按明确要求删去底部注记，未用旧的整段HTML摘要阻止授权更改。去掉的showcase示例不影响实际应用的添加、预览或复制能力。
+- 一轮新截图覆盖用户1301／1935宽度及1440／390／320；检测器本轮一次，Inter仅作正文，Manrope负责显示字；FAQ分隔线wrapper提示、既有细边／投影advisory按真实截图判断。新鲜独立收尾评审ship，检查当前五档完整图、局部、用户原截图及代码后未发现material findings，未要求再改。证据`.showcase-qa/showcase-v7/sections/results.json`、`integration/results.json`、`detector.json`和`finish-review.md`。此处仍为Chrome尺寸仿真，不扩为真机或Safari保证。
+
+匿名公网六档新结构／字体检查与1440／390完整动效流程均通过，无页面或同源HTTP错误，见`public-sections/public-results.json`与`integration/public-results.json`。收尾后仅给CSS／JS资源URL补版本参数，避免回访浏览器将旧交互脚本与新HTML混用；未再改排版。阻止旧无参数URL后，公网仍成功加载新shader／Manrope并手动切换演示，`cache-version.json`通过。最后的vendor README只补字体来源说明，不影响运行资源；当前提交／部署见PUBLISHING。
+
 ## 2026-12-16 完整产品介绍页
 
 保留确认的Hero，扩展暗红／冷青页面细节、分类精选、可运行与复制示例、保存说明、FAQ、移动导航及资源页脚，见[结构与实现](SHOWCASE_V6.md)。

@@ -2,7 +2,7 @@
 version: 1
 slug: "showcase-index-html"
 primary_target: "showcase/index.html"
-related_targets: ["showcase/showcase.css","showcase/showcase.mjs","showcase/sections.css","showcase/product-sections.mjs","showcase/rail-demo.mjs"]
+related_targets: ["showcase/showcase.css","showcase/showcase.mjs","showcase/sections.css","showcase/product-sections.mjs"]
 ---
 
 # Design Collector Product Introduction
@@ -10,6 +10,10 @@ related_targets: ["showcase/showcase.css","showcase/showcase.mjs","showcase/sect
 Scope: showcase/index.html, showcase/showcase.css, showcase/showcase.mjs. Mode: Persuade, with actual interaction studies leading the experience. The existing application and its 80-item collection remain the product truth.
 
 ## Direction contract
+
+CURRENT screenshot-led correction (2026-12-16) supersedes v6 below: remove categorized grid, repeated small product CTAs, completeHerofoot row, Signal Rail and JSON illustrations, and explanatory clutter. The illustrations were intentional, not failed renders, but lacked clear product relevance. The real workflow film now carries collection/preview/save. Hero shader/redcyanidentity and44/30scale remain; Herofoot HTML explicitly removed. Manrope selfhosted display and Inter body replace the ordinary system-first typesetting, with two-line warmgray secondary headings, compact weight/spacing hierarchy and short Chinese support. Keep only header/Hero/closing primary app CTAs; marquee material details and3resource links remain useful. Quality bar: concise expressive typography, actual product proof, native motion and honestFAQ, no arbitrary replacement demos. Current source/QA docs/SHOWCASE_V7.md. Earlier sections are historical, not current gallery/copy requirements.
+
+V7 finish: one batch of valid renders1440/1301/1935/390/320, six-width structural/font checks plus200%zoom and existing five-width motion flows pass; anonymous public six-width structure and two-width full motion pass. Fresh delegated reviewer read the user's original images and current captures/source: ship, no material findings. Scoped design docs updated through a separate documenter. No additional visual correction. Post-review URLs gain a cache version only; blocking old unversioned CSS/JS still yields live shader/font/manualdemo, verified publicly. Final static3753dc7, deployment49713837522success,84blobs matchdist. Hero shader/FOLIO/JSON unchanged, while explicitly removed Herofoot markup is intentionally changed. All current media and12-file ZIP remain here. See docs/SHOWCASE_V7.md and QA/PUBLISHING for exact boundaries.
 
 2026-12-16 current extension supersedes the initial neutral-only page chrome: the owner explicitly asks to preserve the approved red/cyan Hero and extend its color and feel throughout. Keep its HTML/shader unchanged; use dark burgundy framing, restrained warm-red selected states and cool-cyan feedback below it. Expand the existing composition with real categorized studies, a working copyable sample, truthful storage guidance, FAQ, mobile navigation and a complete footer. Existing full-screen Hero, native scroll, video/motion controls, data and FOLIO remain binding. No new visual-world selection or approved comp applies to this code-led extension. Quality bar: a complete product page with actual proof, compact type, readable responsive controls and no invented claims. See docs/SHOWCASE_V6.md.
 

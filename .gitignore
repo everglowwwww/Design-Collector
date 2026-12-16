@@ -30,5 +30,7 @@ showcase/previews/*.js
 data/*.tmp-*
 vendor/inter-latin-variable.woff2
 vendor/INTER-OFL.txt
+vendor/manrope-latin-variable.woff2
+vendor/MANROPE-OFL.txt
 vendor/runtime-licenses/
 .publish/

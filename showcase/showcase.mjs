@@ -1,4 +1,4 @@
-import { createElement, Github, Pause, Play, ArrowUpRight, ChevronDown, Download, Search, Bookmark, Layers, Copy, Code, Folder, FileJson, ArrowRight, HardDrive, Globe, Check, Plus, Menu, ArrowUp } from 'lucide';
+import { createElement, Github, Pause, Play, ArrowUpRight, Search, Bookmark, Plus, Menu } from 'lucide';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createSculpture } from './hero-scene.mjs';
@@ -10,7 +10,7 @@ let initialAnchorInterrupted = false;
 const anchorIntentEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 const interruptInitialAnchor = () => { initialAnchorInterrupted = true; };
 anchorIntentEvents.forEach(type => window.addEventListener(type, interruptInitialAnchor, { passive: true }));
-const icons = { github: Github, pause: Pause, play: Play, 'arrow-up-right': ArrowUpRight, 'chevron-down': ChevronDown, download: Download, search:Search, bookmark:Bookmark, layers:Layers, copy:Copy, code:Code, folder:Folder, 'file-json':FileJson, 'arrow-right':ArrowRight, 'hard-drive':HardDrive, globe:Globe, check:Check, plus:Plus, menu:Menu, 'arrow-up':ArrowUp };
+const icons = { github: Github, pause: Pause, play: Play, 'arrow-up-right': ArrowUpRight, search:Search, bookmark:Bookmark, plus:Plus, menu:Menu };
 document.querySelectorAll('[data-icon]').forEach(node => {
   const svg = createElement(icons[node.dataset.icon]);
   svg.setAttribute('aria-hidden', 'true'); node.replaceWith(svg);
@@ -46,9 +46,7 @@ function iconButton(button, paused, pausedLabel, playingLabel) {
   if (button.dataset.motionIcon === iconName) return;
   button.dataset.motionIcon = iconName;
   const svg = createElement(paused ? Play : Pause); svg.setAttribute('aria-hidden', 'true');
-  if (button === storyPlayback) {
-    button.replaceChildren(svg, Object.assign(document.createElement('span'), { textContent: paused ? 'Play demo' : 'Auto demo' }));
-  } else button.replaceChildren(svg);
+  button.replaceChildren(svg);
 }
 function pauseVideo() {
   if (!video.paused) { managedVideoPause = true; video.pause(); }
@@ -182,7 +180,7 @@ configureMotion();
 // browser layout is settled, without animating or taking over subsequent scroll.
 window.addEventListener('load', () => {
   anchorIntentEvents.forEach(type => window.removeEventListener(type, interruptInitialAnchor));
-  if (!initialAnchorInterrupted && ['#overview', '#collection', '#workflow', '#storage', '#film', '#faq'].includes(location.hash)) {
+  if (!initialAnchorInterrupted && ['#overview', '#collection', '#film', '#faq'].includes(location.hash)) {
     document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 }, { once: true });

@@ -26,6 +26,8 @@ A personal VibeCoding material collection: save a useful interaction once, previ
 
 ## Visual Commitments
 
+2026-12-16 screenshot-led correction supersedes the preceding showcase extension: remove the categorized featured grid, repeated small app links, entire Hero bottom notes and explanatory clutter. The abstract Signal Rail and JSON storage illustrations were intentional but confusing; remove them and let the real workflow film explain collection/preview/save. Keep honest storage/import limits in expandable FAQ. Use self-hosted Manrope display with Inter body, deliberate line breaks and compact hierarchy; preserve Hero shader,44/30px scale and dark/red/cyan mood. Only three prominent app CTAs remain (header,Hero,close). Main library,80materials,FOLIO and JSON remain protected. See docs/SHOWCASE_V7.md.
+
 2026-12-16: the owner approved the Hero and requested a complete Raycast-referenced product introduction with its dark/red/cyan tone throughout. Preserve the Hero, extend actual product storytelling with categorized studies, a working copyable example, honest local/browser storage guidance, FAQ, mobile navigation and a full resource footer. This is scoped to showcase/, not a redesign of the main application. The existing public-showcase authorization continues.
 
 2026-12-15 follow-up: the owner explicitly selected Raycast's current Hero visual direction in place of the three proposed alternatives. Use a full-viewport local red/cyan refracted-light shader with grain and centered Design Collector text, retaining44/30px type. This supersedes the pending Hero selection; preserve the authorized3.5-second cycle, pointer/scroll refinements, FOLIO and all application data. See docs/SHOWCASE_LIGHTFIELD.md.
