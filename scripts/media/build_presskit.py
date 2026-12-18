@@ -8,23 +8,25 @@ ARCHIVE = KIT / 'Design-Collector-素材包.zip'
 POSTERS = ('01-cover', '02-archive', '03-preview', '04-package', '05-forma')
 FILES = [
     '素材说明.md', '分享文案.md',
-    *(f'图集/{fmt}/{name}.{fmt.lower()}' for fmt in ('WebP', 'PNG') for name in POSTERS),
-    '视频/精选动效-12秒.mp4', '视频/宣传片-12秒-高清.mp4',
-    '视频/完整演示-42秒.mp4', '视频/演示字幕.zh.vtt', '动图/项目预览.gif',
-    '图片/项目封面.jpg', '图片/动效视频封面.jpg', '图片/演示视频封面.jpg',
-    '图片/产品介绍页-桌面.jpg', '图片/产品介绍页-手机.jpg',
-    '图片/素材库浏览.jpg', '图片/动效详情.jpg', '图片/添加素材.jpg',
-    '在线入口/产品介绍.webloc', '在线入口/在线体验.webloc', '在线入口/GitHub仓库.webloc',
+    *(f'01-作品图集/{fmt}/{name}.{fmt.lower()}' for fmt in ('WebP', 'PNG') for name in POSTERS),
+    '01-作品图集/项目封面.jpg',
+    '02-宣传片/宣传片-12秒-网页.mp4', '02-宣传片/宣传片-12秒-高清.mp4',
+    '02-宣传片/宣传片封面.jpg', '02-宣传片/项目预览.gif',
+    '03-操作实录/操作实录-42秒.mp4', '03-操作实录/操作实录-42秒.zh.vtt',
+    '03-操作实录/实录封面.jpg',
+    '04-界面截图/产品介绍页-桌面.jpg', '04-界面截图/产品介绍页-手机.jpg',
+    '04-界面截图/素材库浏览.jpg', '04-界面截图/动效详情.jpg', '04-界面截图/添加素材.jpg',
+    '05-在线入口/产品介绍.webloc', '05-在线入口/在线体验.webloc', '05-在线入口/GitHub仓库.webloc',
 ]
 
 
 def build():
     media = ROOT / 'showcase' / 'media'
     shared = {
-        **{f'图集/WebP/{name}.webp': f'{name}.webp' for name in POSTERS},
-        '视频/精选动效-12秒.mp4': 'motion-reel.mp4',
-        '视频/完整演示-42秒.mp4': 'walkthrough.mp4',
-        '视频/演示字幕.zh.vtt': 'walkthrough.zh.vtt',
+        **{f'01-作品图集/WebP/{name}.webp': f'{name}.webp' for name in POSTERS},
+        '02-宣传片/宣传片-12秒-网页.mp4': 'motion-reel.mp4',
+        '03-操作实录/操作实录-42秒.mp4': 'walkthrough.mp4',
+        '03-操作实录/操作实录-42秒.zh.vtt': 'walkthrough.zh.vtt',
     }
     for local, public in shared.items():
         if (KIT / local).read_bytes() != (media / public).read_bytes():

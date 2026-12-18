@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma — Chrome Knot / Design Collector</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#121215;color:#111016;display:grid;min-height:100svh;place-items:center;font-family:"Helvetica Neue",Arial,sans-serif}
+main{width:min(100vw,160svh);aspect-ratio:1.6;position:relative;overflow:hidden;container-type:inline-size;background:#ff5728;transition:background .35s}
+main.alt{background:#c4afff}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:4.6%;right:4.6%;pointer-events:none}
+header{top:5.4%;font:2.05cqw Menlo,monospace}
+h1{position:absolute;top:5.6%;left:1.7%;margin:0;font-size:33.8cqw;letter-spacing:-.088em;line-height:1;font-weight:700}
+footer{bottom:4.4%;border-top:.28cqw solid;padding-top:1.2cqw;font-size:3.7cqw;font-weight:600;letter-spacing:-.06em}
+button{border:none;background:none;color:inherit;cursor:pointer;touch-action:none;padding:0}
+#stage{position:absolute;inset:0;cursor:grab;overflow:hidden}
+#stage:active{cursor:grabbing}
+#stage:focus-visible,#pause:focus-visible{outline:4px solid white;outline-offset:-5px}
+#stage canvas{position:absolute;width:51%;height:auto;top:13%;left:24.5%}
+#hint{font:500 2.2cqw "PingFang SC",sans-serif;letter-spacing:0}
+#pause{position:absolute;top:4%;left:48%;width:4%;height:7%;font:2cqw Arial}
+img{width:100%;display:block}
+@media(max-aspect-ratio: 4/5){
+main{aspect-ratio:4/5}
+header{font-size:3.1cqw}
+h1{top:13%}
+#stage canvas{width:90%;left:5%;top:19%}
+footer{font-size:5cqw;padding-top:3cqw}
+#hint{font-size:3cqw}
+#pause{font-size:4cqw;top:3%;width:9%;left:45.5%}
+}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
+</style>
+<main>
+<header><span>KINETIC STUDIES</span><span id="num" aria-live="polite">N° 02</span></header>
+<h1>Forma</h1>
+<footer><span>Chrome Knot</span><span id="hint">拖动旋转　点击变形</span></footer>
+<button id="stage" aria-label="切换金属结形态，可用方向键旋转"></button>
+<button id="pause" aria-label="暂停旋转">Ⅱ</button>
+</main>
+<script>
+const stage=document.querySelector('#stage'), pause=document.querySelector('#pause');
+try{
+  /* studio */
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let moving=!media.matches,drag=null,angle=6.2,tilt=.48,changed=false;
+  form=1;
+  function paint(){
+    mesh.geometry=forms[form];
+    mesh.rotation.set(tilt,angle,.8);
+    renderer.render(scene,camera);
+  }
+  function size(){
+    const side=Math.min(1600,Math.ceil(renderer.domElement.clientWidth*devicePixelRatio));
+    renderer.setSize(side,side,false);paint();
+  }
+  function spin(now){
+    if(now-last>30){angle+=Math.min((now-last)/1000,.05)*.41;last=now;paint()}
+    raf=requestAnimationFrame(spin);
+  }
+  function resume(){
+    cancelAnimationFrame(raf);
+    pause.textContent=moving?'Ⅱ':'▶';
+    pause.setAttribute('aria-label',moving?'暂停旋转':'开始旋转');
+    if(moving&&!document.hidden&&!drag){last=performance.now();raf=requestAnimationFrame(spin)}
+    paint();
+  }
+  stage.onpointerdown=e=>{
+    if(!e.isPrimary)return;
+    stage.setPointerCapture(e.pointerId);
+    drag={x:e.clientX,y:e.clientY,a:angle,b:tilt};
+    changed=false;resume();
+  };
+  stage.onpointermove=e=>{
+    if(!drag||!e.isPrimary)return;
+    const x=e.clientX-drag.x,y=e.clientY-drag.y;
+    if(Math.hypot(x,y)>5)changed=true;
+    if(!changed)return;
+    angle=drag.a+x*7/stage.clientWidth;
+    tilt=drag.b+y*7/stage.clientWidth;paint();
+  };
+  stage.onlostpointercapture=()=>{drag=null;resume()};
+  stage.onclick=e=>{
+    if(changed&&e.detail)return;
+    form=1-form;
+    document.querySelector('#num').textContent='N° 0'+(form+1);
+    document.querySelector('main').classList.toggle('alt',!form);paint();
+  };
+  stage.onkeydown=e=>{
+    if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    angle+=.2*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));
+    tilt+=.2*((e.key==='ArrowDown')-(e.key==='ArrowUp'));paint();
+  };
+  pause.onclick=()=>{moving=!moving;resume()};
+  media.onchange=()=>{moving=!media.matches;resume()};
+  document.addEventListener('visibilitychange',resume);
+  new ResizeObserver(size).observe(stage);size();resume();
+}catch(error){
+  const img=new Image();img.alt='Forma · Chrome Knot 静态海报';img.src='05-remix.jpg';
+  document.body.replaceChildren(img);
+}
+</script>
+</html>

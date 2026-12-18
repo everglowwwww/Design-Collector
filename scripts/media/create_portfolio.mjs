@@ -15,7 +15,8 @@ const require = createRequire(process.env.COLLECTOR_MEDIA_MODULES || import.meta
 const { chromium } = require('playwright');
 const ffmpeg = process.env.COLLECTOR_FFMPEG || require('ffmpeg-static');
 const run = promisify(execFile);
-const media = join(root, 'showcase/media');
+// Keep the legacy silent reel and captures out of the published media.
+const media = join(root, '.showcase-qa/portfolio/media');
 const evidence = join(root, '.showcase-qa/portfolio');
 const raw = join(evidence, 'raw');
 await mkdir(media, { recursive: true });

@@ -13,7 +13,7 @@ Design-Collector/
   showcase/                       独立作品案例页
     media/                        真实界面封面、流程图、MP4与字幕
       studies/                    20张不同的真实效果截图与来源清单
-  展示素材/                       Finder可见的图片、视频和ZIP成果入口
+  展示素材/                       当前交付版、素材说明与 ZIP，见 docs/PORTFOLIO.md
   engine/                         原有粒子引擎
   demos/                          三个仍可访问的应用示例
   scripts/                        本机服务、启动、构建
@@ -28,6 +28,7 @@ Design-Collector/
       project/                    整理前的完整 README
       file-moves.json             移动清单与移动时的字节摘要
   archive/
+    展示素材/                     历史候选与本机试样，排除在交付包外
     agent-skill/                  原 Skill、配置、注入工具和格式规范
     qa/                           旧界面浏览器测试快照
   dist/                           可重新生成的静态发布目录

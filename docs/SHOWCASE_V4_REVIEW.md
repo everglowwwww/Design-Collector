@@ -6,7 +6,7 @@
 
 - 动态对比：本机HTTP服务下`/showcase/previews/hero-options.html`，当前服务`http://127.0.0.1:8128`。可三项对比、放大或用A／B／C与左右键切换。
 - 已调整交互的介绍页：同服务`/showcase/`。
-- 对比图与单独截图：`展示素材/Hero选项/`，均为实际渲染截图，带来源元数据。
+- 对比图与单独截图：`archive/展示素材/Hero选项/`，均为实际渲染截图，带来源元数据。
 
 A／Spectral Ribbon：扭转曲面与光谱金属反射。B／Nebula Core：限定40步采样的电蓝洋红体积流体。C／Chromatic Prism：带圆润切边的三棱柱与薄膜干涉反射。三者响应指针，在离屏／后台／减少动态效果时停止。
 

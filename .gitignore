@@ -34,3 +34,6 @@ vendor/manrope-latin-variable.woff2
 vendor/MANROPE-OFL.txt
 vendor/runtime-licenses/
 .publish/
+
+# Local prototypes include screenshots of the personal site.
+/archive/展示素材/作品集试样/

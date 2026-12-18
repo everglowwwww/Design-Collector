@@ -1,6 +1,6 @@
 # 历史工具归档
 
-这里不是网页启动入口。当前使用方式见根目录 README。
+当前使用方式见根目录 README。历史视觉方案见[展示素材归档](展示素材/README.md)，对外分享请使用[当前交付版](../展示素材/素材说明.md)。
 
 - `agent-skill/`：整理前的 Aura Collector / CatPaw Skill、配置、Python 注入脚本及 JSON 格式规范。原文件只移动，不改写。
 - `agent-skill/config.json` 保留旧电脑绝对路径，仅作历史记录；本机启动器不会读取它。不要直接用它覆盖当前项目路径。
