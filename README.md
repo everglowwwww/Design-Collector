@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://everglowwwww.github.io/Design-Collector/showcase/"><strong>产品介绍</strong></a> &nbsp; · &nbsp;
-  <a href="https://everglowwwww.github.io/Design-Collector/"><strong>在线体验</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web">完整源码</a> &nbsp; · &nbsp;
-  <a href="https://raw.githubusercontent.com/everglowwwww/Design-Collector/cd8f11646ae35b6cc0bc139753faf53ca7325fd8/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/Design-Collector-%E7%B4%A0%E6%9D%90%E5%8C%85.zip">下载展示素材包</a>
+  <a href="https://everglowwwww.github.io/Design-Collector/showcase/"><strong>产品介绍</strong></a> ·
+  <a href="https://everglowwwww.github.io/Design-Collector/"><strong>在线体验</strong></a> ·
+  <a href="https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web">完整源码</a> ·
+  <a href="https://raw.githubusercontent.com/everglowwwww/Design-Collector/21728613e121dfac58a2e96713d7fb67d5aed9b1/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/Design-Collector-%E7%B4%A0%E6%9D%90%E5%8C%85.zip">素材包</a>
 </p>
 
 <a href="https://everglowwwww.github.io/Design-Collector/showcase/media/motion-reel.mp4?v=20261218-1">
@@ -29,7 +29,7 @@ Design Collector 是我为自己做的网页交互素材库。以前只存链接
 
 <p align="center">
   <a href="https://everglowwwww.github.io/Design-Collector/showcase/media/motion-reel.mp4?v=20261218-1">
-    <img src="https://raw.githubusercontent.com/everglowwwww/Design-Collector/cd8f11646ae35b6cc0bc139753faf53ca7325fd8/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/%E5%8A%A8%E5%9B%BE/%E9%A1%B9%E7%9B%AE%E9%A2%84%E8%A7%88.gif" width="640" alt="12 秒循环预览，从收藏 Chrome Knot、切换形态、复制代码到 Forma 海报。点击观看有声版">
+    <img src="https://raw.githubusercontent.com/everglowwwww/Design-Collector/21728613e121dfac58a2e96713d7fb67d5aed9b1/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/%E5%8A%A8%E5%9B%BE/%E9%A1%B9%E7%9B%AE%E9%A2%84%E8%A7%88.gif" width="640" alt="12 秒循环预览，从收藏 Chrome Knot、切换形态、复制代码到 Forma 海报。点击观看有声版">
   </a>
 </p>
 
@@ -48,7 +48,7 @@ Design Collector 是我为自己做的网页交互素材库。以前只存链接
 
 想看实际操作，可以在[介绍页的影片区](https://everglowwwww.github.io/Design-Collector/showcase/#film)选择「操作实录」，跟着中文字幕看一段代码如何被添加、预览和保存。
 
-[浏览全部素材](https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90) · [下载 ZIP 约 30 MB](https://raw.githubusercontent.com/everglowwwww/Design-Collector/cd8f11646ae35b6cc0bc139753faf53ca7325fd8/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/Design-Collector-%E7%B4%A0%E6%9D%90%E5%8C%85.zip) · [中英文分享文案](https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/%E5%88%86%E4%BA%AB%E6%96%87%E6%A1%88.md)
+[浏览全部素材](https://github.com/everglowwwww/Design-Collector/tree/codex/showcase-web/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90) · [下载素材包（ZIP，约 30 MB）](https://raw.githubusercontent.com/everglowwwww/Design-Collector/21728613e121dfac58a2e96713d7fb67d5aed9b1/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/Design-Collector-%E7%B4%A0%E6%9D%90%E5%8C%85.zip) · [中英文分享文案](https://github.com/everglowwwww/Design-Collector/blob/codex/showcase-web/%E5%B1%95%E7%A4%BA%E7%B4%A0%E6%9D%90/%E5%88%86%E4%BA%AB%E6%96%87%E6%A1%88.md)
 
 ## 使用自己的素材
 
