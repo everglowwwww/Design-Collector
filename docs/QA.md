@@ -1,5 +1,11 @@
 # 当前验证记录
 
+## 2026-12-18 五张作品图与有声宣传片
+
+- 51 项测试全部通过，生产构建成功。Chrome 本地六档宽度及 200% 缩放检查无横向溢出，FAQ 与手机菜单正常。
+- 已复测[公开站](https://everglowwwww.github.io/Design-Collector/showcase/)的 1440 × 900 桌面及 390 × 844 手机模拟。五图自动切换与手动选择、键盘、暂停与恢复、减少动态效果、浏览器拒绝自动播放后的手动播放都通过。两个入口点开 12 秒时播放器未静音，背景预览暂停。42 秒实录载入中文轨道，关闭弹窗后释放影片。公开素材库仍有 80 条，Chrome Knot 的 3D 预览正常。无页面或同源 HTTP 错误。未测真机。
+- 公开站结果见本地 `.showcase-qa/orange-public/public-results.json`。线上文件比对见[发布记录](PUBLISHING.md)。
+
 ## 2026-12-16 仓库展示与17文件素材包
 
 - 参考Recordly实际README及仓库Website字段，整理默认仓库首页。main当前`43ddfad`，两次文档提交只改README；完整应用与草稿PR保持原分支。
@@ -10,7 +16,7 @@
 - 本轮仅README、文档及展示资料，不重跑应用功能测试；既有v7记录保留。GitHub链接及远端资料逐一回读结果保存在`.showcase-qa/repo-presentation/`，源文件路径见PORTFOLIO。
 - README中15个独立公开链接经正常TLS校验回读均HTTP200，覆盖介绍页、应用、GitHub源码／素材／说明、图片、GIF及两段MP4。默认main README逐字与本地核对，About Website正确；完整运行代码对dc60821无差异。Python环境的CA链检查失败没有当作站点失效，最终使用系统curl正常验证，没有跳过证书校验。
 
-## 2026-12-16 页面精简与字体（当前）
+## 2026-12-16 页面精简与字体
 
 用户截图反馈覆盖上一轮gallery／小入口／抽象演示的要求。[精简版](SHOWCASE_V7.md)撤掉这些内容及Hero底部注记，用真实影片解释收录流程；标题改用本地Manrope，正文Inter，三个主要产品入口保留。
 

@@ -1,6 +1,6 @@
 # Design Collector · 作品展示与分享
 
-日期：2026-12-16。项目定位：个人VibeCoding交互收藏工具，可在线体验。
+日期：2026-12-18。项目定位：个人VibeCoding交互收藏工具，可在线体验。
 
 ## 对外入口
 
@@ -15,7 +15,13 @@
 
 参考[Recordly](https://github.com/webadderallorg/recordly)的“品牌＋官网入口＋真实预览＋功能说明”组织方式，不使用其品牌、素材或产品声称。
 
-## 项目内的素材包
+## 2026-12-18 作品集与介绍页
+
+两处使用相同的五张 1920 × 1200 WebP，见[封面](../showcase/media/01-cover.webp)、[收藏](../showcase/media/02-archive.webp)、[试用](../showcase/media/03-preview.webp)、[复用](../showcase/media/04-package.webp)和[海报](../showcase/media/05-forma.webp)。[宣传片](../showcase/media/motion-reel.mp4)为 12 秒、1440 × 900、60 fps，包含原创合成音乐和音效。金属结来自项目里的 Chrome Knot，网格、文件夹和模拟指针为宣传设计。真实操作请看[42 秒实录](../showcase/media/walkthrough.mp4)。
+
+介绍页发布方式见[发布记录](PUBLISHING.md)。旧录制脚本会写入同名 motion-reel.mp4，复做旧片时请另存，避免替换新版宣传片。
+
+## 2026-12-16 原版素材包
 
 Finder入口为项目根目录[展示素材](../展示素材/)，所有成果保留在本项目，不另存到个人主页。
 
@@ -27,7 +33,7 @@ Finder入口为项目根目录[展示素材](../展示素材/)，所有成果保
 - [素材说明](../展示素材/素材说明.md)：当前17文件清单和使用方式。
 - `Design-Collector-素材包.zip`：上述17文件的可分享压缩包，排除历史Hero候选。
 
-网页运行用的图片和视频仍在`showcase/media/`。GIF与展示说明只用于对外资料，不改变已确认的介绍页UI。当前视觉实现见[SHOWCASE_V7.md](SHOWCASE_V7.md)，早期扩充和候选记录作为历史保留。
+网页运行用的图片和视频仍在`showcase/media/`。GIF与展示说明只用于对外资料，不改变已确认的介绍页UI。当时视觉实现见[SHOWCASE_V7.md](SHOWCASE_V7.md)，早期扩充和候选记录作为历史保留。
 
 ## 作品叙事
 

@@ -61,7 +61,8 @@ try {
       await p.locator('#overview').scrollIntoViewIfNeeded();
       const initial=await active(p); await p.waitForFunction(initial=>document.querySelector('[aria-selected=true][data-step]').dataset.step!==initial,initial,{timeout:8000});
       result.checks.push('in-view timed feature cycle without scrolling or input');
-      for(let i=0;i<3;i++) { await p.locator('[data-step]').nth(i).click(); await p.waitForTimeout(700); await shot(p,'feature-'+i); }
+      assert.equal(await p.locator('[data-step]').count(),5);
+      for(let i=0;i<5;i++) { await p.locator('[data-step]').nth(i).click(); await p.waitForTimeout(700); await shot(p,'feature-'+i); }
       await p.locator('[data-step="0"]').focus(); await p.keyboard.press('ArrowRight'); assert.equal(await active(p),'1');
       await p.waitForTimeout(5800); assert.equal(await active(p),'1','keyboard focus must keep selected content stable');
       await p.evaluate(()=>document.activeElement.blur());
@@ -70,7 +71,7 @@ try {
       await p.locator('#film').scrollIntoViewIfNeeded();
       await p.waitForFunction(()=>document.querySelector('.walkthrough').currentTime>.2,null,{timeout:25000});
       result.film=await p.locator('.walkthrough').evaluate(v=>({time:v.currentTime,duration:v.duration,muted:v.muted,controls:v.controls,loop:v.loop,width:v.videoWidth}));
-      assert.equal(result.film.muted,true); assert.equal(result.film.loop,true); assert.equal(result.film.controls,true); assert.equal(result.film.width,1600);
+      assert.equal(result.film.muted,true); assert.equal(result.film.loop,true); assert.equal(result.film.controls,true); assert.equal(result.film.width,1440); assert.equal(result.film.duration,12);
       await shot(p,'film');
       assert.equal(await p.locator('.motion-toggle').getAttribute('aria-pressed'),'false','global motion starts unpaused');
       await p.locator('.motion-toggle').click();
@@ -127,6 +128,22 @@ try {
   await reduced.emulateMedia({reducedMotion:'no-preference'}); await reduced.waitForFunction(()=>!document.querySelector('.motion-toggle').disabled);
   await reduced.emulateMedia({reducedMotion:'reduce'}); await reduced.waitForFunction(()=>document.querySelector('.walkthrough').paused);
   await reduced.close(); result.checks.push('initial/live reduced motion: static features, explicit manual film playback');
+
+  const viewer=await browser.newPage({viewport:{width:390,height:844}}); await open(viewer);
+  for(const trigger of ['.hero-film','[data-captions]','.film-actions [data-cinema]:first-child']){
+    await viewer.locator(trigger).click();
+    await viewer.waitForFunction(()=>document.querySelector('.cinema video').currentTime>.1);
+    const clip=viewer.locator('.cinema video');
+    const demo=trigger==='[data-captions]';
+    assert.equal(Math.round(await clip.evaluate(v=>v.duration)),demo?42:12);
+    assert.equal(await clip.evaluate(v=>v.muted),false);
+    assert.equal(await viewer.locator('.walkthrough').evaluate(v=>v.paused),true);
+    if(demo) await viewer.waitForFunction(()=>document.querySelector('.cinema video').textTracks[0]?.mode==='showing' && document.querySelector('.cinema track').readyState===2);
+    else assert.equal(await clip.locator('track').count(),0);
+    await viewer.keyboard.press('Escape');
+    await viewer.waitForFunction(()=>!document.querySelector('.cinema video').hasAttribute('src'));
+  }
+  await viewer.close();result.checks.push('unmuted 12s player from both entries, captioned 42s on demand, dialog cleanup');
 
   const blocked=await browser.newPage({viewport:{width:390,height:844}});
   await blocked.addInitScript(()=>{ const original=HTMLMediaElement.prototype.play; let once=true;
