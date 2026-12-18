@@ -8,7 +8,7 @@
 
 ## 作品集、介绍页和 GitHub
 
-[封面](../showcase/media/01-cover.webp)、[收藏](../showcase/media/02-archive.webp)、[试用](../showcase/media/03-preview.webp)、[复用](../showcase/media/04-package.webp)和[应用示例](../showcase/media/05-forma.webp)均为 1920 × 1200。图集和[12 秒宣传片](../showcase/media/motion-reel.mp4)用 Chrome Knot 讲述从收藏到创作 Forma 海报的过程。网格、文件夹和指针是宣传设计。宣传片含原创合成音乐和音效，GIF 保留全部镜头，静音循环。
+[封面](../showcase/media/01-cover.webp)、[收藏](../showcase/media/02-archive.webp)、[试用](../showcase/media/03-preview.webp)、[复用](../showcase/media/04-package.webp)和[应用示例](../showcase/media/05-forma.webp)均为 1920 × 1200。图集和[12 秒宣传片](../showcase/media/motion-reel.mp4)用 Chrome Knot 讲述从收藏到创作 Forma 海报的过程。网格、文件夹和指针是宣传设计。宣传片含原创合成音乐和音效，GIF 从第 2.8 秒的收藏界面开始，片尾接回片头，全部 150 帧静音循环。
 
 [42 秒操作实录](../showcase/media/walkthrough.mp4)在隔离项目副本中录制，搭配[中文字幕](../showcase/media/walkthrough.zh.vtt)。录制时临时添加的第 81 条不在默认目录中。三张应用截图用于说明界面和真实操作。对外介绍可直接参考[分享文案](../展示素材/分享文案.md)与[素材说明](../展示素材/素材说明.md)。
 
@@ -18,7 +18,7 @@
 
 ```sh
 ffmpeg -y -i 展示素材/视频/宣传片-12秒-高清.mp4 \
-  -vf 'fps=12.5,scale=640:-1:flags=lanczos:in_color_matrix=bt709,format=rgb24,split[a][b];[a]palettegen=stats_mode=full:max_colors=88[p];[b][p]paletteuse=dither=none:diff_mode=rectangle' \
+  -vf 'fps=12.5,scale=640:-1:flags=lanczos:in_color_matrix=bt709,format=rgb24,split[x][y];[x]trim=start_frame=35,setpts=PTS-STARTPTS[tail];[y]trim=end_frame=35,setpts=PTS-STARTPTS[head];[tail][head]concat=n=2:v=1:a=0,fps=12.5,split[a][b];[a]palettegen=stats_mode=full:max_colors=88[p];[b][p]paletteuse=dither=none:diff_mode=rectangle' \
   -loop 0 展示素材/动图/项目预览.gif
 python3 scripts/media/build_presskit.py
 ```
