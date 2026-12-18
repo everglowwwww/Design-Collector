@@ -23,7 +23,8 @@ const story = document.querySelector('.product-scroll');
 const storyPlayback = document.querySelector('.story-playback');
 const slides = [...document.querySelectorAll('.product-slide')];
 const tabs = [...document.querySelectorAll('[data-step]')];
-const captions = ['让真正的效果，成为你的目录。', '在自己的页面里，试试它的手感。', '留下代码，也留下下一次创作的起点。'];
+const cinema = document.querySelector('.cinema');
+const feature = cinema.querySelector('video');
 const marquee = document.querySelector('.marquee-window');
 const video = document.querySelector('.walkthrough');
 const play = document.querySelector('.film-play');
@@ -53,11 +54,11 @@ function pauseVideo() {
 }
 async function startVideo(explicit = false) {
   if (videoRequest) return;
-  if (explicit) { filmManual = true; userPausedVideo = false; autoplayBlocked = false; }
+  if (explicit) { video.muted = false; filmManual = true; userPausedVideo = false; autoplayBlocked = false; }
   videoRequest = video.play();
   try {
     await videoRequest;
-    if (!filmVisible || document.hidden || manualPause || (preference.matches && !filmManual)) pauseVideo();
+    if (cinema.open || !filmVisible || document.hidden || ((manualPause || preference.matches) && !filmManual)) pauseVideo();
   } catch (error) {
     // Scrolling away while media loads may abort play; this is not a policy denial.
     autoplayBlocked = error.name !== 'AbortError';
@@ -65,11 +66,14 @@ async function startVideo(explicit = false) {
   } finally { videoRequest = null; }
 }
 function updateVideo() {
-  if (!filmVisible || document.hidden || manualPause || (preference.matches && !filmManual)) { pauseVideo(); return; }
-  if (!userPausedVideo && !autoplayBlocked && video.paused) void startVideo();
+  if (cinema.open || !filmVisible || document.hidden || ((manualPause || preference.matches) && !filmManual)) { pauseVideo(); return; }
+  if (!userPausedVideo && !autoplayBlocked && video.paused) {
+    video.muted = true;
+    void startVideo();
+  }
 }
 function updateMotion() {
-  const paused = manualPause || preference.matches || document.hidden;
+  const paused = manualPause || preference.matches || document.hidden || cinema.open;
   sculpture?.setPaused(paused || !heroVisible);
   // Pointer hover does not interrupt the owner's continuous moving collection.
   marqueeTweens.forEach(tween => tween.paused(paused || !collectionVisible));
@@ -87,7 +91,7 @@ function selectStep(index) {
   slides.forEach((slide, i) => { slide.classList.toggle('is-active', i === index); slide.setAttribute('aria-hidden', String(i !== index)); });
   tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
   document.querySelector('#product-panel').setAttribute('aria-labelledby', tabs[index].id);
-  document.querySelector('.story-caption').textContent = captions[index];
+  document.querySelector('.story-caption').textContent = slides[index].querySelector('img').alt;
 }
 function restartStory() {
   storyTween?.kill(); gsap.set(tabs, { '--step-progress': 0 });
@@ -157,7 +161,7 @@ const observer = new IntersectionObserver(entries => {
   updateMotion();
 }, { threshold: [0, .25, .3, .6] });
 [hero, marquee, document.querySelector('.product-window'), player].forEach(node => observer.observe(node));
-toggle.addEventListener('click', () => { manualPause = !manualPause; updateMotion(); });
+toggle.addEventListener('click', () => { manualPause = !manualPause; if (manualPause) filmManual = false; updateMotion(); });
 preference.addEventListener('change', event => {
   if (event.matches) filmManual = false;
   configureMotion();
@@ -175,6 +179,38 @@ video.addEventListener('pause', () => {
   if (filmVisible && !document.hidden && !manualPause && (!preference.matches || filmManual)) userPausedVideo = true;
 });
 video.addEventListener('error', () => { filmError.hidden = false; play.hidden = false; play.disabled = false; });
+// Keep the inline preview silent on scroll. Full films start only on a user gesture.
+const unavailable = cinema.querySelector('p');
+document.querySelectorAll('[data-cinema]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!cinema.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    document.querySelector('#cinema-title').textContent = link.dataset.cinema;
+    unavailable.hidden = true;
+    unavailable.querySelector('a').href = link.href;
+    cinema.showModal();
+    updateMotion();
+    if (link.dataset.captions) {
+      const track = document.createElement('track');
+      Object.assign(track, { kind: 'captions', label: '中文', srclang: 'zh', default: true, src: link.dataset.captions });
+      feature.append(track);
+    }
+    feature.src = link.href;
+    feature.play().catch(() => { /* Native controls remain available. */ });
+  });
+});
+feature.addEventListener('error', () => { unavailable.hidden = false; });
+cinema.addEventListener('click', event => {
+  if (event.target === cinema) cinema.close();
+});
+cinema.addEventListener('close', () => {
+  feature.pause();
+  feature.replaceChildren();
+  feature.removeAttribute('src');
+  feature.load();
+  updateMotion();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) feature.pause(); });
 configureMotion();
 // ScrollTrigger measures the hero during boot; restore a direct section URL once
 // browser layout is settled, without animating or taking over subsequent scroll.

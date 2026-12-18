@@ -8,14 +8,14 @@
   <meta property="og:title" content="Design Collector">
   <meta property="og:description" content="Interaction, collected. 让灵感，随时可用。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://everglowwwww.github.io/Design-Collector/showcase/media/cover.jpg">
+  <meta property="og:image" content="https://everglowwwww.github.io/Design-Collector/showcase/media/01-cover.webp">
   <title>Design Collector</title>
   <link rel="icon" type="image/svg+xml" href="../assets/collector-mark.svg">
   <link rel="preload" href="../vendor/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../vendor/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="sections.css?v=20261216-7">
-  <script src="showcase.js?v=20261216-7" defer></script>
+  <link rel="stylesheet" href="sections.css?v=20261218-1">
+  <script src="showcase.js?v=20261218-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#overview">跳到产品介绍</a>
@@ -34,26 +34,32 @@
   <main>
     <section class="hero" id="top" aria-labelledby="product-name">
       <div class="hero-art" aria-hidden="true"><img class="hero-poster" src="media/hero-lightfield.jpg" width="1600" height="900" alt=""></div>
-      <div class="hero-copy"><h1 id="product-name">Design Collector</h1><p class="hero-line">Interaction, collected.</p><p class="hero-translation">让灵感，随时可用。</p><a class="launch hero-launch" href="../library/component-library.html" aria-label="立即体验 Design Collector">立即体验<i data-icon="arrow-up-right"></i></a></div>
+      <div class="hero-copy"><h1 id="product-name">Design Collector</h1><p class="hero-line">Interaction, collected.</p><p class="hero-translation">让灵感，随时可用。</p><div class="hero-actions"><a class="launch hero-launch" href="../library/component-library.html" aria-label="立即体验 Design Collector">立即体验<i data-icon="arrow-up-right"></i></a>
+        <a href="media/motion-reel.mp4?v=20261218-1" class="hero-film" data-cinema="产品宣传片" aria-haspopup="dialog"><i data-icon="play"></i>观看短片 <small>00:12</small></a>
+      </div></div>
     </section>
 
     <section class="product-scroll" id="overview" aria-labelledby="overview-title">
       <div class="product-sticky section-wrap">
-        <div class="section-heading tour-heading"><h2 id="overview-title">A home for<br><em>good interaction.</em></h2><p>发现，预览，收录。<br>让灵感进入下一次创作。</p></div>
+        <div class="section-heading tour-heading"><h2 id="overview-title">A home for<br><em>good interaction.</em></h2><p>从收藏到复用，<br>看一段交互如何变成海报。</p></div>
         <div class="product-stage">
-        <div class="product-window" id="product-panel" role="tabpanel" aria-labelledby="story-discover">
-          <figure class="product-slide is-active" data-slide="0" aria-hidden="false"><img src="media/01-browse.jpg" width="1600" height="900" alt="Design Collector 的真实界面，展示分类导航和交互效果目录" loading="lazy"></figure>
-          <figure class="product-slide" data-slide="1" aria-hidden="true"><img src="media/02-preview.jpg" width="1600" height="900" alt="Chrome Knot 的真实交互预览与代码入口" loading="lazy"></figure>
-          <figure class="product-slide" data-slide="2" aria-hidden="true"><img src="media/03-collect.jpg" width="1600" height="900" alt="粘贴 React 组件代码后，在 Design Collector 中运行预览" loading="lazy"></figure>
+          <div class="product-window" id="product-panel" role="tabpanel" aria-labelledby="story-cover">
+            <figure class="product-slide is-active" data-slide="0" aria-hidden="false"><img src="media/01-cover.webp" width="1920" height="1200" alt="Design Collector 网页交互素材库，封面为镀铬环结" loading="lazy"></figure>
+            <figure class="product-slide" data-slide="1" aria-hidden="true"><img src="media/02-archive.webp" width="1920" height="1200" alt="80 项交互素材，含背景、文字、组件和动效" loading="lazy"></figure>
+            <figure class="product-slide" data-slide="2" aria-hidden="true"><img src="media/03-preview.webp" width="1920" height="1200" alt="Chrome Knot 的几何网格与金属表面对照" loading="lazy"></figure>
+            <figure class="product-slide" data-slide="3" aria-hidden="true"><img src="media/04-package.webp" width="1920" height="1200" alt="复制 React 素材包，包含安装命令、用法、组件源码和 CSS" loading="lazy"></figure>
+            <figure class="product-slide" data-slide="4" aria-hidden="true"><img src="media/05-forma.webp" width="1920" height="1200" alt="使用 Chrome Knot 制作的 Forma 海报示例" loading="lazy"></figure>
+          </div>
         </div>
-        </div>
-        <div class="tour-controls"><div class="story-tabs" role="tablist" aria-label="产品流程">
-          <button id="story-discover" type="button" role="tab" aria-selected="true" aria-controls="product-panel" tabindex="0" data-step="0"><i data-icon="search"></i><span>Discover</span></button>
-          <button id="story-preview" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="1"><i data-icon="play"></i><span>Preview</span></button>
-          <button id="story-collect" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="2"><i data-icon="bookmark"></i><span>Collect</span></button>
+        <div class="tour-controls"><div class="story-tabs" role="tablist" aria-label="产品图集">
+          <button id="story-cover" type="button" role="tab" aria-selected="true" aria-controls="product-panel" tabindex="0" data-step="0"><span>Cover</span><span>封面</span></button>
+          <button id="story-collect" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="1"><span>Collect</span><span>收藏</span></button>
+          <button id="story-preview" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="2"><span>Preview</span><span>试用</span></button>
+          <button id="story-reuse" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="3"><span>Reuse</span><span>复用</span></button>
+          <button id="story-forma" type="button" role="tab" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-step="4"><span>Forma</span><span>海报</span></button>
         </div>
         <button class="story-playback" type="button" aria-label="暂停功能演示" aria-pressed="false"><i data-icon="pause"></i></button></div>
-        <p class="story-caption sr-only">让真正的效果，成为你的目录。</p>
+        <p class="story-caption sr-only">Design Collector 网页交互素材库，封面为镀铬环结</p>
       </div>
     </section>
 
@@ -93,13 +99,24 @@
 
 
     <section class="film-section section-wrap" id="film" aria-labelledby="film-title">
-      <div class="section-heading"><h2 id="film-title">Collect the code.<br><em>Keep the feeling.</em></h2><p>从代码收录，到效果预览与保存。</p></div>
+      <div class="section-heading">
+        <h2 id="film-title">Collect the code.<br><em>Keep the feeling.</em></h2>
+        <p>收藏喜欢的动效，连同代码一起带进下一次创作。</p>
+        <div class="film-actions">
+          <a href="media/motion-reel.mp4?v=20261218-1" data-cinema="产品宣传片" aria-haspopup="dialog"><i data-icon="play"></i>有声播放 <small>00:12</small></a>
+          <a href="media/walkthrough.mp4" data-cinema="操作实录" data-captions="media/walkthrough.zh.vtt" aria-haspopup="dialog"><i data-icon="play"></i>操作实录 <small>00:42</small></a>
+        </div>
+      </div>
       <div class="film-content"><div class="film-player">
-        <video class="walkthrough" muted loop playsinline controls preload="metadata" poster="media/film-poster.jpg" aria-label="Design Collector 完整操作演示"><source src="media/walkthrough.mp4" type="video/mp4"><track kind="captions" src="media/walkthrough.zh.vtt" srclang="zh" label="中文">你的浏览器不支持视频播放。</video>
-        <button class="film-play" type="button" aria-label="播放 Design Collector 操作演示"><span class="play-disc"><i data-icon="play"></i></span><span>Watch the film<small>00:42 · 实际操作录制</small></span></button>
-        <p class="film-error" role="alert" hidden>视频暂时无法播放。<a href="media/walkthrough.mp4" download>下载 MP4</a></p>
-      </div>
-      </div>
+        <video class="walkthrough" muted loop playsinline controls preload="none" poster="media/01-cover.webp" aria-label="Design Collector 产品宣传片" src="media/motion-reel.mp4?v=20261218-1">你的浏览器不支持视频播放。</video>
+        <button class="film-play" type="button" aria-label="有声播放 Design Collector 宣传片"><span class="play-disc"><i data-icon="play"></i></span><span>播放短片<small>00:12</small></span></button>
+        <p class="film-error" role="alert" hidden>视频暂时无法播放。<a href="media/motion-reel.mp4?v=20261218-1" download>下载 MP4</a></p>
+      </div></div>
+      <dialog class="cinema" aria-labelledby="cinema-title">
+        <div class="cinema-bar"><strong id="cinema-title"></strong><form method="dialog"><button aria-label="关闭影片" autofocus>关闭 ×</button></form></div>
+        <video playsinline controls preload="none" aria-labelledby="cinema-title"></video>
+        <p hidden>视频暂时无法播放。<a download>下载 MP4</a></p>
+      </dialog>
     </section>
 
 
